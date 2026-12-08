@@ -53,8 +53,8 @@ REG_INERT=1 python3 reg_q7_checks.py 13 180
 
 ## Licence
 
-The papers and other text are under the Creative Commons Attribution 4.0 licence (`LICENSE-papers.md`). The scripts are under the MIT licence (`LICENSE`).
+Everything in this repository (the papers, their sources, the scripts and the other files) is dedicated to the public domain under CC0 1.0 Universal (`LICENSE`). Anyone may copy, adapt and reuse it for any purpose, without asking permission.
 
 ## Citing
 
-Use GitHub's "Cite this repository" button, which reads `CITATION.cff`. If a release has a DOI, cite that release.
+CC0 does not require attribution. If these papers or scripts help your work, please cite them anyway, so that readers can find the source and its list of corrections. GitHub's "Cite this repository" button, which reads `CITATION.cff`, gives a citation. If a release has a DOI, cite that release.

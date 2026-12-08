@@ -5,6 +5,6 @@ authors:
   - name: "Claude (Anthropic)"
 type: software
 repository-code: "https://github.com/owengwilliam/habiro"
-license: [CC-BY-4.0, MIT]
+license: CC0-1.0
 date-released: "2026-12-08"
 abstract: "Five papers on an elliptic analogue of Habiro's ring for CM elliptic curves, its relation to explicit class field theory, an elliptic analogue of the Garoufalidis-Scholze-Wheeler-Zagier construction, and the theta functions of the Alpöge-Claude proof of the Riemann hypothesis, with the scripts that check their computations."
