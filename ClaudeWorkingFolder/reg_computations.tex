@@ -1,0 +1,26 @@
+% Regulator paper, first pass. Computations table.
+\section{Computations}\label{sec:reg-computations}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.14\textwidth}p{0.28\textwidth}p{0.5\textwidth}}
+\toprule
+Check & Supports & What is checked\\
+\midrule
+\multicolumn{3}{l}{\textit{reg\_checks.py} (Python, mpmath, 40 digits)}\\
+W1 & Lemma~\ref{lem:rg-dist} & Pochhammer distribution identity at random $x$, $|q|<1$, $g\in\{2,3,5,6\}$\\
+W2, W3 & Proposition~\ref{prop:rg-pullback} & distribution relation of the Bloch--Wigner function; $D(\xi_g)=D(\xi)/g$ for roots of unity of order $5,6,12$\\
+\midrule
+\multicolumn{3}{l}{\textit{reg\_q7\_checks.py} (Python, $p$-adic arithmetic modulo $p^{80}$, SymPy Bernoulli numbers)}\\
+split & Observation~\ref{obs:re-split} & $p=53$ (degree $\le110$, congruences for~$c$ solved digit by digit), $p=113$ (degree $\le120$); controls $p$, $2\pi$, $\pi+p^2$, $\bar\pi$, shift~$0$, random and perturbed series (REG\_CONTROL)\\
+inert & Observation~\ref{obs:re-inert} & $p=5$ (degree $\le60$) and $p=13$ (degree $\le180$), congruences for~$c$ solved digit by digit, Frobenius lift $z\mapsto\pm pz$ (REG\_INERT=1)\\
+coupling & Outlook, item on inert primes & corrections in the coupling degrees $(p^e+1)p^j$: none works for $p=5$ (degree $\le60$) or $p=13$ (degree $\le180$) (REG\_INERT=1, REG\_INERT\_COUPLING=1)\\
+\addlinespace
+\multicolumn{3}{l}{\textit{reg\_inert\_bernoulli.py} (Python, SymPy)}\\
+B1 & remark after Observation~\ref{obs:re-inert} & first $m$ with $p^2$ in the denominator of $B_m(\tfrac12)/m$ is $p(p-1)$, for $p\in\{5,7,11,13\}$ (SymPy)\\
+\addlinespace
+\multicolumn{3}{l}{\textit{reg\_gm\_dilog.py} (Python; reuses the pipeline of \textit{reg\_q7\_checks.py})}\\
+G1 & $\mathbb G_m$: polar constant $=D_p(\zeta)$ & $p=13$ (mod $13^6$), $p=29$ (mod $29^4$), three $\zeta\in\mu_{p-1}$ each; $D_p$ by a Riemann sum for the measure $\mu_\zeta$ \\
+\bottomrule
+\end{tabular}
+\end{center}

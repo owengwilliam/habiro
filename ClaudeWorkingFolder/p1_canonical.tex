@@ -1,0 +1,266 @@
+The rings $\HabE$ depend on a choice of curve, and they require inverting the primes of bad reduction.
+Corollary~\ref{cor:unitinv} shows that their $\OK^\times$-invariants do not depend on the curve.
+This section constructs a ring attached to $K$ alone and defined at every prime.
+It uses the quotient of the universal curve with complex multiplication by its automorphisms.
+Gurney constructed this quotient, and Borger and de~Smit used it for explicit class field theory.
+
+\subsection{The Weber curve}
+Let $K$ be an imaginary quadratic field, $H$ its Hilbert class field, and $w=\#\OK^\times$.
+We use the following results of Gurney.
+\begin{enumerate}
+\item\label{w:coarse}
+Consider the moduli stack of elliptic curves with complex multiplication by $\OK$, normalized as in Definition~\ref{def:shimura}(1).
+Its coarse space is $\Spec\OH$ \verified[{cited: \cite{Gur15}, Remark~2.6.10(a)}].
+\item\label{w:curve}
+There is a smooth projective curve $X$ of genus zero over $\Spec\OH$, with a section $O_X$, with the following property.
+Let $E$ be an elliptic curve over a base $T$ with complex multiplication by $\OK$, and let $T\to\Spec\OH$ be its classifying map.
+Then there is an $\OK^\times$-invariant finite locally free morphism $p_E\colon E\to X\times_{\OH}T$ of degree $w$ that carries the zero section to $O_X$.
+This morphism is functorial in $(E,T)$ \verified[{cited: \cite{Gur15}, \S4.3 (introduction, 4.3.3--4.3.9) and Proposition~4.3.10}].
+Moreover, $X\cong\mathbb P^1_{\OH}$ \verified[{cited: \cite{Gur15}, Corollary~4.3.16}].
+\item\label{w:lambda}
+For every nonzero ideal $\mathfrak a$ of $\OK$ there is an endomorphism $\psi_{\mathfrak a}$ of $X$ as an $\OK$-scheme.
+It covers the automorphism of $\Spec\OH$ given by the Artin symbol of $\mathfrak a$, and it is finite locally free of degree $N\mathfrak a$.
+These endomorphisms satisfy $\psi_{\mathfrak a}\psi_{\mathfrak b}=\psi_{\mathfrak a\mathfrak b}$.
+The $\psi_\p$, for the maximal ideals $\p$ of $\OK$, form a $\Lambda_{\OK}$-structure on $X$, and $O_X$ is a morphism of $\Lambda$-schemes \verified[{cited: \cite{Gur15}, Corollary~4.3.11; \cite{BdS18}, \S11.2}].
+On geometric points of the generic fibre, the points of $X$ are the isomorphism classes of pairs $(E,x)$ with $x\in E$.
+On such points, $\psi_{\mathfrak a}(E,x)=(\mathfrak a^{-1}\otimes E,1\otimes x)$ \verified[{cited: \cite{BdS18}, \S\S11.1--11.2}].
+\item\label{w:torsion}
+For a nonzero ideal $\mathfrak a$, the closed subscheme $X[\mathfrak a]=\psi_{\mathfrak a}^{-1}(O_X)$ is finite locally free of degree $N\mathfrak a$ over~$\OH$.
+The coordinates of its points generate the ray class field of $K$ of conductor~$\mathfrak a$ \verified[{cited: \cite{Gur15}, 4.3.12 and Proposition~4.3.13}].
+\end{enumerate}
+The morphism $p_E$ is the Weber function of~$E$.
+For $T=\Spec\mathbb C$ and $E=\mathbb C/\Lambda$, it is the classical Weber function, up to a coordinate on $\mathbb P^1$ \verified[{cited: \cite{BdS18}, \S11.2}].
+
+\subsection{The canonical ring}
+
+\begin{definition}\label{def:HK}
+For $n\ge1$, let $\fac n(X)=\sum_{k\le n}X[k\OK]$; it is a sum of relative effective Cartier divisors on $X$ over $\Spec\OH$.
+The \emph{canonical elliptic Habiro ring} of $K$ is
+\[
+\mathcal H_K=\lim_n\mathcal O(\fac n(X)).
+\]
+\end{definition}
+
+Each $X[k\OK]$ is a closed subscheme of the smooth curve $X$, finite locally free over~$\OH$.
+Hence it is a relative effective Cartier divisor \verified[{cited: \cite{Gur15}, 4.3.1}].
+It follows that $\fac n(X)$ is a relative effective Cartier divisor of degree $\sum_{k\le n}k^2$.
+
+\begin{theorem}[the canonical ring]\label{thm:HK}
+\verified[{proof}]
+\uses{thm:HK}{def:HK,def:lambda}
+\begin{enumerate}
+\item\label{hk:levels}
+Each $\mathcal O(\fac n(X))$ is a finite locally free $\OH$-algebra of rank $\sum_{k\le n}k^2$, and the restriction maps are surjective.
+\item\label{hk:lambda}
+Let $\p$ be a maximal ideal of~$\OK$.
+Pullback along $\psi_\p$ preserves the ideal of each $\fac n(X)$.
+The resulting endomorphisms $\psi_\p$ of $\mathcal H_K$ form a $\Lambda_{\OK}$-structure on $\Spec\mathcal H_K$.
+The ring $\mathcal H_K$ is flat over~$\OK$.
+\item\label{hk:OH}
+The structure map makes $\OH$, with the Artin symbols as Frobenius lifts, a $\Lambda_{\OK}$-subring of~$\mathcal H_K$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof follows those of Proposition~\ref{prop:levels2} and Theorem~\ref{thm:lambda2}, with Gurney's operations in place of the~$\Psip$.
+
+\eqref{hk:levels}
+The divisor $\fac n(X)$ is affine, and finite locally free over $\OH$ of degree equal to the sum of the degrees.
+Its ideal is the product of the ideals of the $X[k\OK]$.
+Hence $\fac n(X)\subseteq\fac{n+1}(X)$, and restriction is surjective.
+
+\eqref{hk:lambda}
+The $\psi_{\mathfrak a}$ commute, and $\psi_\p$ maps $O_X$ into~$O_X$.
+Hence $\psi_{k\OK}(\psi_\p(x))=\psi_\p(\psi_{k\OK}(x))$, and this lies in $O_X$ whenever $\psi_{k\OK}(x)$ does.
+Therefore $\psi_\p$ maps $X[k\OK]=\psi_{k\OK}^{-1}(O_X)$ into itself, scheme-theoretically.
+It follows that pullback preserves the ideal of $X[k\OK]$ and the product of these ideals.
+The $\psi_\p$ commute.
+For the congruence, $\fac n(X)\otimes_{\OK}\Fp$ is a closed subscheme of $X\otimes_{\OK}\Fp$ preserved by~$\psi_\p$.
+On it, $\psi_\p$ is the absolute $\Np$-power Frobenius.
+Since $\fac n(X)$ is affine and flat over $\OK$, this gives $\psi_\p f\equiv f^{\Np}$ modulo $\p\,\mathcal O(\fac n(X))$.
+The ring $\mathcal H_K$ is a submodule of a product of torsion-free modules.
+Hence it is torsion-free, and therefore flat over the Dedekind ring~$\OK$.
+As in the proof of Theorem~\ref{thm:lambda2}, $\p\mathcal H_K=\lim_n\p\,\mathcal O(\fac n(X))$ because $\p$ is invertible.
+This gives the congruence in the limit.
+
+\eqref{hk:OH}
+The level $\fac 1(X)=X[\OK]=O_X$ is a copy of $\Spec\OH$.
+Hence the composite $\OH\to\mathcal H_K\to\mathcal O(\fac1(X))=\OH$ is the identity, and $\OH\subseteq\mathcal H_K$.
+On $\OH$, the endomorphism $\psi_\p$ acts through the automorphism of $\Spec\OH$ that $\psi_\p$ covers, which is the Artin symbol.
+\end{proof}
+
+The ring $\mathcal H_K$ depends only on $K$, and it is defined at every prime of~$K$.
+It is the elliptic counterpart of Habiro's ring.
+Habiro's ring is obtained from the point $1$ of $\Gm$ and the maps $q\mapsto q^k$.
+In the same way, $\mathcal H_K$ is obtained from the section $O_X$ and the operations~$\psi_{k\OK}$.
+
+\subsection{Comparison with the curves of Shimura type}
+
+\begin{proposition}\label{prop:weber}
+\verified[{proof}]
+\uses{prop:weber}{thm:HK,thm:lambdacurve,prop:serre,def:factorial2}
+Let $E$ be a CM curve of Shimura type over $\SH=\OH[1/N]$.
+Let $p_E\colon E\to X_{\SH}=X\times_{\OH}\SH$ be its Weber function.
+\begin{enumerate}
+\item\label{wb:equiv}
+For every maximal ideal $\p$ of $\SK$, we have $p_E\circ\Psip=\psi_\p\circ p_E$.
+\item\label{wb:map}
+Pullback along $p_E$ induces a homomorphism of $\Lambda_{\SK}$-rings $\mathcal H_K\otimes_{\OK}\mathcal O(\SK)\to\HabE^{\OK^\times}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+On geometric points of the generic fibre, the equivariance is the moduli description.
+We check it there, and then compare the divisors.
+
+\eqref{wb:equiv}
+Both sides are morphisms of $\SK$-schemes from the reduced scheme $\Enat$ to the separated scheme~$X_{\SH}$.
+Their equalizer is therefore a closed subscheme.
+Hence they agree if they agree on a dense set of points.
+The geometric points of the generic fibre are dense, because $\Enat$ is flat over~$\SK$.
+Let $x$ be such a point of $E\otimes\overline K$.
+Then $p_E(x)$ is the class of~$(E,x)$.
+By Proposition~\ref{prop:serre}, $\Psip(x)=c_\p\gamma_\p(1\otimes x)$, where $c_\p\circ\gamma_\p\colon\p^{-1}\otimes E\to E$ is an isomorphism of schemes over the automorphism~$\tilde\sigma_\p$.
+Hence $p_E(\Psip(x))$ is the class of $(\p^{-1}\otimes E,1\otimes x)$.
+By item~\eqref{w:lambda} of the list above, this class is $\psi_\p(p_E(x))$.
+
+\eqref{wb:map}
+Let $x$ be a geometric point of $E[k]\otimes\overline K$.
+Then $\psi_{k\OK}(p_E(x))$ is the class of $((k)^{-1}\otimes E,1\otimes x)$.
+Multiplication by $k$ identifies this pair with $(E,kx)=(E,0)$.
+Hence $p_E(x)\in X[k\OK]$.
+The scheme $E[k]$ is flat over $\SH$ with reduced generic fibre.
+Hence it is reduced and equals the closure of its generic fibre.
+It is therefore contained in the closed subscheme $p_E^{-1}(X[k\OK])$.
+Since $p_E$ is finite and flat, $p_E^{-1}(X[k\OK])$ is a relative effective Cartier divisor.
+Hence $p_E^{-1}(X[k\OK])\ge E[k]$ as Cartier divisors, and $p_E^{-1}(\fac n(X))\ge\fac n(E)$.
+Restriction of functions gives maps $\mathcal O(\fac n(X))\otimes_{\OH}\mathcal O(\SH)\to\mathcal O(\fac n(E))$, compatible in~$n$.
+Their image lies in the $\OK^\times$-invariants, and they are equivariant for the Frobenius lifts by part~\eqref{wb:equiv}.
+Taking limits and restricting scalars from $\OH$ to $\OK$ gives the homomorphism.
+\end{proof}
+
+When $w=2$, the homomorphism of Proposition~\ref{prop:weber}\eqref{wb:map} has a variant that is an isomorphism.
+The variant is built on both sides from the torsion prime to~$N$.
+Its target is the ring of invariants of the factor $\HabE^{[\OK]}$ of Proposition~\ref{prop:decomp}.
+The variant is related to Proposition~\ref{prop:weber}\eqref{wb:map} by restriction along $\fac n^\flat(X)\le\fac n(X)$ and by the projection $\HabE\to\HabE^{[\OK]}$.
+All the maps involved are restrictions of functions along $p_E$ to nested closed subschemes of $E$ and $X_{\SH}$, so the resulting square commutes.
+
+\begin{definition}\label{def:primeN}
+For $n\ge1$, let
+\[
+\fac n^\flat(X)=\sum_{k\le n,\ (k,N)=1}X[k\OK],\qquad\fac n^\flat(E)=\sum_{k\le n,\ (k,N)=1}E[k].
+\]
+Put $\mathcal H_K^{\flat,N}=\lim_n\bigl(\mathcal O(\fac n^\flat(X))\otimes_{\OH}\mathcal O(\SH)\bigr)$.
+For the maximal ideals $\p$ of $\SK$, we give it the Frobenius lifts $\psi_\p\otimes\sigma_\p$.
+These are well defined because both factors induce $\sigma_\p$ on~$\OH$.
+As in Theorem~\ref{thm:HK}, they satisfy the congruences of Definition~\ref{def:lambda} level by level.
+Unlike $\mathcal H_K$, the ring $\mathcal H_K^{\flat,N}$ depends on~$N$.
+\end{definition}
+
+\begin{theorem}[the case $w=2$]\label{thm:w2}
+\verified[{proof}]
+\uses{thm:w2}{prop:weber,prop:decomp,thm:lambdacurve,thm:gurney2,facts3}
+Suppose that $w=2$.
+Let $E$ be a CM curve of Shimura type over $\SH=\OH[1/N]$, with Weber function~$p_E$.
+\begin{enumerate}
+\item\label{w2:pull}
+For every $k\ge1$ prime to $N$, we have $p_E^{-1}(X[k\OK]_{\SH})=2E[k]$ as relative effective Cartier divisors on~$E$.
+\item\label{w2:inv}
+Let $Z$ be a relative effective Cartier divisor on $X_{\SH}$, finite over~$\SH$.
+Restriction along $p_E$ identifies $\mathcal O(Z)$ with the $\{\pm1\}$-invariants of $\mathcal O(p_E^{-1}(Z))$.
+\item\label{w2:iso}
+Pullback along $p_E$ induces an isomorphism of $\Lambda_{\SK}$-rings
+\[
+\mathcal H_K^{\flat,N}\xrightarrow{\ \sim\ }\bigl(\HabE^{[\OK]}\bigr)^{\{\pm1\}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof has three steps.
+First we compute the pullbacks of the torsion loci of $X$; they are the doubled torsion divisors of~$E$.
+Second we show that taking invariants under $\{\pm1\}$ is exact on rings of functions on pulled-back divisors.
+This is a computation in a basis, and it needs no assumption on the residue characteristics.
+Third we compare the doubled and the undoubled systems of divisors, which are cofinal.
+
+\eqref{w2:pull}
+The morphism $p_E$ is finite locally free of degree~$2$, and $O_X$ is a section.
+Hence $p_E^{-1}(O_X)$ is a relative effective Cartier divisor on $E$, finite and flat of degree $2$ over~$\SH$.
+On geometric points of the generic fibre, $p_E(x)=O_X$ means $(E,x)\cong(E,0)$.
+Since automorphisms fix the origin, this means $x=0$.
+A relative effective Cartier divisor on the regular surface $E$ that is flat over $\SH$ has no component in a fibre.
+Hence it is the closure of its generic fibre, with the same multiplicities (proof of Lemma~\ref{lem:cyclo}).
+Therefore $p_E^{-1}(O_X)=2O$.
+
+Now let $k$ be prime to~$N$.
+Write $k\OK=\prod\p^{e_\p}$ with $\p$ maximal ideals of~$\SK$.
+Put $\Psi_{(k)}=\prod\Psip^{e_\p}$ and $\psi_{(k)}=\psi_{k\OK}=\prod\psi_\p^{e_\p}$ (Gurney's item~\eqref{w:lambda}).
+By Proposition~\ref{prop:weber}\eqref{wb:equiv}, $p_E\circ\Psi_{(k)}=\psi_{k\OK}\circ p_E$.
+Pullback of Cartier divisors along the finite flat morphism $\Psi_{(k)}$ is additive.
+Hence
+\[
+p_E^{-1}(X[k\OK])=p_E^{-1}\psi_{k\OK}^{-1}(O_X)=\Psi_{(k)}^{-1}p_E^{-1}(O_X)=2\,\Psi_{(k)}^{-1}(O).
+\]
+It remains to show that $\Psi_{(k)}^{-1}(O)=E[k]$.
+Each $\Psip$ has kernel $E[\p]$ and commutes with the~$[\alpha]$.
+Hence it maps $E[\p\mathfrak a]$ into $E[\mathfrak a]$, scheme-theoretically.
+Indeed, let $x$ be a point of $E[\p\mathfrak a]$ and $\alpha\in\mathfrak a$; then $[\alpha]x$ is killed by $\p$, so $[\alpha]\Psip(x)=\Psip([\alpha]x)=0$.
+It follows that $\Psi_{(k)}$ kills $E[k]$, so $E[k]$ is a closed subscheme of $\Psi_{(k)}^{-1}(O)$.
+Both schemes are finite locally free over $\SH$ of degree~$k^2$.
+For $E[k]$, this is Facts~\ref{facts3}\eqref{g:torsion}.
+For $\Psi_{(k)}^{-1}(O)$, note that $\Psi_{(k)}$ is a composite of the isomorphisms $c_\sigma$ and of the isogenies $\psi_\p$, which have degree $\Np$ (Theorem~\ref{thm:gurney2}).
+By the rearrangement in the proof of Lemma~\ref{lem:monoid}, such a composite has the form $c_\sigma\circ f_0$, with $f_0$ an isogeny of degree $\prod\Np^{e_\p}=k^2$.
+(That rearrangement uses only base change, not the hypothesis on Picard groups.)
+Hence $\Psi_{(k)}^{-1}(O)=\ker f_0$ has degree~$k^2$.
+A closed immersion of finite locally free schemes of the same degree is an isomorphism.
+Therefore $\Psi_{(k)}^{-1}(O)=E[k]$.
+
+\eqref{w2:inv}
+The sheaf $p_{E*}\mathcal O_E$ is locally free of rank two over $\mathcal O_{X_{\SH}}$.
+The section $1$ is nonzero in every fibre, so near every point this sheaf has a basis of the form $1,T$.
+Write $[-1]^*T=u+vT$, with $u,v$ local sections of $\mathcal O_{X_{\SH}}$.
+Applying $[-1]^*$ twice gives $v^2=1$ and $u(1+v)=0$.
+The local rings of $X_{\SH}$ are normal domains, so $v=\pm1$.
+If $v=1$, then $2u=0$, so $u=0$, and $[-1]$ would act trivially on $p_{E*}\mathcal O_E$.
+That is impossible, since $[-1]\ne1$ on the generic fibre.
+Hence $[-1]^*T=u-T$.
+Let $g$ be a local equation of~$Z$.
+Then $p_{E*}\mathcal O_E/(g)$ is free over $\mathcal O_{X_{\SH}}/(g)$ with basis $1,T$.
+An element $a+bT$ is invariant exactly when $bu=0$ and $2b=0$ in $\mathcal O_{X_{\SH}}/(g)$.
+Since $Z$ is finite and flat, this ring is torsion-free over~$\SH$.
+Hence $b=0$, and the invariants are $\mathcal O_{X_{\SH}}/(g)$.
+Gluing over an affine cover of the affine scheme $Z$ gives the claim.
+
+\eqref{w2:iso}
+By parts~\eqref{w2:pull} and~\eqref{w2:inv}, restriction along $p_E$ identifies $\mathcal O(\fac n^\flat(X))\otimes_{\OH}\mathcal O(\SH)$ with $\mathcal O(2\fac n^\flat(E))^{\{\pm1\}}$.
+This identification is compatible with the restriction maps in $n$.
+By Proposition~\ref{prop:weber}\eqref{wb:equiv}, it is compatible with the Frobenius lifts.
+
+We now check that three systems of divisors are cofinal in each other.
+First, $(\fac n^\flat(E))_n$ and $(2\fac n^\flat(E))_n$ are cofinal.
+Clearly $\fac n^\flat(E)\le2\fac n^\flat(E)$.
+For the other direction, put $m=Nn+1$, which is prime to~$N$.
+For $k\le n$, we have $2E[k]\le E[k]+E[mk]$.
+The integers $mk$ for distinct $k$ are distinct and larger than $n$, and $mk$ is prime to $N$ when $k$ is.
+Hence $2\fac n^\flat(E)\le\fac{mn}^\flat(E)$.
+Second, $(\fac n^\flat(E))_n$ and $(\fac n^{[\OK]})_n$ of Definition~\ref{def:Npart} are cofinal.
+Group the $\Phi_{\mathfrak d}$ with $\mathfrak d$ prime to~$N$.
+This shows that $\fac n^{[\OK]}=\sum_{k\le n}E[k']$, where $k'$ is the prime-to-$N$ part of~$k$.
+Hence $\fac n^\flat(E)\le\fac n^{[\OK]}$.
+Conversely, each $E[k']$ with $k'\le n$ occurs in $\fac n^{[\OK]}$ at most $n$ times.
+Assigning distinct multiples $m_ik'$ prime to $N$, as above, gives $\fac n^{[\OK]}\le\fac{n'}^\flat(E)$ for some~$n'$.
+
+Cofinal systems with surjective transition maps have the same limit.
+Invariants under a finite group commute with limits.
+Hence
+\[
+\mathcal H_K^{\flat,N}=\lim_n\mathcal O(2\fac n^\flat(E))^{\{\pm1\}}=\Bigl(\lim_n\mathcal O(\fac n^{[\OK]})\Bigr)^{\{\pm1\}}=\bigl(\HabE^{[\OK]}\bigr)^{\{\pm1\}}.
+\]
+The isomorphism respects the $\Lambda_{\SK}$-structures because each level map does.
+\end{proof}
+
+For $w=4$ or $6$, the same argument has to compute the invariants of a cyclic group of order $w$ on a free module with basis $1,T,\dots,T^{w-1}$.
+These invariants need not be exact at the primes dividing~$w$ \speculative.
+
+Gurney introduces divisors $\Theta_{\mathfrak a}$ on $X$ with $X[\mathfrak a]=\sum_{\mathfrak d\mid\mathfrak a}\Theta_{\mathfrak d}$ \verified[{cited: \cite{Gur15}, Remark~4.3.17}].
+They are the counterparts on $X$ of the elliptic cyclotomic divisors of Section~\ref{sec:generalring}.

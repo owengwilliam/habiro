@@ -1,0 +1,568 @@
+Fix a CM curve $E$ of Shimura type over $\SH$ (Definition~\ref{def:shimura}).
+
+\subsection{The ring and its $\Lambda$-structure}
+
+\begin{definition}\label{def:factorial2}
+For $n\ge1$, the \emph{factorial divisor} is the relative effective Cartier divisor $\fac n=\sum_{k=1}^nE[k]$ on~$E$.
+The \emph{elliptic Habiro ring} is the $\mathcal O(\SH)$-algebra
+\[
+\HabE=\lim_n\mathcal O(\fac n),
+\]
+where the limit is taken along the restriction maps of Proposition~\ref{prop:levels2}.
+We also regard $\HabE$ as an $\mathcal O(\SK)$-algebra.
+\end{definition}
+
+\begin{proposition}[levels]\label{prop:levels2}
+\verified[{proof}]
+\uses{prop:levels2}{def:factorial2,facts3,facts}
+Let $h_K=[H:K]$ be the class number.
+Each $\mathcal O(\fac n)$ is a finite locally free $\mathcal O(\SH)$-algebra of rank $\sum_{k\le n}k^2$.
+Hence it is a finite locally free $\mathcal O(\SK)$-algebra of rank $h_K\sum_{k\le n}k^2$.
+The restriction maps $\mathcal O(\fac{n+1})\to\mathcal O(\fac n)$ are surjective.
+Let $\facK n=\sum_{N\mathfrak a\le n}E[\mathfrak a]$, where the sum is over nonzero ideals $\mathfrak a$ of~$\OK$.
+For every $n$ there is an $n'$ with $\facK n\le\fac{n'}$.
+Conversely, $\fac n\le\facK{n^2}$.
+\end{proposition}
+
+\begin{proof}
+The first two claims follow from Facts~\ref{facts3}\eqref{g:torsion} and a comparison of ideal sheaves.
+The comparison of the two systems of divisors is a bookkeeping of multiplicities.
+
+By Facts~\ref{facts3}\eqref{g:torsion}, each $E[k]=E[k\OK]$ is a relative effective Cartier divisor, finite locally free over $\SH$ of rank $N(k\OK)=k^2$.
+By Facts~\ref{facts}\eqref{f:divisor}, so is the sum $\fac n$, of rank $\sum_{k\le n}k^2$.
+Since $\SH$ is finite locally free of rank $h_K$ over $\SK$, the rank over $\SK$ is multiplied by~$h_K$.
+The divisor $\fac n$ is finite over the affine scheme $\SH$, hence affine.
+The ideal sheaf of $\fac{n+1}$ is the product of the ideal sheaves of $\fac n$ and of $E[n+1]$.
+Hence it is contained in the ideal sheaf of $\fac n$, and $\fac n$ is a closed subscheme of $\fac{n+1}$.
+It follows that restriction of functions is surjective.
+
+For the comparison, let $\mathfrak a$ be a nonzero ideal.
+Since $\mathfrak a\bar{\mathfrak a}=N\mathfrak a\cdot\OK$, every element of $N\mathfrak a\cdot\OK$ lies in~$\mathfrak a$.
+Hence a point killed by $\mathfrak a$ is killed by $N\mathfrak a$, and $E[\mathfrak a]$ is a closed subscheme of $E[N\mathfrak a]$.
+By Facts~\ref{facts}\eqref{f:divisor}, $E[\mathfrak a]\le E[N\mathfrak a]$.
+Therefore $\facK n\le\sum_kc_kE[k]$, where $c_k$ is the number of ideals $\mathfrak a$ with $N\mathfrak a=k\le n$.
+Consider the finitely many pairs $(k,i)$ with $1\le i\le c_k$.
+Assign to each pair a multiple $m_{k,i}$ of $k$, choosing all of them distinct; this is possible because each $k$ has infinitely many multiples.
+Then $E[k]\le E[m_{k,i}]$.
+Each $E[m]$ with $m\le n'$ occurs once in $\fac{n'}$, and the $m_{k,i}$ are distinct.
+Hence $\sum_kc_kE[k]\le\sum_{k,i}E[m_{k,i}]\le\fac{n'}$ for $n'\ge\max_{k,i}m_{k,i}$.
+Conversely, for $k\le n$ we have $N(k\OK)=k^2\le n^2$, so $E[k]$ is the term $\mathfrak a=k\OK$ of $\facK{n^2}$.
+These ideals are distinct, so $\fac n\le\facK{n^2}$.
+\end{proof}
+
+\begin{theorem}[$\Lambda_{\SK}$-structure]\label{thm:lambda2}
+\verified[{proof}]
+\uses{thm:lambda2}{def:factorial2,prop:levels2,thm:lambdacurve,def:lambda}
+Let $\p$ be a maximal ideal of~$\SK$.
+Pullback along $\Psip$ preserves the ideal of every $\fac n$.
+It therefore defines an endomorphism $\psi_\p$ of the $\mathcal O(\SK)$-algebra $\HabE$.
+The ring $\HabE$ is flat over $\SK$, and the $\psi_\p$ form a $\Lambda_{\SK}$-structure on $\Spec\HabE$.
+That is, the $\psi_\p$ commute, and
+\[
+\psi_\p(f)\equiv f^{\Np}\pmod{\p\HabE}
+\]
+for all $f\in\HabE$.
+On the subring $\mathcal O(\SH)$, the endomorphism $\psi_\p$ is the Artin symbol~$\artin\p$.
+For $\alpha\in\OK\setminus0$, the pullbacks $\psi^\alpha=[\alpha]^*$ are $\mathcal O(\SH)$-algebra endomorphisms of $\HabE$, and they commute with every~$\psi_\p$.
+\end{theorem}
+
+\begin{proof}
+We check that the ideals are preserved.
+We then prove the congruence at each level, using Theorem~\ref{thm:lambdacurve}.
+Finally we pass to the limit; here $\p$ need not be principal, so the argument differs slightly from that of Proposition~\ref{prop:lambda}.
+
+\emph{Ideals.}
+The ideal of $\fac n$ is the product of the ideals $I_k$ of the $E[k]$ with $k\le n$.
+By Theorem~\ref{thm:lambdacurve}\eqref{lc:torsion}, $\Psip$ maps $E[k]$ into itself.
+Hence $\Psip^*I_k\subseteq I_k$, and $\Psip^*$ maps the product of the $I_k$ into itself.
+The same argument applies to $[\alpha]$, which commutes with $[k]$.
+The resulting endomorphisms of the levels are compatible with the restriction maps, so they define endomorphisms of~$\HabE$.
+
+\emph{Relations.}
+The $\psi_\p$ commute because the $\Psip$ do (Theorem~\ref{thm:lambdacurve}).
+The relation $\psi_\p\psi^\alpha=\psi^\alpha\psi_\p$ follows from Theorem~\ref{thm:lambdacurve}\eqref{lc:alpha}.
+The morphism $\Psip$ covers $\tilde\sigma_\p$ (Theorem~\ref{thm:lambdacurve}\eqref{lc:base}), and $\mathcal O(\SH)$ maps to each $\mathcal O(\fac n)$ through the structure map.
+Hence $\psi_\p$ restricts to $\artin\p$ on $\mathcal O(\SH)$.
+The map from $\mathcal O(\SH)$ to $\HabE$ is injective, because $\fac 1$ is the zero section.
+
+\emph{Flatness.}
+The ring $\HabE$ is a submodule of $\prod_n\mathcal O(\fac n)$, which is a product of torsion-free $\mathcal O(\SK)$-modules.
+Hence $\HabE$ is torsion-free, and therefore flat over the Dedekind ring $\mathcal O(\SK)$.
+
+\emph{Congruence at a level.}
+Let $q=\Np$.
+Since $\fac n$ is affine and flat over $\SK$, we have $\mathcal O(\fac n)/\p\,\mathcal O(\fac n)=\mathcal O(\fac n\otimes_{\OK}\Fp)$.
+The scheme $\fac n\otimes_{\OK}\Fp$ is a closed subscheme of $\Enat\otimes_{\SK}\Fp$, and $\Psip$ preserves it.
+On $\Enat\otimes_{\SK}\Fp$, the reduction of $\Psip$ is the absolute $q$-power Frobenius (Theorem~\ref{thm:lambdacurve}).
+On a closed subscheme, the absolute Frobenius of a scheme restricts to the absolute Frobenius of the subscheme, which acts on functions by $f\mapsto f^q$.
+Hence $\psi_\p f\equiv f^q$ modulo $\p\,\mathcal O(\fac n)$ for $f\in\mathcal O(\fac n)$.
+
+\emph{Passage to the limit.}
+Let $f=(f_n)_n\in\HabE$ and $g=\psi_\p f-f^q$.
+Then $g_n\in\p\,\mathcal O(\fac n)$ for every~$n$.
+The ideal $\p$ is an invertible $\mathcal O(\SK)$-module.
+In particular, it is finitely presented and projective, so the functor $\p\otimes_{\mathcal O(\SK)}-$ commutes with limits.
+For a flat module $M$, the multiplication map $\p\otimes M\to M$ is injective with image $\p M$.
+We apply both facts to the system $(\mathcal O(\fac n))_n$.
+This gives $\p\HabE=\p\otimes\HabE=\lim_n\p\,\mathcal O(\fac n)$.
+In other words, $\p\HabE$ is the set of elements of $\HabE$ whose components lie in $\p\,\mathcal O(\fac n)$ for every~$n$.
+Hence $g\in\p\HabE$.
+\end{proof}
+
+In particular, $\mathcal O(\SH)$, with the Artin symbols as Frobenius lifts, is a $\Lambda_{\SK}$-subring of~$\HabE$.
+Thus the elliptic Habiro ring contains the ring of integers of the Hilbert class field, away from $N$, together with its reciprocity map.
+
+\subsection{Local structure}
+
+Let $\p$ be a maximal ideal of~$\SK$.
+For a prime $\Pfrak$ of $\SH$ over $\p$, write $E_\Pfrak=E\otimes_{\SH}\mathcal O_\Pfrak$, and write $|E\otimes\mathbb F_\Pfrak|$ for the set of closed points of its special fibre.
+For such a point $x$, let $\Ohat_x$ be the completed local ring of $E_\Pfrak$ at $x$, and let $\mathfrak m_x$ be its maximal ideal.
+Let $\mathcal O_\Pfrak(x)$ be the unramified extension of $\mathcal O_\Pfrak$ with residue field~$k(x)$.
+
+\begin{definition}\label{def:localring2}
+The \emph{completion of $\HabE$ at $\p$} is $\HabEp=\lim_n\bigl(\mathcal O(\fac n)\otimes_{\SK}\Op\bigr)$.
+\end{definition}
+
+\begin{proposition}\label{prop:completion2}
+\verified[{proof}]
+\uses{prop:completion2}{def:localring2,prop:levels2,thm:lambda2}
+The natural map from the $\p$-adic completion $\lim_m\HabE/\p^m\HabE$ to $\HabEp$ is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:completion} applies, with $\SK$ in place of $S$.
+We repeat it briefly.
+Each level is finite over $\SK$, so $\mathcal O(\fac n)\otimes_{\SK}\Op=\lim_m\mathcal O(\fac n)/\p^m$.
+Exchanging the limits gives $\HabEp=\lim_m\lim_n\mathcal O(\fac n)/\p^m$.
+Fix~$m$.
+The ideal $\p^m$ is invertible and the levels are flat over~$\SK$.
+Hence the sequence $0\to\p^m\mathcal O(\fac n)\to\mathcal O(\fac n)\to\mathcal O(\fac n)/\p^m\to0$ is exact.
+The system $(\p^m\mathcal O(\fac n))_n=(\p^m\otimes\mathcal O(\fac n))_n$ has surjective transition maps.
+By the Mittag-Leffler condition, $\lim_n\mathcal O(\fac n)/\p^m=\HabE/\lim_n\p^m\mathcal O(\fac n)$.
+As in the proof of Theorem~\ref{thm:lambda2}, $\lim_n\p^m\mathcal O(\fac n)=\p^m\HabE$.
+Hence $\lim_n\mathcal O(\fac n)/\p^m=\HabE/\p^m\HabE$.
+Taking the limit over $m$ gives the claim.
+\end{proof}
+
+\begin{theorem}[local structure]\label{thm:local2}
+\verified[{proof}]
+\uses{thm:local2}{def:localring2,lem:torsion2,lem:closed,prop:levels2,thm:lambda2,facts}
+\begin{enumerate}
+\item\label{t2:prod}
+The natural maps $\mathcal O(\fac n)\otimes_{\SK}\Op\to\Ohat_x/I_{\fac n}\Ohat_x$ induce an isomorphism
+\[
+\HabEp\;\cong\;\prod_{\Pfrak\mid\p}\;\prod_{x\in|E\otimes\mathbb F_\Pfrak|}\Ohat_x.
+\]
+Under this isomorphism, $\psi^\alpha$ is the product of the maps $\Ohat_{[\alpha]x}\to\Ohat_x$ induced by~$[\alpha]$.
+Similarly, $\psi_\p$ is the product of the maps $\Ohat_{\Psip(x)}\to\Ohat_x$ induced by~$\Psip$.
+Each of these maps preserves the factor of every~$\Pfrak$.
+\item\label{t2:coord}
+Let $x\in|E\otimes\mathbb F_\Pfrak|$.
+Let $P$ be a torsion point prime to $\p$ that reduces to a geometric point over~$x$.
+By Lemma~\ref{lem:torsion2}\eqref{l2:lift}, such a point exists, is unique up to the action of $\operatorname{Gal}(\overline H_\Pfrak/H_\Pfrak)$, and is defined over $\mathcal O_\Pfrak(x)$.
+Let $T$ be a coordinate of the formal group of $E_\Pfrak$ at the origin.
+Let $T_P=T\circ\tau_{-P}$, where $\tau_{-P}$ is translation by~$-P$.
+Then $\Ohat_x\cong\mathcal O_\Pfrak(x)[[T_P]]$.
+\item\label{t2:glue}
+Let $Q\in E(\overline H_\Pfrak)$ be a torsion point.
+Then $Q$ reduces to a geometric point over $x$ exactly when $Q-\tau P\in E[\p^\infty]$ for some $\tau\in\operatorname{Gal}(\overline H_\Pfrak/H_\Pfrak)$.
+If $Q-P\in E[\p^\infty]$, then the coordinates satisfy
+\[
+T_P=T(Q-P)+_FT_Q
+\]
+on the formal neighbourhood of $Q$, where $+_F$ is the formal group law.
+Moreover, $T(Q-P)$ has positive valuation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof follows that of Theorem~\ref{thm:local}, with one extra step.
+For part~\eqref{t2:prod}, we first split each level over the primes of $H$ above~$\p$.
+We then decompose each piece by Facts~\ref{facts}\eqref{f:local}, and apply Lemma~\ref{lem:closed} at each closed point.
+Parts~\eqref{t2:coord} and~\eqref{t2:glue} identify the factors, using Lemma~\ref{lem:torsion2}.
+
+\eqref{t2:prod}
+Since $H/K$ is unramified, $\mathcal O(\SH)\otimes_{\SK}\Op=\prod_{\Pfrak\mid\p}\mathcal O_\Pfrak$.
+Hence
+\[
+A_n:=\mathcal O(\fac n)\otimes_{\SK}\Op=\prod_{\Pfrak\mid\p}A_{n,\Pfrak},\qquad A_{n,\Pfrak}=\mathcal O(\fac n)\otimes_{\SH}\mathcal O_\Pfrak,
+\]
+compatibly with the restriction maps.
+Fix~$\Pfrak$.
+The ring $A_{n,\Pfrak}$ is finite over the complete local ring~$\mathcal O_\Pfrak$.
+By Facts~\ref{facts}\eqref{f:local}, it is the product of its localizations at the closed points of $\fac n\otimes\mathbb F_\Pfrak$, and each of these is complete.
+The localization at $x$ is the local ring at $x$ of the closed subscheme $\fac n\otimes\mathcal O_\Pfrak$ of~$E_\Pfrak$.
+Since it is complete, it equals its completion $\Ohat_x/I_n\Ohat_x$, where $I_n$ is the ideal of~$\fac n$.
+For $x\in|E\otimes\mathbb F_\Pfrak|$ not in $\fac n$, this ring is zero.
+Hence
+\[
+A_{n,\Pfrak}=\prod_{x\in|E\otimes\mathbb F_\Pfrak|}\Ohat_x/I_n\Ohat_x.
+\]
+The restriction maps $A_{n+1,\Pfrak}\to A_{n,\Pfrak}$ are the products of the quotient maps, because restriction to a closed subscheme commutes with localization at a closed point.
+A limit of products is the product of the limits, so $\HabEp=\prod_\Pfrak\prod_x\lim_n\Ohat_x/I_n\Ohat_x$.
+
+Fix~$x$.
+The geometric points over $x$ are Galois conjugate, so they all have the same order $m$ in the group $E(\overline{\mathbb F}_\Pfrak)$, and $m$ is finite.
+For each $j\ge1$, the closed subscheme $E[jm]\otimes\mathbb F_\Pfrak$ contains~$x$.
+Hence the ideal of $E[jm]$ in $\Ohat_x$ is contained in~$\mathfrak m_x$.
+The ideal $I_n$ is the product of the ideals of the $E[k]$ with $k\le n$, and these include the $E[jm]$ with $jm\le n$.
+Hence $I_n\Ohat_x\subseteq\mathfrak m_x^{\lfloor n/m\rfloor}$.
+By Lemma~\ref{lem:closed}, applied to the complete noetherian local ring $\Ohat_x$, we get $\lim_n\Ohat_x/I_n\Ohat_x=\Ohat_x$.
+
+The operation $\psi^\alpha$ is pullback along $[\alpha]$, which is a morphism over~$\SH$.
+It maps $\fac n$ into itself, and it maps the formal neighbourhood of $x$ in $E_\Pfrak$ into that of $[\alpha]x$.
+The operation $\psi_\p$ is pullback along $\Psip$.
+This morphism maps $\fac n$ into itself (Theorem~\ref{thm:lambda2}) and covers~$\tilde\sigma_\p$.
+Since $\artin\p$ fixes every prime of $H$ over~$\p$, the automorphism $\tilde\sigma_\p$ extends to an automorphism of~$\mathcal O_\Pfrak$.
+Hence $\Psip$ maps $E_\Pfrak$ to itself, and it maps the formal neighbourhood of $x$ to that of $\Psip(x)$.
+The decomposition of each $A_{n,\Pfrak}$ is therefore compatible with both operations in the stated way.
+
+\eqref{t2:coord}
+By Lemma~\ref{lem:torsion2}\eqref{l2:lift}, $P$ is defined over $\mathcal O_\Pfrak(x)$.
+The base change $E\otimes_{\mathcal O_\Pfrak}\mathcal O_\Pfrak(x)\to E_\Pfrak$ is \'etale.
+The reduction of $P$ is a point over $x$ with the same residue field $k(x)$.
+Hence the two completed local rings agree.
+Translation by $-P$ is an automorphism of $E\otimes_{\mathcal O_\Pfrak}\mathcal O_\Pfrak(x)$ that carries the reduction of $P$ to the origin.
+Hence, on the special fibre, $T_P$ restricts to a uniformizer at the reduction of~$P$.
+Facts~\ref{facts}\eqref{f:smooth} then gives $\Ohat_x\cong\mathcal O_\Pfrak(x)[[T_P]]$.
+
+\eqref{t2:glue}
+The geometric points over $x$ are the conjugates of the reduction of $P$ under $\operatorname{Gal}(\overline H_\Pfrak/H_\Pfrak)$.
+Reduction commutes with this Galois action.
+A torsion point $Q$ reduces to the reduction of $\tau P$ exactly when $Q-\tau P$ reduces to the origin.
+By Lemma~\ref{lem:torsion2}\eqref{l2:kernel}, this happens exactly when $Q-\tau P\in E[\p^\infty]$.
+Suppose that $Q-P\in E[\p^\infty]$.
+Then $Q-P$ reduces to the origin, so it lies in the formal group, and $T(Q-P)$ has positive valuation.
+For a point $y$ near $Q$, both $y-Q$ and $Q-P$ lie in the formal group.
+By the definition of the formal group law,
+\[
+T_P(y)=T\bigl((y-Q)+(Q-P)\bigr)=T(Q-P)+_FT_Q(y).
+\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[integral structure]\label{cor:integral2}
+\verified[{proof}]
+\uses{cor:integral2}{thm:local2,prop:levels2,facts3}
+Let $|\Etors|_H$ be the set of closed points of $E\otimes H$ that are torsion.
+For $y$ in this set, let $\Ohat_{E_H,y}$ be the completed local ring of $E\otimes H$ at~$y$.
+Then the natural map $\HabE\to\prod_{y\in|\Etors|_H}\Ohat_{E_H,y}$ is injective.
+An element $f$ of the target lies in $\HabE$ exactly when the following holds for every maximal ideal $\p$ of~$\SK$: the image of $f$ in $\lim_n\bigl(\mathcal O(\fac n)\otimes_{\SK}\Kp\bigr)$ lies in~$\HabEp$.
+\end{corollary}
+
+\begin{proof}
+As for Corollary~\ref{cor:integral}, we first compute the limit of the rational levels, and then intersect level by level.
+Over $H$, the group schemes $E[k]$ are \'etale (Facts~\ref{facts3}\eqref{g:torsion}).
+Hence, for a closed point $y$ of exact order $m$, the multiplicity of $y$ in $\fac n\otimes H$ is the number of $k\le n$ divisible by~$m$, namely $\lfloor n/m\rfloor$.
+The local ring of $\fac n\otimes H$ at $y$ is therefore $\Ohat_{E_H,y}/\mathfrak m_y^{\lfloor n/m\rfloor}$.
+By the Chinese remainder theorem, $\mathcal O(\fac n)\otimes_{\SH}H$ is the product of these local rings over the $y$ of order at most~$n$.
+Passing to the limit gives $\lim_n\mathcal O(\fac n)\otimes_{\SH}H=\prod_y\Ohat_{E_H,y}$.
+The map from $\HabE$ is injective because each $\mathcal O(\fac n)$ is torsion-free.
+Each $\mathcal O(\fac n)$ is a finite projective module over the Dedekind domain $\mathcal O(\SK)$, and $\mathcal O(\fac n)\otimes_{\SK}K=\mathcal O(\fac n)\otimes_{\SH}H$.
+For such a module $M$, an element of $M\otimes K$ lies in $M$ exactly when, for every maximal ideal $\p$ of~$\SK$, its image in $M\otimes\Kp$ lies in $M\otimes\Op$.
+We apply this to each level.
+Limits commute with these intersections, which gives the description of the image.
+\end{proof}
+
+\subsection{Elliptic cyclotomic divisors}
+
+For a nonzero ideal $\mathfrak d$ of $\OK$, let $\varphi(\mathfrak d)=\#(\OK/\mathfrak d)^\times$.
+
+\begin{definition}\label{def:cyclo2}
+Let $\mathfrak d$ be a nonzero ideal of~$\OK$.
+The \emph{elliptic cyclotomic divisor} of $\mathfrak d$ is the divisor
+\[
+\Phi_{\mathfrak d}=\sum_{\mathfrak e\mid\mathfrak d}\mu(\mathfrak d/\mathfrak e)\,E[\mathfrak e]
+\]
+on $E$, where $\mu$ is the M\"obius function on the nonzero ideals of~$\OK$.
+\end{definition}
+
+The results of Section~\ref{sec:cyclo} carry over, with the same proofs; we state them and indicate the changes.
+
+\begin{lemma}\label{lem:cyclo2}
+\verified[{proof}]
+\uses{lem:cyclo2}{def:cyclo2,facts3,facts}
+The divisor $\Phi_{\mathfrak d}$ is a relative effective Cartier divisor on~$E$.
+It is finite and flat over $\SH$ of degree $\varphi(\mathfrak d)$.
+Its generic fibre is the reduced subscheme of $E\otimes H$ whose geometric points are the torsion points with annihilator exactly~$\mathfrak d$.
+Moreover, $E[\mathfrak d]=\sum_{\mathfrak e\mid\mathfrak d}\Phi_{\mathfrak e}$.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:cyclo} applies, with $H$ in place of $K$ and $\SH$ in place of~$S$.
+The two inputs it uses are supplied by Facts~\ref{facts3}\eqref{g:torsion}.
+First, over $H$ each $E[\mathfrak e]$ is \'etale, so it is the reduced subscheme whose geometric points are the torsion points with annihilator dividing~$\mathfrak e$.
+Second, $E[\mathfrak d](\overline H)$ is free of rank one over $\OK/\mathfrak d$, so the points with annihilator exactly $\mathfrak d$ are its $\varphi(\mathfrak d)$ generators.
+The rest of the argument uses only that $E$ is regular of dimension two and that each $E[\mathfrak e]$ is finite and flat over the Dedekind scheme~$\SH$.
+\end{proof}
+
+\begin{proposition}[special fibres]\label{prop:specialfibre2}
+\verified[{proof}]
+\uses{prop:specialfibre2}{lem:cyclo2,lem:torsion2,facts2}
+Let $\p$ be a maximal ideal of $\SK$, and let $\Pfrak$ be a prime of $\SH$ over~$\p$.
+Write $\mathfrak d=\p^a\mathfrak d_0$ with $\mathfrak d_0\not\subseteq\p$.
+\begin{enumerate}
+\item\label{s2:etale}
+The divisor $\Phi_{\mathfrak d_0}$ is finite \'etale over the local ring of $\SH$ at~$\Pfrak$.
+Its special fibre $\Phi_{\mathfrak d_0}\otimes\mathbb F_\Pfrak$ is reduced and nonempty.
+\item\label{s2:mult}
+As zero-cycles on $E\otimes\mathbb F_\Pfrak$,
+\[
+[\Phi_{\mathfrak d}\otimes\mathbb F_\Pfrak]=\varphi(\p^a)\,[\Phi_{\mathfrak d_0}\otimes\mathbb F_\Pfrak].
+\]
+\item\label{s2:disjoint}
+Let $\mathfrak d_0'\ne\mathfrak d_0$ be another ideal not contained in~$\p$.
+Then $\Phi_{\mathfrak d_0}\otimes\mathbb F_\Pfrak$ and $\Phi_{\mathfrak d_0'}\otimes\mathbb F_\Pfrak$ are disjoint.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:specialfibre} applies, with Lemma~\ref{lem:torsion2} in place of Lemma~\ref{lem:torsion} and $\Pfrak$ in place of~$\p$.
+Since $\mathfrak d_0$ need not be principal, we use $E[\mathfrak d_0]$ in place of $E[\delta_0]$ in part~\eqref{s2:etale}, and $E[\mathfrak d_0\mathfrak d_0']$ in part~\eqref{s2:disjoint}.
+In part~\eqref{s2:mult}, the $\varphi(\p^a)$ points $R$ are the generators of $E[\p^a](\overline H_\Pfrak)\cong\OK/\p^a$.
+\end{proof}
+
+\begin{theorem}[overlaps]\label{thm:overlap2}
+\verified[{proof}]
+\uses{thm:overlap2}{prop:specialfibre2,lem:cyclo2}
+Let $\mathfrak d\ne\mathfrak d'$ be nonzero ideals of~$\OK$.
+The divisors $\Phi_{\mathfrak d}$ and $\Phi_{\mathfrak d'}$ meet if and only if $\mathfrak d'\mathfrak d^{-1}=\p^k$ for some maximal ideal $\p$ of $\SK$ and some integer $k\ne0$.
+In that case, their intersection lies over~$\p$.
+\end{theorem}
+
+\begin{proof}
+The generic fibres are disjoint by Lemma~\ref{lem:cyclo2}, since their points have different annihilators.
+Hence any common point lies over a maximal ideal $\p$ of~$\SK$, at some prime $\Pfrak$ of $\SH$ over~$\p$.
+Write $\mathfrak d=\p^a\mathfrak d_0$ and $\mathfrak d'=\p^{a'}\mathfrak d_0'$ with $\mathfrak d_0,\mathfrak d_0'\not\subseteq\p$.
+By Proposition~\ref{prop:specialfibre2}\eqref{s2:mult}, at every $\Pfrak$ over $\p$, the special fibres have the same supports as $\Phi_{\mathfrak d_0}\otimes\mathbb F_\Pfrak$ and $\Phi_{\mathfrak d_0'}\otimes\mathbb F_\Pfrak$.
+If $\mathfrak d_0=\mathfrak d_0'$, these supports coincide, and they are nonempty by part~\eqref{s2:etale}.
+Otherwise they are disjoint by part~\eqref{s2:disjoint}.
+Finally, $\mathfrak d_0=\mathfrak d_0'$ exactly when $\mathfrak d'\mathfrak d^{-1}$ is a power of~$\p$.
+That power is not $\p^0$, because $\mathfrak d\ne\mathfrak d'$.
+\end{proof}
+
+\subsection{Decomposition and rigidity}\label{ssec:rigidity}
+
+Habiro's ring is an integral domain.
+Moreover, an element of Habiro's ring is determined by its expansion at any single root of unity \verified[{cited: \cite{Hab04}, Theorem~5.4}].
+The ring $\HabE$ is not a domain, because the primes dividing $N$ are inverted.
+Instead, it is an infinite product of rings, one for each possible $N$-part of the annihilator of a torsion point.
+The factor that belongs to the torsion of annihilator prime to $N$ is a domain, and Habiro's rigidity holds for it.
+
+\begin{definition}\label{def:Npart}
+An ideal $\mathfrak c$ of $\OK$ is \emph{supported on $N$} if every prime ideal dividing $\mathfrak c$ divides $N\OK$.
+The unit ideal is supported on~$N$.
+Every nonzero ideal $\mathfrak d$ of $\OK$ factors uniquely as $\mathfrak d=\mathfrak d_N\mathfrak d'$, with $\mathfrak d_N$ supported on $N$ and $\mathfrak d'$ prime to~$N$.
+We call $\mathfrak d_N$ the \emph{$N$-part} of~$\mathfrak d$.
+For an ideal $\mathfrak c$ supported on $N$ and for $n\ge1$, let
+\[
+\fac n^{[\mathfrak c]}=\sum_{k\le n}\ \sum_{\mathfrak d\mid k\OK,\ \mathfrak d_N=\mathfrak c}\Phi_{\mathfrak d},
+\qquad
+\HabE^{[\mathfrak c]}=\lim_n\mathcal O\bigl(\fac n^{[\mathfrak c]}\bigr).
+\]
+Here $\fac n^{[\mathfrak c]}=\emptyset$ when no $\mathfrak d$ occurs.
+\end{definition}
+
+\begin{proposition}[decomposition]\label{prop:decomp}
+\verified[{proof}]
+\uses{prop:decomp}{thm:overlap2,lem:cyclo2,thm:lambda2}
+\begin{enumerate}
+\item\label{dc:sum}
+For every $n$, $\fac n=\sum_{\mathfrak c}\fac n^{[\mathfrak c]}$, where the sum is over the finitely many $\mathfrak c$ supported on $N$ for which $\fac n^{[\mathfrak c]}$ is nonempty.
+The closed subschemes $\fac n^{[\mathfrak c]}$ are pairwise disjoint.
+\item\label{dc:prod}
+Restriction to the $\fac n^{[\mathfrak c]}$ induces an isomorphism of $\Lambda_{\SK}$-rings
+\[
+\HabE\cong\prod_{\mathfrak c}\HabE^{[\mathfrak c]},
+\]
+where the product is over all ideals $\mathfrak c$ supported on~$N$.
+Each $\psi_\p$ preserves each factor.
+\item\label{dc:nonzero}
+Every factor $\HabE^{[\mathfrak c]}$ is nonzero.
+In particular, since $N>1$ (Section~\ref{sec:general}), $\HabE$ has infinitely many idempotents and is not an integral domain.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We sort the elliptic cyclotomic divisors in $\fac n$ by the $N$-parts of their indices.
+By Theorem~\ref{thm:overlap2}, divisors with different $N$-parts never meet.
+We then apply the Chinese remainder theorem level by level.
+
+\eqref{dc:sum}
+By Lemma~\ref{lem:cyclo2}, $E[k]=E[k\OK]=\sum_{\mathfrak d\mid k\OK}\Phi_{\mathfrak d}$.
+Hence $\fac n=\sum_{k\le n}\sum_{\mathfrak d\mid k\OK}\Phi_{\mathfrak d}$, and grouping the terms by $\mathfrak d_N$ gives the first statement.
+Now let $\mathfrak d$ and $\mathfrak d'$ be ideals with different $N$-parts.
+Then $\mathfrak d'\mathfrak d^{-1}$ is not the unit ideal.
+It is also not of the form $\p^k$ with $\p$ a maximal ideal of $\SK$, since such a power has trivial $N$-part.
+By Theorem~\ref{thm:overlap2}, $\Phi_{\mathfrak d}$ and $\Phi_{\mathfrak d'}$ do not meet.
+The support of $\fac n^{[\mathfrak c]}$ is the union of the supports of the $\Phi_{\mathfrak d}$ that occur in it.
+Hence the $\fac n^{[\mathfrak c]}$ for different $\mathfrak c$ are disjoint.
+
+\eqref{dc:prod}
+Effective Cartier divisors with disjoint supports have comaximal ideal sheaves, and the product of these ideal sheaves is their intersection.
+By the Chinese remainder theorem on the affine scheme $\fac n$, restriction is an isomorphism $\mathcal O(\fac n)\cong\prod_{\mathfrak c}\mathcal O(\fac n^{[\mathfrak c]})$.
+These isomorphisms are compatible with the restriction maps in $n$, since $\fac n^{[\mathfrak c]}\le\fac{n+1}^{[\mathfrak c]}$.
+The limit of the products is the product of the limits.
+
+It remains to treat the operations.
+Let $e^{[\mathfrak c]}_n\in\mathcal O(\fac n)$ be the idempotent of $\fac n^{[\mathfrak c]}$.
+The ring $\mathcal O(\fac n)$ is torsion-free over~$\SK$.
+Hence an idempotent of $\mathcal O(\fac n)$ is determined by its image in $\mathcal O(\fac n)\otimes_{\SK}K$, that is, by the set of geometric points of the generic fibre at which it equals~$1$.
+By Lemma~\ref{lem:cyclo2}, the geometric points of the generic fibre of $\fac n^{[\mathfrak c]}$ are the torsion points $P$ with two properties: $\Ann(P)$ divides $k\OK$ for some $k\le n$, and $\Ann(P)_N=\mathfrak c$.
+Let $\p$ be a maximal ideal of~$\SK$.
+Since $\Psip$ is not a morphism over~$\SH$, we work with geometric points of $\Enat$ over~$\overline K$.
+On such points, $\Psip=c_\p\circ\psi_\p$ is a group homomorphism, because $\psi_\p$ is a homomorphism and the projection $c_\p$ respects the group laws.
+Its kernel is $E[\p]$ (Theorem~\ref{thm:gurney2}).
+This kernel meets $E[\mathfrak c']$ trivially for every $\mathfrak c'$ supported on~$N$.
+Moreover, $\Psip$ commutes with the $[\alpha]$ (Theorem~\ref{thm:lambdacurve}\eqref{lc:alpha}).
+Hence $\Psip$ maps the finite set of geometric points of $E[\mathfrak c']$ injectively, and therefore bijectively, onto itself.
+It follows that $\Psip$ preserves the $N$-part of the annihilator of every torsion point.
+Therefore $\psi_\p(e^{[\mathfrak c]}_n)=e^{[\mathfrak c]}_n\circ\Psip$ equals $1$ exactly at the points of $\fac n$ whose annihilator has $N$-part~$\mathfrak c$.
+That is, $\psi_\p(e^{[\mathfrak c]}_n)=e^{[\mathfrak c]}_n$, and $\psi_\p$ preserves each factor.
+A product of rings satisfies the congruences of Definition~\ref{def:lambda} exactly when each factor does.
+Hence the isomorphism is one of $\Lambda_{\SK}$-rings.
+
+The operations $\psi^\alpha=[\alpha]^*$ with $\alpha$ not prime to $N$ do not preserve the factors, because $[\alpha]$ changes the $N$-part of annihilators.
+More precisely, $\psi^\alpha(e^{[\mathfrak c]})$ is the sum of the $e^{[\mathfrak c']}$ over the $\mathfrak c'$ that $[\alpha]$ sends to~$\mathfrak c$.
+Nevertheless, the quotient $\HabE^{[\OK]}$ inherits every $\psi^\alpha$.
+Indeed, $[\alpha]$ maps torsion of annihilator prime to $N$ to torsion of annihilator prime to~$N$, so $e^{[\OK]}\psi^\alpha(e^{[\OK]})=e^{[\OK]}$.
+
+\eqref{dc:nonzero}
+Let $\mathfrak c$ be supported on $N$, and put $k=\#(\OK/\mathfrak c)$.
+Then $\mathfrak c$ divides $k\OK$, so $\Phi_{\mathfrak c}$ occurs in $\fac n^{[\mathfrak c]}$ for $n\ge k$.
+By Lemma~\ref{lem:cyclo2}, $\Phi_{\mathfrak c}$ is nonempty, of degree $\varphi(\mathfrak c)>0$.
+The transition maps are surjective, so $\HabE^{[\mathfrak c]}$ surjects onto $\mathcal O(\fac k^{[\mathfrak c]})\ne0$.
+Since $N>1$, there are infinitely many ideals supported on~$N$.
+\end{proof}
+
+The same phenomenon occurs for Habiro's ring with $N$ inverted.
+Over $\Z$, the cyclotomic polynomials $\Phi_m$ and $\Phi_{m'}$ are comaximal unless $m'/m$ is a power of a single prime \cite[Lemma~4.1]{Hab04}.
+Hence, over $\Z[1/N]$, they generate the unit ideal whenever the parts of $m$ and $m'$ supported on the primes dividing $N$ differ.
+It follows that $\lim_n\Z[1/N][q]/(q;q)_n$ splits according to that part of the order of a root of unity.
+The factor of $\HabE$ that corresponds to Habiro's ring itself is $\HabE^{[\OK]}$, which is built from the torsion of annihilator prime to~$N$.
+
+\begin{lemma}\label{lem:reexpand}
+\verified[{proof}]
+\uses{lem:reexpand}{thm:local2}
+Let $\p$ be a maximal ideal of $\SK$, and let $\Pfrak$ be a prime of $\SH$ over~$\p$.
+Let $x$ be a closed point of $E\otimes\mathbb F_\Pfrak$, with $\Ohat_x\cong\mathcal O_\Pfrak(x)[[T_P]]$ as in Theorem~\ref{thm:local2}\eqref{t2:coord}.
+Let $Q\in E(\overline H_\Pfrak)$ be a torsion point that reduces to a geometric point over $x$, with $Q-P\in E[\p^\infty]$.
+Then the map from $\Ohat_x$ to the completed local ring $\overline H_\Pfrak[[T_Q]]$ of $E\otimes\overline H_\Pfrak$ at $Q$ is injective.
+\end{lemma}
+
+\begin{proof}
+We write the map as a substitution of power series.
+We then use the fact that a nonzero integral power series has only finitely many zeros in the open unit disc.
+
+By Theorem~\ref{thm:local2}\eqref{t2:glue}, the map sends $g(T_P)$ to $g(c+_FT_Q)$, where $c=T(Q-P)$ has positive valuation.
+The substituted series converges coefficientwise in the complete field generated over $\mathcal O_\Pfrak(x)$ by~$c$.
+This is because $c+_FT_Q$ has constant term $c$ of positive valuation, and $g$ has integral coefficients.
+Suppose that $g(c+_FT_Q)=0$.
+Let $\mathbb C_p$ be the completion of $\overline H_\Pfrak$, and evaluate at points $t$ of the open unit disc of~$\mathbb C_p$.
+Then $g$ vanishes at every point $c+_Ft$.
+Translation by $c$ in the formal group is a bijection of the open unit disc.
+Hence $g$ vanishes on the whole open unit disc.
+Suppose that $g\ne0$.
+Write $g=\varpi^a g_1$, where $\varpi$ is a uniformizer of $\mathcal O_\Pfrak(x)$ and $g_1$ is not divisible by~$\varpi$.
+By Weierstrass preparation \accepted[{standard}], $g_1$ is a unit times a distinguished polynomial.
+A distinguished polynomial has only finitely many zeros in the open unit disc, which is a contradiction.
+Hence $g=0$.
+\end{proof}
+
+\begin{theorem}[rigidity]\label{thm:rigidity}
+\verified[{proof}]
+\uses{thm:rigidity}{prop:decomp,lem:reexpand,cor:integral2,thm:local2,lem:torsion2}
+The map from $\HabE^{[\OK]}$ to the completed local ring $\Ohat_{E_H,O}\cong H[[T]]$ of $E\otimes H$ at the origin is injective.
+Consequently, $\HabE^{[\OK]}$ is an integral domain, and an element of it is determined by its expansion at the origin.
+More generally, an element of $\HabE^{[\OK]}$ is determined by its expansion at any single torsion point of annihilator prime to~$N$.
+\end{theorem}
+
+\begin{proof}
+The proof has two parts.
+First we fix one good prime $\p$, and show that an element vanishing at one torsion point also vanishes at every torsion point that differs from it by $\p$-power torsion.
+Then we walk from the origin to any torsion point of annihilator prime to $N$, one prime at a time.
+Corollary~\ref{cor:integral2} then shows that the element is zero.
+
+\emph{Expansions.}
+By Corollary~\ref{cor:integral2} and Proposition~\ref{prop:decomp}, an element $f$ of $\HabE^{[\OK]}$ is determined by its expansions $f_y\in\Ohat_{E_H,y}$ at the closed torsion points $y$ of $E\otimes H$ whose annihilator is prime to~$N$.
+For such a point $y$ and a geometric point $Q$ over $y$, write $f_Q$ for the image of $f_y$ in $\overline H[[T_Q]]$.
+The map $\Ohat_{E_H,y}\to\prod_{Q\mid y}\overline H[[T_Q]]$ is injective and $\operatorname{Gal}(\overline H/H)$-equivariant, and $f_y\otimes1$ is invariant.
+Hence $f_y=0$ if and only if $f_Q=0$ for one $Q$ over~$y$.
+For an embedding $\overline H\to\overline H_\Pfrak$, the map $\overline H[[T_Q]]\to\overline H_\Pfrak[[T_Q]]$ is injective.
+
+\emph{One step.}
+Let $\p$ be a maximal ideal of $\SK$ and $\Pfrak$ a prime of $\SH$ over~$\p$, and fix an embedding $\overline H\to\overline H_\Pfrak$.
+Let $Q$ and $Q'$ be torsion points with $Q'-Q\in E[\p^\infty]$.
+We claim that $f_Q=0$ implies $f_{Q'}=0$.
+By Lemma~\ref{lem:torsion2}\eqref{l2:kernel}, $Q'-Q$ reduces to the origin.
+Hence $Q$ and $Q'$ reduce to the same geometric point, which lies over a closed point $x$ of $E\otimes\mathbb F_\Pfrak$.
+By Theorem~\ref{thm:local2}\eqref{t2:glue}, after replacing $P$ by a Galois conjugate, there is a torsion point $P$ prime to $\p$ over $x$ with $Q-P\in E[\p^\infty]$.
+Then also $Q'-P\in E[\p^\infty]$.
+
+We now compare expansions.
+The image of $f$ in $\HabEp$ has an $x$-component $f_x\in\Ohat_x$.
+We claim that the images of $f_x$ under the maps of Lemma~\ref{lem:reexpand} are $f_Q$ and~$f_{Q'}$.
+At every level, $\mathcal O(\fac n)\otimes_{\SK}\Kp$ is the product of the rings $(\Ohat_x/I_n\Ohat_x)[1/\p]$.
+Each of these rings is the product of the local rings of $\fac n\otimes\Kp$ at the closed points specializing to~$x$ (proof of Theorem~\ref{thm:local2}).
+Consider the local ring of $\fac n\otimes\Kp$ at the closed point under~$Q$.
+It is the same quotient of $\Ohat_{E_H,y}\otimes_H\Kp$, whether it is reached through $\Ohat_x$ or through the generic fibre.
+Hence the two expansions agree level by level, and therefore in the limit.
+This proves the claim.
+Now suppose that $f_Q=0$.
+Then $f_x=0$ by Lemma~\ref{lem:reexpand}, and therefore $f_{Q'}=0$.
+
+\emph{The walk.}
+Suppose that $f_O=0$, and let $Q$ be a torsion point whose annihilator $\mathfrak a$ is prime to~$N$.
+Write $\mathfrak a=\p_1^{e_1}\cdots\p_r^{e_r}$ with distinct maximal ideals $\p_i$ of~$\SK$.
+By the Chinese remainder theorem, $Q=Q_1+\dots+Q_r$ with $Q_i\in E[\p_i^\infty]$.
+For $i=1,\dots,r$, set $Q^{(i)}=Q_1+\dots+Q_i$, with $Q^{(0)}=O$.
+Apply the step to $Q^{(i-1)}$ and $Q^{(i)}=Q^{(i-1)}+Q_i$, with $\p=\p_i$.
+This gives $f_{Q^{(i)}}=0$ for each $i$, and in particular $f_Q=0$.
+Hence $f_y=0$ for every $y$, and $f=0$.
+The same walk can start from any torsion point of annihilator prime to~$N$, which gives the last statement.
+Finally, $\Ohat_{E_H,O}$ is a power series ring over a field, hence a domain, and $\HabE^{[\OK]}$ embeds in it.
+\end{proof}
+
+Rigidity also shows that the elements of $\HabE$ cannot come from rational functions on~$E$.
+This is a contrast with Habiro's ring, which contains $\Z[q^{\pm1}]$.
+
+\begin{proposition}\label{prop:norational}
+\verified[{proof}]
+\uses{prop:norational}{thm:rigidity,lem:reexpand,thm:local2,lem:torsion2}
+Let $\varphi$ be a rational function on $E\otimes H$ that is regular at every torsion point.
+Suppose that the expansions of $\varphi$ at the closed torsion points of $E\otimes H$ form an element of $\HabE$ (Corollary~\ref{cor:integral2}).
+Then $\varphi$ is constant.
+\end{proposition}
+
+\begin{proof}
+The idea is to find a good prime at which a pole of $\varphi$ lies in the residue disc of a torsion point.
+On that disc, the corresponding factor of $\HabEp$ consists of power series that converge on the whole disc, which leaves no room for a pole.
+
+Suppose that $\varphi$ is not constant.
+Then it has a pole at some point $R\in E(\overline H)$, and $R$ is not a torsion point.
+Let $\p$ be a maximal ideal of $\SK$ and $\Pfrak$ a prime of $\SH$ over~$\p$, and fix an embedding $\overline H\to\overline H_\Pfrak$.
+By properness, $R$ reduces to a geometric point of $E\otimes\overline{\mathbb F}_\Pfrak$, which lies over a closed point~$x$.
+By Lemma~\ref{lem:torsion2}\eqref{l2:lift}, $x$ is also the reduction of a torsion point $P$ prime to~$\p$.
+By hypothesis and Theorem~\ref{thm:local2}\eqref{t2:prod}, the expansion of $\varphi$ at $P$ is the image of an element $g$ of $\Ohat_x\cong\mathcal O_\Pfrak(x)[[T_P]]$.
+Hence this expansion is a power series in $T_P$ with integral coefficients, and it converges on the open unit disc of~$\mathbb C_p$.
+
+On the other hand, $T_P$ identifies the residue disc of $x$ with that open disc.
+Here the residue disc is the set of points of $E(\mathbb C_p)$ that reduce to the reduction of~$P$.
+On this disc, $\varphi$ is a meromorphic function with a pole at $R$, where $|T_P(R)|<1$.
+The expansion of $\varphi$ at $P$ agrees with $g$ near~$P$, and $g$ is analytic on the whole disc.
+Choose a closed disc of radius less than one that contains $P$ and~$R$.
+Remove from it arbitrarily small open discs around the finitely many poles of $\varphi$ in it.
+The result is a connected affinoid, on which $\varphi=g$ by the identity principle for rigid analytic functions \accepted[{standard}].
+Hence $|\varphi|=|g|$ stays bounded on circles around $R$ of arbitrarily small radius.
+This contradicts the pole at~$R$.
+\end{proof}
+
+Hence every element of $\HabE$ outside $\mathcal O(\SH)$ is not given by a rational function.
+In this respect such elements resemble the elements $\sum_n a_n(q;q)_n$ of Habiro's ring that do not lie in $\Z[q^{\pm1}]$.
+Finding natural examples, for instance from theta functions (Remark~\ref{rem:thetaclassical}), is the main open problem that the present paper leaves.
+
+The canonical ring $\mathcal H_K$ of Section~\ref{sec:canonical} inverts no prime.
+We expect it to be a domain with the same rigidity property \plausible.
+A proof along the lines above needs the local structure of $\mathcal H_K$ at every prime.
+This includes the primes dividing~$w$, where the curves of Shimura type are ramified over the Weber curve.
+Theorem~\ref{thm:w2} relates $\mathcal H_K$ to $\HabE^{[\OK]}$ only when $w=2$, only with $N$ inverted, and only on the torsion prime to~$N$.

@@ -1,0 +1,47 @@
+The computations cited in the text are in three scripts.
+The script \textit{p1\_checks.py} uses exact arithmetic in $\OK$ for the curve of Example~\ref{ex:running}.
+The script \textit{p1\_q15\_checks.py} uses PARI/GP for the curve of Example~\ref{ex:q15}.
+The script \textit{flat\_check.py} uses Gr\"obner bases in SymPy for Proposition~\ref{prop:HAnonflat}.
+The scripts are available from the author.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Check & What it verifies & Used in \\
+\midrule
+R2 & $X\circ[\pip]\equiv X^{q}$ modulo $\p$ for $\pip=-3$ ($q=9$) and $\pip=3-2\omega$ ($q=11$); fails for $1+2\omega$ & Example~\ref{ex:frob} \\
+\addlinespace
+R3 & Weierstrass degrees of $[\alpha]_F(T)$, $T=-X/Y$, through $T^{24}$, at $3$ and at $(3-2\omega)$ & Example~\ref{ex:wdeg} \\
+\addlinespace
+N1 & at $11=\p\bar\p$: $E[3-2\omega]\setminus0$ reduces to the origin mod $\p$, to ten distinct points mod $\bar\p$; same for $1+2\omega$ & Example~\ref{ex:overlap} \\
+\addlinespace
+H2 & $F^k\,\|\,f_{2p}$ mod $p$ with $k=(\Np-1)/2$, for $p=3,5,13$ (inert) and $p=11,23$ (split) & Example~\ref{ex:overlap} \\
+\addlinespace
+H3 & $v_p\operatorname{Res}(F,f_{2p})=3$ for $p=3,5,11$; the resultants of $F$ with the $3$- and $5$-division polynomials involve only $2,7$ & Example~\ref{ex:overlap} \\
+\addlinespace
+H6 & $f_m,f_n$ share a root mod $\ell$ iff $n/m$ is a power of $\ell$; seven pairs, $\ell=3,5,11,13$ & Example~\ref{ex:overlap} \\
+\addlinespace
+Q1 & $j(E)$ and its conjugate $j((1+\sqrt{-15})/2)$ (numerical) & Example~\ref{ex:q15} \\
+\addlinespace
+Q2 & norm of the discriminant $3^{12}$; conductor $\Pfrak_3^2$ & Example~\ref{ex:q15} \\
+\addlinespace
+Q3 & the two quotients by $E[\p]$, $E[\bar\p]$ are isomorphic to $\sigma_\p^*E$ over $H$ & Example~\ref{ex:q15} \\
+\addlinespace
+Q4 & $E[\p]$ by valuations; $E\to\sigma_\p^*E$ reduces to $(x^2,y^2)$ mod $\p\OH$ for one of the two isomorphisms (exact on the $x$-map, at all five finite $\mathbb F_4$-points); not mod $\bar\p\OH$ & Example~\ref{ex:q15} \\
+\addlinespace
+M1 & cocycle $g_{[\alpha\beta]}=[\alpha]^*g_{[\beta]}\cdot g_{[\alpha]}^{N\beta}$ as polynomials in $X$, five pairs & Example~\ref{ex:thetarunning} \\
+\addlinespace
+M2 & $\pip^2B_{\pip}(X)\equiv1$ mod $\p$ for $\pip=-3,-5,3-2\omega,-5+2\omega$ & Example~\ref{ex:thetarunning} \\
+\addlinespace
+R1 & $(\theta(\alpha z)/\theta(z)^{N\alpha})^2=\alpha^2B_\alpha(\wp)$ through $z^{28}$, eight $\alpha$; fails for $c=0$ & Example~\ref{ex:thetarunning} \\
+\addlinespace
+E1 & $c(\Lambda)=\sum\wp(R)/(\alpha^2-N\alpha)=1$ for eight $\alpha$, exact & Example~\ref{ex:thetarunning} \\
+\addlinespace
+G1 & $c(\Lambda)=1$ from $E_2^*$, numerically; the lattice reproduces $g_2=140$, $g_3=392$ & Example~\ref{ex:thetarunning} \\
+\addlinespace
+Q5 & $g_{\Psip}=\lambda^2(x-x(P_\p))\equiv1$ mod $\p\OH$, not mod $\bar\p\OH$ & Example~\ref{ex:thetaq15} \\
+\addlinespace
+F1 & in $\widehat{\mathbb G}_m^2$ over $\Z_p$, $\dim$ of $\Z[x,y]/\mathfrak n^{p-1}I_p$ over $\Q$ and over $\mathbb F_p$: $(6,6),(14,15),(39,45),(76,91)$ for $p=2,3,5,7$ & Proposition~\ref{prop:HAnonflat} \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,22 @@
+   RESCALED z = varpi z': min over n of v(Dz_n) + n/(p^2-1) = 155/168 at n = 155; worst [(155, '155/168'), (1, '169/168'), (11, '179/168'), (179, '179/168'), (23, '191/168'), (59, '227/168')]
+inert p=13, Frobenius lift z -> -1 p z: greedy c with v=3; coefficients with v<1 after greedy c: [(155, 0), (159, 0), (161, 0), (163, 0), (165, 0), (169, 0), (173, 0), (175, 0), (177, 0), (179, 0)]
+   exhaustive search: c = p^L u, u mod p^k: L=-1 k=4, admissible classes: []
+   ansatz c/z + span{z^k : k in []}: solvable = False (scales [-1])
+   ansatz c/z + span{z^k : k in [14]}: solvable = False (scales [-1, -3])
+   ansatz c/z + span{z^k : k in [13]}: solvable = False (scales [-1, -5])
+   ansatz c/z + span{z^k : k in [15]}: solvable = False (scales [-1, -3])
+   ansatz c/z + span{z^k : k in [14, 28]}: solvable = False (scales [-1, -3, -3])
+   ansatz c/z + span{z^k : k in [12]}: solvable = False (scales [-1, -4])
+   ansatz c/z + span{z^k : k in [2, 14]}: solvable = False (scales [-1, 0, -3])
+   ansatz c/z + span{z^k : k in [14, 27]}: solvable = False (scales [-1, -3, -4])
+   RESCALED z = varpi z': min over n of v(Dz_n) + n/(p^2-1) = 155/168 at n = 155; worst [(155, '155/168'), (1, '169/168'), (11, '179/168'), (179, '179/168'), (23, '191/168'), (59, '227/168')]
+inert p=13, Frobenius lift z -> +1 p z: greedy c with v=3; coefficients with v<1 after greedy c: [(155, 0), (159, 0), (161, 0), (163, 0), (165, 0), (169, 0), (173, 0), (175, 0), (177, 0), (179, 0)]
+   exhaustive search: c = p^L u, u mod p^k: L=-1 k=4, admissible classes: []
+   ansatz c/z + span{z^k : k in []}: solvable = False (scales [-1])
+   ansatz c/z + span{z^k : k in [14]}: solvable = False (scales [-1, -3])
+   ansatz c/z + span{z^k : k in [13]}: solvable = False (scales [-1, -5])
+   ansatz c/z + span{z^k : k in [15]}: solvable = False (scales [-1, -3])
+   ansatz c/z + span{z^k : k in [14, 28]}: solvable = False (scales [-1, -3, -3])
+   ansatz c/z + span{z^k : k in [12]}: solvable = False (scales [-1, -4])
+   ansatz c/z + span{z^k : k in [2, 14]}: solvable = False (scales [-1, 0, -3])
+   ansatz c/z + span{z^k : k in [14, 27]}: solvable = False (scales [-1, -3, -4])

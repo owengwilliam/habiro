@@ -1,0 +1,118 @@
+Throughout, $K$ is an imaginary quadratic field, with ring of integers~$\OK$ and Hilbert class field~$H$.
+Its unit group $\OK^\times$ has order $w\in\{2,4,6\}$.
+We fix an algebraic closure $\Kbar$ of~$K$ containing~$H$, and put $G_K=\mathrm{Gal}(\Kbar/K)$.
+We write $\Id$ for the monoid of non-zero ideals of~$\OK$, and $\Nm\,\mathfrak a=\#\OK/\mathfrak a$.
+For a maximal ideal~$\p$, we write $q=\Np$.
+
+\subsection{\texorpdfstring{$\Lambda$}{Lambda}-rings and \texorpdfstring{$\Lambda$}{Lambda}-orders}
+
+We use the definitions of \cite[§2]{EH-RayClass}, which follow \cite{Bor09, BdS18}.
+Let $P$ be a set of maximal ideals of~$\OK$.
+Let $B$ be a flat algebra over~$\OK$, or over a localization of~$\OK$ in which the ideals of~$P$ are not inverted.
+A \emph{$\Lambda_P$-structure} on~$B$ is a family of pairwise commuting $\OK$-algebra endomorphisms $\psi_{\p}$, for $\p\in P$, with $\psi_{\p}(b)\equiv b^{\Np}\bmod\p B$.
+For an ideal $\mathfrak a=\prod\p^{e_\p}$ supported on~$P$, we put $\psi_{\mathfrak a}=\prod\psi_\p^{e_\p}$.
+When $P$ is the set of all maximal ideals, we write~$\Lambda$.
+We use the same words for algebras over a complete discrete valuation ring $\Oq\supseteq\OK$ with maximal ideal~$\p\Oq$, with the single operator~$\psi_\p$.
+
+\begin{definition}\label{def:order}
+Let $A'$ be a noetherian domain.
+In this paper, $A'$ is $\OK$, a localization of~$\OK$, or the completion $\Oq$ of~$\OK$ at a prime.
+Let $P$ be as above, and let $\mathcal E$ be a finite étale algebra over the fraction field of~$A'$, with a $\Lambda_P$-structure.
+A \emph{$\Lambda_P$-order over~$A'$} in~$\mathcal E$ is a sub-$A'$-algebra $B\subseteq\mathcal E$ with the following properties:
+it is finite over~$A'$; and $\psi_\p(B)\subseteq B$ and $\psi_{\p}(b)\equiv b^{\Np}\bmod\p B$ for all $\p\in P$ and $b\in B$.
+A $\Lambda_P$-order is \emph{maximal} if it contains every other.
+A finite flat $A'$-algebra $B$ with a $\Lambda_P$-structure is \emph{$\Lambda_P$-normal} if it is the maximal $\Lambda_P$-order in $\mathrm{Frac}(A')\otimes_{A'}B$.
+When $A'=\Oq$ is a complete discrete valuation ring with uniformizer~$\pi$ and a single operator, we speak of \emph{$\Lambda_\pi$-orders}.
+\end{definition}
+
+Maximal $\Lambda_P$-orders exist \cite[§2.1]{BdS18}.
+Indeed, every $\Lambda_P$-order lies in the integral closure of~$A'$, which is finite, and two $\Lambda_P$-orders generate a third.
+We use three facts.
+
+\begin{proposition}[{\cite[Prop.~2.2]{BdS18}}]\label{prop:bds22}
+\verified[{cited: \cite[Prop.~2.2]{BdS18}}]
+Let $A'$ be a localization of~$\OK$, and let $P$ be the set of maximal ideals of~$A'$.
+Let $B$ be a finite flat $A'$-algebra with a $\Lambda_P$-structure.
+\begin{enumerate}
+\item\label{b:local} Suppose that $\Oq_\p\otimes_{A'}B$ is $\Lambda_\p$-normal over the completion $\Oq_\p$ for every $\p\in P$.
+Then $B$ is $\Lambda_P$-normal over~$A'$.
+\item\label{b:inv} Suppose that $B$ is $\Lambda_P$-normal, and that a group~$G$ acts on~$B$ by $\Lambda_P$-automorphisms.
+Then $B^G$ is $\Lambda_P$-normal.
+\item\label{b:prod} A product $B_1\times B_2$ of $\Lambda_P$-rings is $\Lambda_P$-normal if and only if $B_1$ and $B_2$ are.
+\end{enumerate}
+\end{proposition}
+
+The proof of part~\eqref{b:prod} in \cite[Prop.~2.2(3)]{BdS18} applies verbatim over a complete discrete valuation ring with a single operator.
+
+\subsection{The Deligne--Ribet monoid and ray class algebras}
+
+Since $K$ has no real places, cycles are ideals.
+Let $\mathfrak f$ be a non-zero ideal of~$\OK$.
+Two ideals $\mathfrak a,\mathfrak b\in\Id$ are $\mathfrak f$-equivalent if two conditions hold:
+they have the same greatest common divisor $\mathfrak d$ with~$\mathfrak f$;
+and $\mathfrak a\mathfrak d^{-1}$ and $\mathfrak b\mathfrak d^{-1}$ have the same class in the ray class group $\mathrm{Cl}(\mathfrak f\mathfrak d^{-1})$.
+The quotient $\DR{\mathfrak f}=\Id/\!\sim_{\mathfrak f}$ is the \emph{Deligne--Ribet monoid} \cite[§4]{BdS18}.
+As a set, $\DR{\mathfrak f}=\coprod_{\mathfrak d\mid\mathfrak f}[\mathfrak d]\,\mathrm{Cl}(\mathfrak f\mathfrak d^{-1})$, and its units form $\mathrm{Cl}(\mathfrak f)$.
+The group $G_K$ acts on $\DR{\mathfrak f}$ through the Artin map $G_K\to\mathrm{Cl}(\mathfrak f)$.
+The Artin map is normalized so that an arithmetic Frobenius at~$\p\nmid\mathfrak f$ maps to the class of~$\p$ \cite[(4.1.6)--(4.1.8)]{BdS18}.
+If $K$ has class number one, then $\DR{\mathfrak f}=(\OK/\mathfrak f)^\circ/\OK^\times$, the multiplicative monoid of $\OK/\mathfrak f$ modulo units, and $(\alpha)$ acts by multiplication by~$\alpha$ \cite[(4.5)]{BdS18}.
+\verified[{cited}]
+
+\begin{theorem}[Borger--de~Smit {\cite[Thm.~1.2]{BdS18}}]\label{thm:bds}
+\verified[{cited}]
+Consider the category of finite étale $K$-algebras with $\Lambda$-structure that admit an integral model, that is, a $\Lambda$-order spanning the algebra.
+This category is anti-equivalent to the category of finite sets with a continuous action of $\varprojlim_{\mathfrak f}\DR{\mathfrak f}$.
+The anti-equivalence sends $E$ to $\mathrm{Hom}_K(E,\Kbar)$, with $G_K$ acting on the target and $\mathfrak a\in\Id$ acting by $s\mapsto s\circ\psi_{\mathfrak a}$.
+\end{theorem}
+
+\begin{definition}[{\cite[§7.4]{BdS18}}]\label{def:rayclass}
+Let $K\otimes\Rf{\mathfrak f}$ be the finite étale $K$-algebra that corresponds to $\DR{\mathfrak f}$ acting on itself.
+The \emph{ray class algebra} $\Rf{\mathfrak f}$ is the maximal $\Lambda$-order over~$\OK$ in this algebra.
+\end{definition}
+
+We have $K\otimes\Rf{\mathfrak f}=\prod_{\mathfrak d\mid\mathfrak f}K(\mathfrak f\mathfrak d^{-1})$, a product of ray class fields.
+Let $\mathfrak f\mid\mathfrak f'=\mathfrak f\mathfrak a$.
+The injection $\iota_{\mathfrak a}:\DR{\mathfrak f}\to\DR{\mathfrak f'}$, $[\mathfrak b]\mapsto[\mathfrak a\mathfrak b]$, induces a surjection of $\Lambda$-rings $\Rf{\mathfrak f'}\to\Rf{\mathfrak f}$.
+Borger and de~Smit write this surjection $\psi_{\mathfrak a}$ \cite[§7.5, (12.3.40)]{BdS18}.
+For $\mathfrak f=(1)$, it is a map $\psi_{\mathfrak a}:\Rf{\mathfrak a}\to\Rf{(1)}=\OH$.
+\verified[{cited}]
+
+\subsection{CM curves and their Frobenius lifts}
+
+We use the CM curves of \cite{EH-Construction}.
+
+Suppose first that $K$ has class number one.
+A \emph{CM curve over $S=\OK[1/N]$} is an elliptic curve~$E$ over~$S$, with a ring isomorphism $\alpha\mapsto[\alpha]$ from $\OK$ to $\mathrm{End}_S(E)$ normalized by $[\alpha]^*\omega=\alpha\omega$ for invariant differentials~$\omega$ \cite[Def.~2.1]{EH-Construction}.
+For each maximal ideal $\p$ of~$S$, there is a unique $\pi_\p\in\OK$ such that $[\pi_\p]$ reduces modulo~$\p$ to the relative $q$-power Frobenius of $E\otimes\Fp$.
+We call it the \emph{Frobenius element}; it generates~$\p$ \cite[Thm.~2.4]{EH-Construction} (Gurney \cite[Lemma~5.2, Thm.~5.3]{Gur21}).
+For a non-zero ideal $\mathfrak a$ of $\OK$ prime to~$N$, the element $\pi_{\mathfrak a}=\prod_\p\pi_\p^{v_\p(\mathfrak a)}$ generates~$\mathfrak a$.
+
+For general class number, $E$ is a CM curve over~$H$ of \emph{Shimura type}, that is, the extension of~$H$ generated by its torsion is abelian over~$K$.
+We assume that $E$ has good reduction away from~$N$, and view it over $\SK=\OK[1/N]$ through $\SH=\OH[1/N]$.
+The Frobenius lifts are the endomorphisms $\Psi_\p$ of the $\SK$-scheme~$E$ of \cite[Def.~6.4, Thm.~6.5]{EH-Construction}.
+The endomorphism $\Psi_\p$ covers the Artin symbol of~$\p$ on~$\SH$, commutes with every~$[\alpha]$, maps every $E[\mathfrak a]$ into itself, and reduces modulo~$\p$ to the absolute $q$-power Frobenius.
+
+In both cases, for every non-zero ideal~$\mathfrak a$, the torsion subscheme $E[\mathfrak a]$ is finite locally free of rank $\Nm\,\mathfrak a$ over the base.
+It is étale over the locus where~$\mathfrak a$ is invertible \cite[Facts~2.3, Facts~6.2]{EH-Construction}, \cite[1.6]{Gur21}.
+\verified[{cited}]
+
+Shimura proved that, for infinitely many primes~$\p_0$ of~$K$, such curves exist with good reduction away from~$\p_0$ \cite[Thm.~4.2]{Gur21}.
+He also proved that none has good reduction everywhere \cite[Prop.~4.3]{Gur21}.
+\verified[{cited}]
+
+\begin{example}[the running example]\label{ex:running}
+Let $K=\Q(\sqrt{-7})$ and $\omega=(1+\sqrt{-7})/2$.
+Then $\OK=\Z[\omega]$, $\omega^2=\omega-2$ and $w=2$.
+The prime $2$ splits, as $2\OK=\omega\OK\cdot\bar\omega\OK$.
+Let $E$ be the curve
+\[
+y^2+xy=x^3-x^2-2x-1.
+\]
+It has discriminant $-7^3$ and $j$-invariant $-3375$.
+Hence $E$ has complex multiplication by~$\OK$, and good reduction away from~$7$ \accepted[{standard; discriminant computed by hand from $b_2=-3$, $b_4=-4$, $b_6=-4$, $b_8=-1$}].
+With $N=7$, it is a CM curve over $S=\OK[1/7]$, once we choose the identification of $\OK$ with $\mathrm{End}(E)$ that satisfies the normalization.
+It is the minimal model of the curve $Y^2=X^3-35X-98$ used in \cite[Ex.~2.2]{EH-Construction}.
+That Weierstrass model has bad reduction at~$2$, whereas here we need good reduction at the primes over~$2$.
+The $2$-division polynomial is $4x^3-3x^2-8x-4=(x-2)(4x^2+5x+2)$, and $4x^2+5x+2$ has discriminant~$-7$.
+Hence all of $E[2]$ is defined over~$K$.
+\end{example}

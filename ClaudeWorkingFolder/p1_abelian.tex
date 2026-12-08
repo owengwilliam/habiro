@@ -1,0 +1,150 @@
+The construction of $\HabE$ uses only two ingredients: the torsion subgroups of $E$, and the Frobenius endomorphisms that complex multiplication supplies.
+Both exist for abelian varieties with complex multiplication.
+This section records the definition and the first properties in that generality.
+In dimension greater than one, the torsion subgroups are no longer divisors, and some of the structure of the previous sections is not yet available.
+
+Let $R$ be a Dedekind domain whose field of fractions $F_0$ is a number field.
+Let $A$ be an abelian scheme of relative dimension $g$ over~$R$.
+Let $F$ be a CM field of degree $2g$ with $\mathcal O_F\subseteq\operatorname{End}_R(A)$; this hypothesis means that the complex multiplication is defined over~$F_0$.
+Let $\mathfrak m$ be a maximal ideal of $R$, and let $q_{\mathfrak m}$ be the cardinality of its residue field.
+There is a unique $\pi_{\mathfrak m}\in F\cap\operatorname{End}_R(A)$ that induces the $q_{\mathfrak m}$-power Frobenius on the fibre $A\otimes R/\mathfrak m$.
+These elements commute, so $\psi_{\mathfrak m}=\pi_{\mathfrak m}$ defines a $\Lambda_R$-structure on~$A$ \verified[{cited: \cite{Bor09}, \S7.9, which refers to Serre and Tate for the existence of~$\pi_{\mathfrak m}$}].
+
+\begin{definition}\label{def:HA}
+For $k\ge1$, let $I_k\subseteq\mathcal O_A$ be the ideal sheaf of the finite locally free subgroup scheme $A[k]$.
+Let $\fac n^{\mathrm{prod}}(A)$ be the closed subscheme of $A$ with ideal sheaf $\prod_{k\le n}I_k$.
+Let $\fac n(A)$ be the scheme-theoretic closure in $A$ of the generic fibre $\fac n^{\mathrm{prod}}(A)\otimes_RF_0$.
+The \emph{Habiro ring of $A$} is $\mathcal H_A=\lim_n\mathcal O(\fac n(A))$.
+\end{definition}
+
+We take the closure because the product levels need not be flat.
+When $g\ge2$, the level $\fac p^{\mathrm{prod}}(A)$ is not flat over $R$ at a maximal ideal of residue characteristic $p\ge3$ (Proposition~\ref{prop:HAnonflat}).
+We do not know whether the limit of the rings $\mathcal O(\fac n^{\mathrm{prod}}(A))$ is nevertheless torsion-free.
+When $g=1$, the closure changes nothing.
+Indeed, each $A[k]$ is then a relative effective Cartier divisor, and the product of the ideal sheaves is the ideal sheaf of the sum.
+That sum is flat over $R$, so it equals the closure of its generic fibre.
+Hence $\fac n(A)=\fac n^{\mathrm{prod}}(A)$, and $\mathcal H_A$ is the ring of Definition~\ref{def:factorial} or Definition~\ref{def:factorial2}.
+
+The $\Lambda_R$-structure of Proposition~\ref{prop:HA} below is indexed by the maximal ideals of~$R$.
+For a CM curve of Shimura type over $R=\OH[1/N]$, these are primes of $H$, and the corresponding $\Np$-power Frobenius lifts are endomorphisms over~$R$.
+This structure differs from the $\Lambda_{\SK}$-structure of Theorem~\ref{thm:lambda2}, which is indexed by primes of~$K$.
+
+\begin{proposition}\label{prop:HA}
+\verified[{proof}]
+\uses{prop:HA}{def:HA}
+\begin{enumerate}
+\item\label{ha:levels}
+Each $\fac n(A)$ is finite and flat over~$R$.
+The scheme $\fac n(A)$ is a closed subscheme of $\fac{n+1}(A)$, so the restriction maps $\mathcal O(\fac{n+1}(A))\to\mathcal O(\fac n(A))$ are surjective.
+\item\label{ha:lambda}
+Let $\mathfrak m$ be a maximal ideal of~$R$.
+Pullback along $\pi_{\mathfrak m}$ preserves the ideal of every $\fac n(A)$.
+The resulting endomorphisms $\psi_{\mathfrak m}$ of $\mathcal O(\fac n(A))$ and of $\mathcal H_A$ commute, and they satisfy
+\[
+\psi_{\mathfrak m}(f)\equiv f^{q_{\mathfrak m}}\pmod{\mathfrak m\,\mathcal H_A}.
+\]
+The ring $\mathcal H_A$ is flat over $R$, and the $\psi_{\mathfrak m}$ form a $\Lambda_R$-structure on $\Spec\mathcal H_A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We describe the ideal of the closure as the set of elements whose restriction to the generic fibre lies in the product ideal.
+With this description, stability under $\pi_{\mathfrak m}$ and flatness are formal.
+The rest of the argument is as in Theorem~\ref{thm:lambda2}.
+
+\eqref{ha:levels}
+Write $J_n=\prod_{k\le n}I_k$.
+On affine opens, the ideal of the scheme-theoretic closure of $\fac n^{\mathrm{prod}}(A)\otimes F_0$ is
+\[
+J_n^{\mathrm{sat}}=\{f\in\mathcal O_A : rf\in J_n\text{ for some nonzero }r\in R\}.
+\]
+It contains $J_n$, so $\fac n(A)$ is a closed subscheme of $\fac n^{\mathrm{prod}}(A)$.
+The latter has the same underlying set as $\bigcup_{k\le n}A[k]$, so it is finite over~$R$, and hence so is $\fac n(A)$.
+The ring $\mathcal O_A/J_n^{\mathrm{sat}}$ is torsion-free over the Dedekind ring $R$, hence flat.
+Since $J_{n+1}\subseteq J_n$, also $J_{n+1}^{\mathrm{sat}}\subseteq J_n^{\mathrm{sat}}$.
+Hence $\fac n(A)$ is a closed subscheme of $\fac{n+1}(A)$.
+Both are affine, so restriction is surjective.
+
+\eqref{ha:lambda}
+The endomorphism $\pi_{\mathfrak m}$ commutes with $[k]$, so it maps $A[k]$ into itself.
+Hence $\pi_{\mathfrak m}^*I_k\subseteq I_k$ and $\pi_{\mathfrak m}^*J_n\subseteq J_n$.
+If $rf\in J_n$, then $r\,\pi_{\mathfrak m}^*f=\pi_{\mathfrak m}^*(rf)\in J_n$.
+Hence $\pi_{\mathfrak m}^*$ also preserves $J_n^{\mathrm{sat}}$.
+The $\psi_{\mathfrak m}$ commute because the $\pi_{\mathfrak m}$ lie in the commutative ring~$\mathcal O_F$.
+For the congruence, note that $\mathcal O(\fac n(A))\otimes R/\mathfrak m=\mathcal O(\fac n(A)\otimes R/\mathfrak m)$, because $\fac n(A)$ is affine.
+On the fibre, $\pi_{\mathfrak m}$ is the relative $q_{\mathfrak m}$-power Frobenius.
+For a scheme defined over the field $R/\mathfrak m$ of $q_{\mathfrak m}$ elements, this is the absolute $q_{\mathfrak m}$-power Frobenius.
+On a closed subscheme, the absolute Frobenius acts on functions by $f\mapsto f^{q_{\mathfrak m}}$.
+The passage to the limit is as in Theorem~\ref{thm:lambda2}.
+The levels are flat and $\mathfrak m$ is invertible, so $\mathfrak m\mathcal H_A=\lim_n\mathfrak m\,\mathcal O(\fac n(A))$.
+Finally, $\mathcal H_A$ is torsion-free, hence flat.
+\end{proof}
+
+The closure cannot be omitted.
+
+\begin{proposition}\label{prop:HAnonflat}
+\verified[{proof; computation: flat\_check.py, local model $\widehat{\mathbb G}_m^2$, $p\le7$}]
+\uses{prop:HAnonflat}{def:HA}
+Suppose that $g\ge2$.
+Let $\mathfrak m$ be a maximal ideal of $R$ whose residue characteristic $p$ is at least~$3$.
+Then $\mathcal O(\fac p^{\mathrm{prod}}(A))$ is not flat over $R$ at~$\mathfrak m$: its localization at $\mathfrak m$ has nonzero torsion.
+\end{proposition}
+
+\begin{proof}
+We work at the closed point of the origin over~$\mathfrak m$.
+There we compare two numbers: the length of the special fibre of $\fac p^{\mathrm{prod}}(A)$, and the number of points of its generic fibre, counted with multiplicities, that specialize to the origin.
+For a finite flat scheme over a complete discrete valuation ring the two numbers agree.
+Here the first is larger.
+
+\emph{Setup.}
+Let $\mathcal O$ be the completion of $R$ at $\mathfrak m$, with uniformizer $\varpi$ and residue field~$k$.
+Let $\Lambda=\mathcal O[[x_1,\dots,x_g]]$ be the completed local ring of $A\otimes\mathcal O$ at the origin of the special fibre, where $x_1,\dots,x_g$ generate the ideal of the zero section.
+Put $\mathfrak n=(x_1,\dots,x_g)$ and $\bar\Lambda=\Lambda/\varpi=k[[x_1,\dots,x_g]]$, with maximal ideal~$\bar{\mathfrak n}$.
+The ring $\mathcal O(\fac p^{\mathrm{prod}}(A))\otimes_R\mathcal O$ is finite over $\mathcal O$.
+Hence it is the product of its localizations at the closed points of the special fibre.
+Its factor at the origin is $B=\Lambda/J_p\Lambda$.
+Suppose that $\mathcal O(\fac p^{\mathrm{prod}}(A))$ were flat at~$\mathfrak m$.
+Then $B$ would be free over $\mathcal O$, and $\dim_k B/\varpi B$ would equal the dimension of $B[1/\varpi]$ over the fraction field.
+
+\emph{Generic fibre.}
+For $1\le k<p$, the group scheme $A[k]$ is \'etale over $\mathcal O$ \accepted[{standard}].
+Hence, near the origin, its ideal is the ideal $\mathfrak n$ of the zero section, and $J_p\Lambda=\mathfrak n^{p-1}I_p\Lambda$.
+After inverting $\varpi$, the geometric points of $\Spec B[1/\varpi]$ are the points of $A[p]$ that reduce to the origin.
+Let $r$ be their number; it is the order of the connected component of $A[p]\otimes\mathcal O$.
+The group scheme $A[p]$ is \'etale over the fraction field.
+Hence, at the origin, $I_p$ and $\mathfrak n$ both become the maximal ideal.
+The local ring there is therefore a polynomial ring in $g$ variables modulo the $p$-th power of its maximal ideal, of dimension $\binom{p+g-1}{g}$.
+At each of the other $r-1$ points, only $I_p$ vanishes, and only to first order.
+Hence $\dim B[1/\varpi]=\binom{p+g-1}{g}+r-1$.
+
+\emph{Special fibre.}
+On the special fibre, $[p]=V\circ F$, where $F$ is the relative Frobenius \accepted[{standard}].
+Hence $[p]^*x_i=F^*(V^*x_i)$ lies in the ideal generated by the $p$-th powers of elements of $\bar{\mathfrak n}$, and so in $\bar{\mathfrak n}^p$.
+The ideal $\bar I$ of $A[p]\otimes k$ in $\bar\Lambda$ is generated by $f_i=[p]^*x_i$ for $1\le i\le g$.
+The quotient $\bar\Lambda/\bar I$ is finite of length $r$.
+Hence $f_1,\dots,f_g$ is a regular sequence in the regular local ring $\bar\Lambda$ \accepted[{standard}].
+Put $Q=\bar{\mathfrak n}^{p-1}$.
+Then $B/\varpi B=\bar\Lambda/Q\bar I$, and
+\[
+\dim_k\bar\Lambda/Q\bar I=\dim_k\bar\Lambda/\bar I+\dim_k\bar I/Q\bar I.
+\]
+Tensor the Koszul resolution of $\bar I$ with $\bar\Lambda/Q$.
+This shows that $\bar I/Q\bar I$ is the cokernel of a map $(\bar\Lambda/Q)^{\binom g2}\to(\bar\Lambda/Q)^g$ whose entries are $\pm f_i$.
+These entries lie in $Q$, so the map is zero, and $\bar I/Q\bar I\cong(\bar\Lambda/Q)^g$.
+Hence $\dim_k B/\varpi B=r+g\binom{p+g-2}{g}$.
+
+\emph{Comparison.}
+The difference of the two dimensions is
+\[
+g\binom{p+g-2}{g}-\binom{p+g-1}{g}+1=\binom{p+g-2}{g}\,\frac{(g-1)(p-2)-1}{p-1}+1.
+\]
+This is positive when $g\ge2$ and $p\ge3$; for $g=2$ it equals $(p-1)(p-2)/2$.
+Hence $B$ is not free over~$\mathcal O$.
+The localization of $\mathcal O(\fac p^{\mathrm{prod}}(A))$ at $\mathfrak m$ is a finitely generated module over a discrete valuation ring, and its completion has $B$ as a summand.
+Therefore it has torsion.
+\end{proof}
+
+For $g=1$, the same count gives a difference of $0$, as it must.
+The script \textit{flat\_check.py} confirms the dimensions in the local model $\widehat{\mathbb G}_m^2$ over $\Z_p$, where $r=p^2$.
+For $p=3,5,7$ the generic dimensions are $14,39,76$ and the special dimensions are $15,45,91$.
+For $p=2$ both are~$6$.

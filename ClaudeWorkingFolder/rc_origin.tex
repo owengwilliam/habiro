@@ -1,0 +1,135 @@
+This section first describes the limit side for~$\Q$.
+It then describes the construction that produces Habiro's ring and its analogues: the completion of a $\Lambda$-curve along all of its torsion loci at once.
+
+\subsection{The limit for \texorpdfstring{$\Q$}{Q} and Borger--de~Smit's Question~6}
+
+Let $K=\Q$ and $\mathfrak r=\infty$.
+Then $\Rlim=\varprojlim_n\Z[q]/(q^n-1)=\varprojlim_n\Z[\Z/n\Z]=\Z[[\Zhat]]$, the completed group ring of~$\Zhat$, with $\psi_m$ induced by multiplication by~$m$.
+We give $\Z[[\Zhat]]$ the inverse-limit topology.
+The map $\Z[q^{\pm1}]\to\Z[[\Zhat]]$ is injective.
+Its image is dense, since it surjects onto every level.
+Hence $\mathcal O(\Gm)$ is a dense, finitely generated sub-$\Lambda$-ring of~$\Rlim$.
+Borger and de~Smit ask whether the same holds for every number field (their Question~6) \cite[§12.2]{BdS18}.
+Precisely, they ask whether $\Rlim$ has a dense sub-$\Lambda$-ring of the form $\mathcal O(U)$, where $U$ is an affine open of a $\Lambda$-scheme of finite type and contains the torsion.
+\verified[cited]
+In the language of Proposition~\ref{prop:points}, the question is whether there is a $\Lambda$-scheme of finite type whose torsion points form the torsion set~$\TK$.
+
+The levels $\Z[q]/(q^n-1)$ of $\Z[[\Zhat]]$ are reduced.
+At $q=1$, the cotangent module of level $n$ is $\Z/n$ (Proposition~\ref{prop:q7Q}).
+In the limit, the cotangent module is~$\Zhat$, which carries no distinguished lattice.
+Habiro's ring is the subring whose levels are thickened, and whose cotangent module at $q=1$ is the lattice $\Z\subset\Zhat$ (Proposition~\ref{prop:cotangent}).
+It is the case $X=\Gm$ of a general construction, the completion of a $\Lambda$-curve along all its torsion loci.
+We now describe this construction.
+
+\subsection{Completing a \texorpdfstring{$\Lambda$}{Lambda}-curve along its torsion loci}\label{subsec:origin}
+
+For an ideal $\mathfrak a$, write $\mathrm{Nm}\,\mathfrak a=\#\OK/\mathfrak a$.
+
+\begin{definition}\label{def:habirocompletion}
+Let $S=\OK[1/N]$ for some integer $N\ge1$, and let $P$ be the set of maximal ideals of~$S$.
+Let $X$ be a separated flat $S$-scheme of relative dimension one, with a $\Lambda_P$-structure (Definition~\ref{def:lambdaring}).
+Let $O\subset X$ be a closed subscheme with three properties:
+it is finite étale over~$S$;
+$\psi_{\p}(O)\subseteq O$ for every $\p\in P$;
+and $X$ is smooth over~$S$ along~$O$.
+For an ideal $\mathfrak a$ prime to~$N$, the \emph{$\mathfrak a$-torsion locus} is $X[\mathfrak a]=\psi_{\mathfrak a}^{-1}(O)$.
+Suppose that every $X[\mathfrak a]$ is a relative effective Cartier divisor, finite over~$S$.
+For $n\ge1$, let
+\[
+D_n=\sum_{\mathfrak a:\,\mathrm{Nm}\,\mathfrak a\le n,\ (\mathfrak a,N)=1}X[\mathfrak a].
+\]
+The \emph{Habiro completion} of $(X,O)$ is
+\[
+\HabC{X,O}=\varprojlim_n\mathcal O(D_n).
+\]
+\end{definition}
+
+When $O$ is a section, the condition $\psi_{\p}(O)\subseteq O$ says that $O$ is a fixed point.
+We allow $O$ to be finite étale in order to cover imaginary quadratic fields of class number $h>1$.
+There, the natural base point is defined over the Hilbert class field, and the Frobenius lifts permute its $h$ conjugates.
+The torsion locus is a variant of Borger and de~Smit's $\mathfrak f$-torsion locus \cite[§8.3]{BdS18}, in which their base point~$\infty$ is replaced by~$O$.
+The essential point is that the divisors are added with multiplicity.
+The divisor $D_n$ contains $O$ with multiplicity equal to the number of ideals of norm at most~$n$ prime to~$N$.
+A torsion point that lies in many $X[\mathfrak a]$ is thickened accordingly.
+
+\begin{proposition}\label{prop:habirocompletion}
+In the situation of Definition~\ref{def:habirocompletion}, each $\psi_{\mathfrak b}$ preserves the ideal of each $X[\mathfrak a]$ and the ideal of each~$D_n$.
+The ring $\HabC{X,O}$ is a $\Lambda_P$-ring.
+For every~$\mathfrak a$, there is a surjection of $\Lambda_P$-rings $\HabC{X,O}\to\mathcal O(X[\mathfrak a])$.
+\end{proposition}
+
+\begin{proof}
+We check stability of the ideals level by level, and then pass to the limit.
+Let $I_O$ be the ideal sheaf of~$O$.
+Since $\psi_{\mathfrak b}(O)\subseteq O$, we have $\psi_{\mathfrak b}^*I_O\cdot\mathcal O_X\subseteq I_O$.
+The ideal of $X[\mathfrak a]$ is $\psi_{\mathfrak a}^*I_O\cdot\mathcal O_X$.
+Moreover, $\psi_{\mathfrak b}^*\psi_{\mathfrak a}^*I_O=\psi_{\mathfrak a}^*\psi_{\mathfrak b}^*I_O\subseteq\psi_{\mathfrak a}^*I_O$, after multiplying by $\mathcal O_X$.
+The ideal of~$D_n$ is the product of these invertible ideals, so it is also stable.
+A sum of relative effective Cartier divisors is again one, so each $D_n$ is finite and flat over~$S$.
+The congruence $\psi_{\p}(b)\equiv b^{\Np}\bmod\p$ holds on each $\mathcal O(D_n)$, because it holds on~$X$.
+It passes to the limit because $\p$ is an invertible ideal.
+Indeed, $\p\otimes-$ then commutes with inverse limits, so $\p\,\HabC{X,O}=\varprojlim\p\,\mathcal O(D_n)$.
+Finally, $X[\mathfrak a]\le D_n$ once $n\ge\mathrm{Nm}\,\mathfrak a$, and the transition maps of the system are surjective.
+This gives the surjection.
+\verified[proof]
+\end{proof}
+
+The definition is designed to produce the following rings.
+
+\begin{enumerate}
+\item \emph{Habiro's ring} (Definition~\ref{def:habiro} in Section~\ref{sec:habiro}) is $\HabC{\Gm,1}$ for $K=\Q$.
+Indeed, the ideal of $\Gm[m]$ is $(1-q^m)=\psi_m^*(1-q)$.
+Hence the ideal of~$D_n$ is
+\[
+\prod_{m\le n}\psi_m^*(1-q)=\prod_{m\le n}(1-q^m)=\poch{n}.
+\]
+Thus the $q$-Pochhammer symbols that define Habiro's ring are exactly the products of the pull-backs of the origin by the Frobenius lifts.
+\item The \emph{Chebyshev Habiro ring} is $\HabC{Y,2}$.
+Here $Y=\Gm/\{\pm1\}=\Spec\Z[y]$, with $y=q+q^{-1}$, is the Chebyshev line, with $\psi_m(q+q^{-1})=q^m+q^{-m}$ \cite[§10.2]{BdS18}.
+The base point is the fixed point $y=2$.
+\item Let $K$ be an imaginary quadratic field with Hilbert class field~$H$, and take $N=1$.
+Borger and de~Smit's Lattès scheme is $L\cong\mathbb P^1_{\OH}$ \cite[§11.2]{BdS18}.
+Its base point~$\infty$ is the image of the origins of the CM curves, a copy of $\Spec\OH$.
+The Habiro completion $\HabC{L,\infty}$ is studied in \cite[§12]{EH-Construction}, where it is called the canonical ring~$\Hab_K$.
+\item Let $E$ be a CM elliptic curve over~$H$ of Shimura type, that is, such that the extension of~$H$ generated by its torsion is abelian over~$K$.
+Suppose that its bad primes divide~$N$.
+Take for $X$ the curve~$E$ over $\OH[1/N]$, viewed over $\OK[1/N]$ with the Frobenius lifts of \cite[§6]{EH-Construction}, and take for $O$ its zero section.
+Then $X[\mathfrak a]=E[\mathfrak a]$.
+The elliptic Habiro ring of \cite{EH-Construction} uses instead the levels $\sum_{k\le n}E[k]$, indexed by integers.
+These levels include the étale $N$-power torsion.
+We have $E[\mathfrak a]\le E[\mathrm{Nm}\,\mathfrak a]$.
+Moreover, the several ideals of a given norm~$k$ can be placed under the distinct multiples $E[k]\le E[2k]\le\cdots$.
+Hence each $D_n$ is bounded by some integer-indexed level.
+This gives a natural $\Lambda$-map from the elliptic Habiro ring to $\HabC{E,O}$ \verified[proof].
+This map is the projection of $\HabE$ onto its factor built from torsion of annihilator prime to~$N$ \cite[Proposition~7.13]{EH-Construction}.
+It is an isomorphism from that factor onto $\HabC{E,O}$, because the two systems of divisors are cofinal in each other, by the bookkeeping in the proof of \cite[Theorem~12.5(3)]{EH-Construction}.
+\end{enumerate}
+
+\begin{proposition}\label{prop:clauwens}
+Let $X=\mathbb A^1_{\Z}$, with a $\Lambda$-structure in the sense of Definition~\ref{def:lambdaring} (for all primes).
+Let $O\in X(\Z)$ be fixed by every~$\psi_p$.
+Then $(X,O)$ is isomorphic to exactly one of the following:
+\begin{itemize}
+\item the toric line, with $O=\{q=0\}$;
+\item the toric line, with $O=\{q=1\}$;
+\item the Chebyshev line, with $O=\{y=2\}$.
+\end{itemize}
+In the first case, every torsion locus is supported at~$O$, and $\HabC{X,O}=\Z[[q]]$.
+In the other two cases, there are torsion points of every order, and the Habiro completions are $\Hq$ and $\HabC{Y,2}$.
+\end{proposition}
+
+\begin{proof}
+By Clauwens's theorem, every $\Lambda$-structure on $\Z[x]$ is isomorphic to the toric structure or to the Chebyshev structure, and these two are not isomorphic \cite{Cla94} \reported[{\cite{Cla94}, as quoted in \cite[§10.2]{BdS18}}].
+An isomorphism of $\Lambda$-structures carries fixed points to fixed points.
+On the toric line, $\psi_2(q)=q^2=q$ forces $q\in\{0,1\}$, and both points are fixed by every~$\psi_p$.
+On the Chebyshev line, $\psi_2(y)=y^2-2=y$ forces $y\in\{2,-1\}$.
+Since $\psi_3(-1)=(-1)^3-3(-1)=2$, only $y=2$ is fixed.
+No automorphism of the toric line exchanges $0$ and~$1$.
+Indeed, $\psi_m^{-1}(0)=\{q^m=0\}$ is supported at~$0$, while $\psi_m^{-1}(1)=\mu_m$ is not.
+At $q=0$, the ideal of $D_n$ is $(q^{n(n+1)/2})$, so the completion is $\Z[[q]]$.
+At $q=1$ and at $y=2$, the torsion loci are $\mu_m$ and its image in~$Y$, which contain points of exact order~$m$.
+\verified[proof, given Clauwens's classification]
+\end{proof}
+
+The two non-degenerate completions match the two contexts $\mathfrak r=\infty$ and $\mathfrak r=(1)$ of class field theory over~$\Q$.
+Their torsion points are $\Q/\Z$ and $(\Q/\Z)/\{\pm1\}$, the two torsion sets of Proposition~\ref{prop:TK}(1).

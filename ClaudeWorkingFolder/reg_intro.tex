@@ -1,0 +1,61 @@
+% Regulator paper, first pass. Section 1.
+\section{Introduction}\label{sec:reg-intro}
+
+\subsection*{The GSWZ modules}
+Let $K$ be a number field, and let $R=\OK[1/\Delta]$, with $\Delta$ divisible by the discriminant and by~$6$.
+Garoufalidis, Scholze, Wheeler and Zagier construct a homomorphism $K_3(K)\to\mathrm{Pic}(\Hab_R)$ to the Picard group of the Habiro ring of~$R$ \cite[Thm.~2]{GSWZ24}.
+The module $\Hab_{R,\xi}$ attached to~$\xi$ is defined by local data at each root of unity $\zeta_m$ \cite[Defs.~1.3, 1.4]{GSWZ24}.
+These data are of three kinds:
+\begin{itemize}
+\item Chern-class units $\varepsilon_m(\xi)$ in the constant terms;
+\item $p$-adic power series with a polar part $D_p(\xi)/(m^2\log q)$, given by Coleman's dilogarithm;
+\item a global gluing condition, relating the expansions at~$\zeta_m$ and at $\zeta_m^\gamma$.
+\end{itemize}
+Locally at $p$, every element of $K_3(K_p;\Z_p)$ is a combination of symbols of roots of unity \cite[Thm.~9]{GSWZ24}.
+The local sections are explicit $q$-Pochhammer products \cite[Def.~3.9, Thm.~10]{GSWZ24}.
+
+\subsection*{Frobenius lifts}
+The Habiro ring carries Frobenius lifts $\psi_\gamma\colon q\mapsto q^\gamma$, which make it a $\Lambda$-ring.
+The companion papers \cite{EH-RayClass,EH-Jugendtraum} study these structures, and their elliptic analogue~$\HabE$ \cite{EH-Construction}.
+Section~\ref{sec:reg-gswz} records how the $\psi_\gamma$ act on the GSWZ modules.
+GSWZ observe that pulling back along $\psi_\gamma$ behaves like passing to the module of $\xi/\gamma$.
+At the level of the explicit Pochhammer generators, this pullback is a distribution identity (Proposition~\ref{prop:rg-pullback}).
+Heuristically, the global gluing condition of GSWZ is a compatibility of weight~$-1$ with the Frobenius lifts.
+The weight is $1-2$: the weight of the group $\mu_m$ in which the Chern-class units live, minus the Adams weight of~$K_3$ (Remark~\ref{rem:rg-weight}).
+
+\subsection*{The elliptic analogue}
+Let $E$ be an elliptic curve with complex multiplication by the ring of integers $\OK$ of an imaginary quadratic field.
+The natural source group is the motivic cohomology of~$E$ in weight two, whose regulator computes $L(E,2)$.
+Deninger's Eisenstein symbol produces its elements from torsion divisors \cite{Den90}.
+Section~\ref{sec:reg-elliptic} sets up a dictionary (Table~\ref{tab:reg-dictionary}) and the local construction.
+The expansion of a $q$-Pochhammer symbol at a root of unity is an Euler--Maclaurin series, which we write as a Volkenborn integral (Lemma~\ref{lem:re-volkenborn}).
+The elliptic version makes two replacements.
+The formal logarithm of~$E$ replaces the multiplicative coordinate.
+A rational function on~$E$ with torsion divisor replaces the function $1-\zeta q$.
+
+\subsection*{Results}
+The results of this first pass are of four kinds.
+\begin{enumerate}
+\item Proved: the pullback of the cyclotomic generators by the Frobenius lifts (Proposition~\ref{prop:rg-pullback}).
+With it, we give a heuristic reading of the GSWZ gluing as a compatibility of weight~$-1$ (Remark~\ref{cor:rg-gluing}).
+\item Computed: at a prime split in~$K$, consider the elliptic Euler--Maclaurin series, corrected by one polar term $c/z$.
+It satisfies the elliptic analogue of the GSWZ integrality condition for exactly one class of~$c$, and only with the Frobenius-normalized generator (Observation~\ref{obs:re-split}).
+The condition holds for logarithms of integral unit series, and fails for the integral series~$t$.
+Hence the natural inputs are multiplicative, as in GSWZ.
+Proved: the polar constant, when it exists, is unique (Proposition~\ref{prop:re-unique}).
+The arithmetic content is the polar constant, which remains to be identified.
+\item Proved: modulo $p^3$, the polar constant at a split prime is $p^2\bar\pi^{-2}$ times the coefficient of $z^{p-2}$ in the input, an elliptic finite dilogarithm (Proposition~\ref{prop:re-finite}).
+For $\mathbb G_m$, this is GSWZ's congruence with Kontsevich's finite polylogarithm.
+Computed: on $\mathbb G_m$, the whole polar constant produced by the same pipeline agrees with GSWZ's $p$-adic dilogarithm $D_p(\zeta)$, to the precision computed (Section~\ref{sec:reg-elliptic}).
+\item Computed: at an inert prime, the same ansatz fails for every choice of polar constant in the formal parameter.
+However, in a coordinate rescaled by the size $1/(p^2-1)$ of the $p$-torsion of the formal group, the defect is bounded and periodic (Observation~\ref{obs:re-inert} and the remarks after it).
+The failure starts in the first degree where the Euler--Maclaurin coefficients have $p^2$ in their denominator.
+Adding to the polar term monomials in the degrees $(p^e+1)p^j$ that occur in the theta function at an inert prime \cite{EH-ThetaChains} does not remove the failure (Section~\ref{sec:reg-outlook}).
+\end{enumerate}
+Section~\ref{sec:reg-outlook} states the conjectural global picture, and lists what remains.
+This includes the identification of the polar constant with a $p$-adic elliptic dilogarithm, and a construction at inert primes, which will need more than a corrected local ansatz.
+
+\subsection*{Status}
+This is a first pass.
+Claims carry confidence tags: \emph{verified} (proved here, or re-read in the cited source), \emph{accepted} (standard), \emph{reported}, \emph{plausible} and \emph{speculative}.
+Computational claims name the script that checks them (Section~\ref{sec:reg-computations}).

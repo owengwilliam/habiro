@@ -1,0 +1,153 @@
+% Theta Chains. Section 5: inert primes, one variable.
+\section{Inert primes: one variable}\label{sec:tc-inert-one}
+
+Let $p$ be an odd prime that is inert in~$K$, and keep the notation of Section~\ref{sec:tc-split}.
+The curve has supersingular reduction at~$p$, and its formal group has height two.
+Let $\mathcal O_{\C_p}$ be the ring of integers of~$\C_p$, fix an embedding $\overline{\Q}\to\C_p$, and normalize the valuation by $v(p)=1$.
+
+\subsection{No $p$-integral normalization is integral}
+
+\begin{theorem}[Bannai--Kobayashi--Yasuda]\label{thm:tc-BKY}
+Suppose that $E$ has supersingular reduction at the odd prime~$p$, and let $c$ be a $p$-integral constant.
+Write $\widehat{\theta_c}(T)=\sum_na_nT^n$.
+Then
+\[
+v(a_n)\ \ge\ -\Bigl[\frac{n-1}{p+1}\Bigr]-v\Bigl(\Bigl[\frac{n-1}{p+1}\Bigr]!\Bigr)
+\]
+for all~$n$, with equality when $n=p^k(p+1)+1$.
+In particular, the radius of convergence of $\widehat{\theta_c}$ is $p^{-p/(p^2-1)}$.
+The coefficient of $T^p$ in the expansion of $\theta_c'/\theta_c$ in the formal parameter has valuation exactly~$-1$.
+\end{theorem}
+
+\verified[{cited: \cite{BKY17}, Theorem~1.3(ii) (= Theorem~4.4), Theorem~1.1 with Remark~1.2, and Proposition~1.4 (= Proposition~4.3)}]
+The bound was first stated in \cite[Theorem~4.1]{BK06}, which is the reference the Lean source gives for earlier bounds at inert primes \verified[{cited: \cite{grh-lean}, \textit{Exponent.lean}, module documentation, ``Relation to the literature''}].
+
+The case $n=p+2$ of the theorem says that $\hat\theta_c(T)/T$ has a coefficient of valuation $-1$ in degree $p+1$, for every~$c$.
+On the running curve, $\hat\theta_1(T)/T$ indeed fails to be integral first at the coefficient of $T^{p+1}$ for every inert prime $p\le47$, and at $p=5$ and $p=13$ none of the constants $c=1+a$, $1+a/p$, $1+a/p^2$ with $|a|\le12$ does better \verified[{computation: tc\_theta\_origin.py}].
+So at an inert prime integrality cannot single out a normalization.
+
+\subsection{The normal form of the Lean source}
+The Lean source replaces integrality by a normal form in a rescaled coordinate.
+Let $q_p$ be the norm of the prime of $K$ above~$p$, let $\pi_p=p$ if $p$ is inert and $\pi_p=\sqrt{-d}$ if $p=d$, and put $\rho_p=v(\pi_p)/(q_p-1)$.
+For inert~$p$, $q_p=p^2$ and $\rho_p=1/(p^2-1)$.
+
+\begin{theorem}[Lean source]\label{thm:tc-normal}
+Let $p$ be a prime that does not split in $K=\Q(\sqrt{-d})$, with $d\equiv7\bmod8$ prime.
+There are $\varpi\in\C_p$ with $v(\varpi)=\rho_p$, an integral series $W$, and an integral series $\Xi$ without constant term such that
+\begin{equation}\label{eq:tc-normal}
+\theta^{\mathrm{L}}(\varpi z)=W(z)\exp\bigl(c_\varpi\,\Xi(z)\bigr),\qquad c_\varpi=\frac{\varpi^{p+1}}p .
+\end{equation}
+Modulo~$\pi_p$, the series $\Xi$ is a combination of the monomials $(z^{p^e}z)^{p^j}=z^{(p^e+1)p^j}$ with $j\ge0$, where $e$ runs over the odd positive integers when $p$ is inert, and over all non-negative integers when $p=d$.
+For inert $p$ the coefficient of $z^{p+1}$ in $\Xi$ is a unit.
+\end{theorem}
+
+\verified[{cited: \cite{grh-lean}, \textit{New/Derivatives/FormalGroup/Exponent.lean}, \textit{CMLattice.exists\_exponent\_tsum} and its module documentation}]
+The proof in the source uses the coordinate $\widetilde T=T(\varpi z)/\varpi$, where $T(z)$ is the inverse of the formal logarithm, and shows that $\widetilde T$ is an integral series with $\widetilde T\equiv\sum_jz^{q_p^j}$ modulo~$\pi_p$ \verified[{cited: ibid., module documentation, steps 1--4, and \textit{CMLattice.exists\_scaled\_formalParam}}].
+
+Three features of~\eqref{eq:tc-normal} matter below.
+\begin{enumerate}
+\item The natural coordinate is the rescaled one, $\varpi z$, with $v(\varpi^{q_p-1})=v(\pi_p)$.
+This is the scale of the $p$-torsion of a formal group of height two, whose non-zero $p$-torsion points have valuation $1/(p^2-1)$ in the formal parameter \accepted[{standard; Newton polygon of $[p]$}].
+\item The non-integral part is not a polar term $c/z$.
+It is an exponential of $c_\varpi\Xi$, whose lowest term has degree $p+1$, and $v(c_\varpi)=\frac{p+1}{p^2-1}-1=-\frac{p-2}{p-1}$.
+\item The non-integral part costs little.
+The series $\exp(\nu u)$ has integral coefficients when $v(\nu)\ge\frac1{p-1}$, and $v(c_\varpi)$ falls short of this by exactly~$1$.
+Each occurrence of $\Xi$ in a derivative at the origin therefore costs at most one power of~$p$ \verified[{cited: \cite{Ban26}, \S6.2, ``The normal form''}].
+\end{enumerate}
+Without the exponential, the derivative of order~$n$ at the origin, which is $n!$ times the coefficient of $z^n$, would have valuation at least $n\bigl(\frac1{p-1}-\frac1{p^2-1}\bigr)=n(p^{-1}+p^{-3}+\cdots)$, up to a term of logarithmic size: the coefficient of $(\varpi z)^n$ is integral, so the coefficient of $z^n$ has valuation at least $-n/(p^2-1)$, and $v(n!)$ is $n/(p-1)$ up to such a term.
+This is the divisibility that the argument uses at inert primes \verified[{cited: \cite{Ban26}, \S6.2}].
+It is the exponent $a/p+a/p^3+\cdots$ of the introduction.
+
+The two theorems are consistent.
+By Lemma~\ref{lem:tc-sigma}\eqref{ts:theta}, $\theta^{\mathrm L}$ and $\theta_\Lambda(z)/z$ differ, after squaring, by the factor $(\wp_\Lambda(z)-\wp_\Lambda(t))z^2$, which is an integral unit series in the formal parameter.
+So both theorems describe the same function up to integral units.
+In the formal parameter $T$, the exponential factor of~\eqref{eq:tc-normal} first contributes in degree $p+1$, and that is where Theorem~\ref{thm:tc-BKY} places the first non-integral coefficient.
+
+\subsection{The normal form selects the normalization modulo $p$}
+The proof of Theorem~\ref{thm:tc-normal} in the Lean source produces a particular decomposition, which we call the \emph{canonical} one.
+Let $g=-\log\theta^{\mathrm L}$, a power series without constant term, and let $g^\flat$ be its part in the degrees congruent to $p+1$ modulo $q_p-1$.
+Then $\Xi=-g^\flat(\varpi z)/c_\varpi$ and $W=\exp\bigl((g^\flat-g)(\varpi z)\bigr)$, and the source proves that this $W$ is integral \verified[{cited: \cite{grh-lean}, \textit{Exponent.lean}, \textit{negLogThetaPart}, \textit{exponentSeries}, \textit{expSubst\_negLogThetaPart\_sub\_mem} and \textit{exists\_rescale\_theta\_eq\_mul\_expSubst}}].
+The same construction applies to any power series with constant term~$1$.
+We apply it to the Gaussian renormalizations of $\theta^{\mathrm L}$.
+
+\begin{theorem}\label{thm:tc-normalization}
+Let $p$ be inert in~$K$, let $\varpi$ be as in Theorem~\ref{thm:tc-normal}, and let $\delta\in\C_p$.
+Put $\theta^{\mathrm L}_\delta(z)=\theta^{\mathrm L}(z)\exp(-\delta z^2/2)$.
+\begin{enumerate}
+\item\label{tn:xi} The canonical decomposition of $\theta^{\mathrm L}_\delta$ has the same series $\Xi$ as that of $\theta^{\mathrm L}$, and its integral factor is $W_\delta=W\exp(-\delta\varpi^2z^2/2)$.
+\item\label{tn:iff} $W_\delta$ has integral coefficients if and only if $v(\delta)\ge\frac1{p+1}$.
+\item\label{tn:unram} In particular, if $\delta$ lies in an unramified extension of $\Q_p$, then $W_\delta$ is integral if and only if $\delta\equiv0$ modulo~$p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The change of normalization only touches degree~$2$, which is never congruent to $p+1$ modulo $p^2-1$; the rest is a valuation count for the exponential of a monomial.
+
+\eqref{tn:xi}
+We have $-\log\theta^{\mathrm L}_\delta=g+\delta z^2/2$.
+Since $p^2-1$ does not divide $(p+1)-2=p-1$, the degree~$2$ is not congruent to $p+1$ modulo $q_p-1=p^2-1$.
+So the part of $g+\delta z^2/2$ in those degrees is $g^\flat$, and $\Xi$ is unchanged.
+The integral factor is $\exp\bigl((g^\flat-g-\delta z^2/2)(\varpi z)\bigr)=W\exp(-\delta\varpi^2z^2/2)$.
+
+\eqref{tn:iff}
+The series $W$ has integral coefficients and constant term~$1$, so it is a unit of $\mathcal O_{\C_p}[[z]]$.
+Hence $W_\delta$ is integral if and only if $\exp(-\delta\varpi^2z^2/2)$ is.
+The coefficient of $z^{2n}$ in the latter is $(-\delta\varpi^2/2)^n/n!$, of valuation $n\bigl(v(\delta)+\frac2{p^2-1}\bigr)-v(n!)$, since $p$ is odd.
+We have $v(n!)\le\frac{n-1}{p-1}<\frac n{p-1}$ for all $n\ge1$, and $v(n!)/n\to\frac1{p-1}$ along $n=p^k$.
+So all coefficients are integral if and only if $v(\delta)+\frac2{p^2-1}\ge\frac1{p-1}$, that is, $v(\delta)\ge\frac{p+1-2}{p^2-1}=\frac1{p+1}$.
+
+\eqref{tn:unram}
+In an unramified extension the valuation takes integer values, and $0<\frac1{p+1}\le1$.
+\verified[{proof}]
+\end{proof}
+
+For the theta function at the origin of the running curve we first transport the data to a lattice of the kind the source uses.
+The marked point of Section~\ref{sec:tc-theta} must be a point $t$ of order two with neither $\omega t$ nor $\bar\omega t$ a period.
+On the running curve the prime $2$ splits in~$K$, so the kernels of $\omega$ and $\bar\omega$ on $E[2]$ are two of the three points of order two, and complex conjugation exchanges them; the rational point $(7,0)$ is the third, and we take $t$ to be the corresponding half period.
+The normalization $\wp''(t)=2$ requires a homothety.
+We have $\wp_\Lambda''(t)=6\wp_\Lambda(t)^2-g_2/2=224$.
+Let $\mu$ be a root of $\mu^4=112$ and put $\Lambda_{\mathrm L}=\mu\Lambda$, so that $\wp_{\Lambda_{\mathrm L}}''(\mu t)=\mu^{-4}\wp''_\Lambda(t)=2$.
+Then $\sigma_{\Lambda_{\mathrm L}}(\mu z)=\mu\,\sigma_\Lambda(z)$ and $c(\Lambda_{\mathrm L})=\mu^{-2}c(\Lambda)=\mu^{-2}$.
+Consequently, for every constant~$c$,
+\begin{equation}\label{eq:tc-transport}
+e^{-cz^2/2}\sigma_\Lambda(z)=\mu^{-1}\,e^{-c'w^2/2}\sigma_{\Lambda_{\mathrm L}}(w),\qquad w=\mu z,\quad c'=\mu^{-2}c,
+\end{equation}
+and $c'-c(\Lambda_{\mathrm L})=\mu^{-2}\delta$ with $\delta=c-c(\Lambda)$.
+For an odd prime $p\ne7$, $\mu$ is a $p$-adic unit and $\mu^2=4\sqrt7$ lies in the unramified extension $\Q_p(\sqrt7)$.
+In what follows, $\theta^{\mathrm L}$, $\varpi$ and the canonical decomposition are those of the lattice $\Lambda_{\mathrm L}$ and its marked point $\mu t$.
+
+\begin{corollary}\label{cor:tc-normalization-origin}
+Let $E$ be the running curve, let $p$ be inert in~$K$, and let $c\in\Q$ be $p$-integral.
+In the variable $w=\mu z$, the series $\mu\,\theta_c(\varpi w/\mu)/(\varpi w)$ has the form $W'(w)\exp(c_\varpi\Xi(w))$, with the series $\Xi$ of the canonical decomposition of $\theta^{\mathrm L}$ and with $W'$ integral, if and only if $c\equiv1$ modulo~$p$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:tc-transport} the series in question is $\theta^{\Lambda_{\mathrm L}}_{c'}(\varpi w)/(\varpi w)$, the normalization $c'$ of the theta function of $\Lambda_{\mathrm L}$, with $c'-c(\Lambda_{\mathrm L})=\mu^{-2}\delta$.
+Put $e'_t=\wp_{\Lambda_{\mathrm L}}(\mu t)=7\mu^{-2}$, a $p$-adic unit times~$7$.
+Lemma~\ref{lem:tc-sigma}\eqref{ts:theta}, applied to $\Lambda_{\mathrm L}$, gives
+\[
+\frac{\theta^{\Lambda_{\mathrm L}}_{c'}(\varpi w)}{\varpi w}=\theta^{\mathrm L}_{\mu^{-2}\delta}(\varpi w)\cdot\Bigl(\bigl(\wp_{\Lambda_{\mathrm L}}(\varpi w)-e'_t\bigr)(\varpi w)^2\Bigr)^{-1/2},
+\]
+where the square root is the one with constant term~$1$; the sign is $+$ because both sides have constant term~$1$.
+The last factor is an integral unit series with constant term~$1$.
+Indeed, $X(T)\,T^2$ is an integral unit series in the formal parameter~$T$ of $\Lambda_{\mathrm L}$, and $\widetilde T=T(\varpi w)/\varpi$ is an integral series congruent to $\sum_jw^{p^{2j}}$ (as recalled after Theorem~\ref{thm:tc-normal}), so that $\widetilde T/w$ is an integral unit series.
+Hence $(\wp_{\Lambda_{\mathrm L}}(\varpi w)-e'_t)(\varpi w)^2=\bigl(X(T)T^2-e'_tT^2\bigr)\big|_{T=\varpi\widetilde T}\cdot(w/\widetilde T)^2$ is an integral unit series with constant term~$1$, and its inverse square root is integral because $\binom{-1/2}{n}\in\Z[\tfrac12]$ and $p$ is odd.
+So $W'$ is the product of $W_{\mu^{-2}\delta}$ with an integral unit series.
+Since $\mu^{-2}\delta$ lies in the unramified extension $\Q_p(\sqrt7)$ and $v(\mu^{-2}\delta)=v(\delta)$, Theorem~\ref{thm:tc-normalization}\eqref{tn:unram} shows that $W'$ is integral if and only if $v(\delta)\ge1$, that is, $c\equiv1$ modulo~$p$.
+\verified[{proof}]
+\end{proof}
+
+The canonical decomposition is the one the source constructs, but Theorem~\ref{thm:tc-normal} asserts only the existence of some decomposition in which $\Xi$ is, modulo~$p$, a combination of the monomials $z^{(p^e+1)p^j}$; we call these exponents the \emph{coupling degrees}, for the reason explained in Section~\ref{sec:tc-inert-several}.
+For $c\not\equiv c(\Lambda)$ modulo~$p$ we have not excluded that some non-canonical decomposition of $\theta_c$ has this property.
+One natural construction does not have it.
+Build $\Xi'$ degree by degree: at the first degree where $\theta_c(\varpi z)/(\varpi z)\cdot\exp(-c_\varpi\Xi')$ has a non-integral coefficient, add to $\Xi'$ the single monomial that removes it.
+Then the coefficient of $z^{2p}$ in $\Xi'$ has valuation $\frac1{p+1}$, so it is not divisible by~$p$, and $2p$ is not a coupling degree.
+\verified[{computation: tc\_inert\_normalform.py, $p\in\{3,5,13,17\}$, $c\in\{0,2\}$, at the origin and for the translate by $(7,0)$, through degree $80$ for $p\le5$ and $50$ for $p\ge13$}]
+For $c\in\{1+p,1-p,1+p^2\}$ the same construction produces only coupling degrees, consistent with Theorem~\ref{thm:tc-normalization}.
+
+\begin{remark}[what singles out the Hermitian normalization]\label{rem:tc-canonical}
+The Hermitian theta function $\theta_\Lambda$ is singled out at odd split primes by integrality (Theorem~\ref{thm:tc-BK} and Proposition~\ref{prop:tc-unique}), and at inert primes, modulo~$p$ and for $p$-integral unramified constants, by the integrality of the canonical normal form (Theorem~\ref{thm:tc-normalization}).
+The difference between ``exactly'' and ``modulo~$p$'' matches the difference between ordinary primes, where a canonical $p$-adic sigma function exists, and supersingular primes, where Theorem~\ref{thm:tc-BKY} holds for every $p$-integral normalization.
+We do not treat $p=2$, the ramified prime~$d$, or primes of bad reduction.
+Within these limits, the Lean source's choice to build its sigma function from the Hermitian form is the choice singled out at every prime.
+\end{remark}

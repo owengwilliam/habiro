@@ -1,0 +1,121 @@
+% Theta Chains. Section 4: split primes.
+\section{Split primes}\label{sec:tc-split}
+
+For a constant $c$, put $\theta_c(z)=e^{-cz^2/2}\sigma_\Lambda(z)$, so that $\theta_{c(\Lambda)}=\theta_\Lambda$.
+Let $E$ be an elliptic curve with complex multiplication by~$\OK$, given by a Weierstrass model with good reduction at an odd prime~$p$, with formal parameter $T$ at the origin, the invariant differential $\omega$ with $\omega=dT$ along the origin, and formal logarithm~$z(T)$, so that $dz=\omega$.
+We take $\Lambda$ to be the period lattice of~$\omega$; this fixes the lattice, not only its homothety class.
+For a power series $f(z)$ with algebraic coefficients, $\hat f(T)=f(z(T))$ denotes its expansion in the formal parameter.
+
+\subsection{Integrality}
+At a prime that splits in~$K$, the curve has ordinary reduction, and the Hermitian theta function is integral in the formal parameter.
+We recall the terms of the theorem that gives this, following \cite[\S\S1.2 and~2.1]{BK06}.
+Let $A=\C^g/\Lambda_A$ be an abelian variety with complex multiplication by the ring of integers of a CM field $F$ of degree~$2g$, with CM type $\Phi=(\phi_1,\dots,\phi_g)$, the coordinates being chosen so that $\mathcal O_F$ acts on the $i$-th coordinate through~$\phi_i$.
+For a Hermitian form $H$ on $\C^g$ whose imaginary part is integral on $\Lambda_A$, and a semicharacter $\alpha$ for $\operatorname{Im}H$, let $\mathcal L(H,\alpha)$ be the line bundle whose sections are the theta functions with factor of automorphy $\alpha(l)\exp\bigl(\pi H(z,l)+\frac\pi2H(l,l)\bigr)$, as in Definition~\ref{def:tc-theta}; the holomorphic function representing a section is its \emph{reduced theta function}.
+The bundle is \emph{symmetric} if $\alpha$ takes values $\pm1$ \accepted[{standard; Birkenhake--Lange, \S2.3}], and \emph{$\Phi$-admissible} if $\operatorname{Im}H(az,w)=\operatorname{Im}H(z,\bar aw)$ for $a\in F$.
+A prime $\mathfrak p$ of $F$ above~$p$ satisfies the \emph{ordinarity condition} if no $\phi_i$ maps $\mathfrak p$ to the same prime above~$p$ as any $\bar\phi_j$, the primes of the image being read through a fixed embedding $\overline{\Q}\to\C_p$.
+
+\begin{theorem}[Bannai--Kobayashi]\label{thm:tc-BK}
+Let $A$ be an abelian variety with complex multiplication by the ring of integers of a CM field, with a smooth proper model over the ring of integers $R$ of a $p$-adic field and a basis of invariant differentials.
+Suppose that the CM type satisfies the ordinarity condition at the chosen prime above~$p$.
+Let $\vartheta$ be the reduced theta function of a meromorphic section of a symmetric $\Phi$-admissible line bundle $\mathcal L(H,\alpha)$ whose semicharacter satisfies $\alpha^N=1$ for some $N$ prime to~$p$, and let $f$ be a local equation of its divisor near the origin with $(\vartheta/f)(0)\in R^\times$.
+Suppose moreover that the coordinates of $\C^g$ correspond to invariant differentials that form a basis over~$R$.
+Then $\hat f^{-1}\hat\vartheta$ is a unit of $R[[s_1,\dots,s_g]]$, where $s_1,\dots,s_g$ are formal parameters at the origin and the hat denotes composition with the formal logarithms of these differentials.
+\end{theorem}
+
+\verified[{cited: \cite{BK06}, Proposition~2.8, with the setting of \S\S2.1 and~2.3}]
+For an elliptic curve, the ordinarity condition says that the two embeddings of $K$ send the prime above~$p$ to different primes, that is, that $p$ splits in~$K$.
+Applied to $\theta_\Lambda$, with $f=T$, Theorem~\ref{thm:tc-BK} gives $\hat\theta_\Lambda(T)/T\in1+T\,R[[T]]$.
+Bannai, Kobayashi and Yasuda note that, at ordinary primes, this expansion is the $p$-adic sigma function of Mazur and Tate \verified[{cited: \cite{BKY17}, \S1, first paragraph and the paragraph after equation~(4)}].
+
+The theorem determines the normalization.
+
+\begin{proposition}\label{prop:tc-unique}
+Let $p\ge3$ split in~$K$, and let $E$ have good reduction at~$p$.
+Let $c\in\C_p$, and read $c(\Lambda)$, which is algebraic, in $\C_p$ through a fixed embedding $\overline{\Q}\to\C_p$.
+If $\hat\theta_c(T)/T$ has coefficients in $\mathcal O_{\C_p}$, then $c=c(\Lambda)$.
+\end{proposition}
+
+\begin{proof}
+We compare the growth of two power series on discs of radius close to~$1$: the logarithm of an integral unit series grows at most like the formal logarithm of~$E$, while $z(T)^2$ grows like its square.
+
+Put $\delta=c-c(\Lambda)$ and $G(T)=\hat\theta_c(T)/\hat\theta_\Lambda(T)$.
+Both $\hat\theta_c(T)/T$ and $\hat\theta_\Lambda(T)/T$ have constant term~$1$ and integral coefficients, the second by Theorem~\ref{thm:tc-BK}, which also makes it a unit.
+So $G\in1+T\,\mathcal O_{\C_p}[[T]]$.
+On the other hand $G(T)=\exp\bigl(-\delta z(T)^2/2\bigr)$ as formal power series, so $\log G=-\delta z^2/2$, where $\log$ is the formal logarithm of a series with constant term~$1$.
+
+For $0<r<1$ let $|f|_r=\sup_n|a_n|r^n$ be the Gauss norm of $f=\sum a_nT^n$ on the disc $|T|\le r$.
+It is multiplicative \accepted[{standard}].
+
+\emph{Upper bound.}
+Write $G=1+u$ with $u\in T\mathcal O_{\C_p}[[T]]$, so that $|u|_r\le r$.
+Then $|\log G|_r\le\sup_{n\ge1}|1/n|\,r^n\le\sup_{j\ge0}p^jr^{p^j}$, because an integer $n$ with $v(n)=j$ is at least $p^j$.
+
+\emph{Lower bound.}
+At a split prime the formal group of $E$ has height one.
+Over the ring of integers $\mathcal O$ of the completion of the maximal unramified extension of $\Q_p$ it is isomorphic to the multiplicative formal group, by an isomorphism $\phi(T)=uT+O(T^2)$ with integral coefficients and $u\in\mathcal O^\times$ \accepted[{standard; Lubin, Lubin--Tate}].
+Hence $z(T)=u^{-1}\log(1+\phi(T))$.
+Since $\phi$ has integral coefficients and a unit linear term, $|f\circ\phi|_r=|f|_r$ for every series~$f$ and every $r<1$ \accepted[{standard}].
+So $|z|_r=|\log(1+T)|_r\ge|T^{p^k}/p^k|_r=p^kr^{p^k}$ for every $k\ge0$.
+
+\emph{Comparison.}
+Take $r_k=p^{-1/p^k}$.
+Then $|z|_{r_k}\ge p^{k-1}$, so $|z^2|_{r_k}\ge p^{2k-2}$.
+On the other hand $p^jr_k^{p^j}=p^{\,j-p^{j-k}}$, which is at most $p^{k}$ for every $j\ge0$.
+Since $p$ is odd, $|\delta z^2/2|_{r_k}=|\delta|\,|z^2|_{r_k}$, and the identity $\log G=-\delta z^2/2$ gives $|\delta|\,p^{2k-2}\le p^{k}$ for every~$k$.
+Letting $k\to\infty$ gives $\delta=0$.
+\verified[{proof}]
+\end{proof}
+
+So at a split prime the Hermitian constant is the only normalization for which the theta function is integral in the formal parameter.
+This is consistent with the uniqueness of the Mazur--Tate sigma function at ordinary primes \cite{MT91} \reported[{MT91, introduction}].
+On the running curve the computation confirms both directions.
+
+\begin{observation}\label{obs:tc-split}
+On the running curve:
+\begin{enumerate}
+\item\label{os:one} For every split prime $p\in\{11,23,29,37,43,53,67,71,79,107\}$, the series $\hat\theta_1(T)/T$ lies in $1+T\Z_p[[T]]$ through the coefficient of~$T^{110}$.
+\item\label{os:other} For $c\in\{0,2,\tfrac12\}$, the series $\hat\theta_c(T)/T$ is not $p$-integral at any of these primes below~$43$; the first non-integral coefficient is that of~$T^{p+1}$.
+\item\label{os:control} The series $z(T)/T$ is not $p$-integral; its first non-integral coefficient is that of~$T^{p-1}$.
+\end{enumerate}
+\verified[{computation: tc\_theta\_origin.py, exact rational arithmetic}]
+\end{observation}
+
+Part~\eqref{os:one} is an instance of Theorem~\ref{thm:tc-BK}, and part~\eqref{os:other} of Proposition~\ref{prop:tc-unique}.
+Part~\eqref{os:control} shows that the integrality in part~\eqref{os:one} is not inherited from the formal logarithm.
+
+\subsection{Translates and frame products}
+By Lemma~\ref{lem:tc-sigma}\eqref{ts:theta}, $\theta^{\mathrm L}(z)^2=\bigl(\wp(z)-e_t\bigr)\theta_\Lambda(z)^2$, where $e_t=\wp_\Lambda(t)$ is the $X$-coordinate of the marked point of order two.
+At a split prime, $(X-e_t)T^2$ is an integral unit series in~$T$ when $e_t$ is $p$-integral.
+So $\hat\theta^{\mathrm L}(T)^2$ is an integral unit series as well.
+For the rational point $(7,0)$ of the running curve we have also checked this directly, through $T^{80}$, at the split primes $11\le p\le71$ \verified[{computation: tc\_theta\_twotorsion.py}].
+
+Theorem~\ref{thm:tc-BK} is stated for abelian varieties of any dimension, and it applies to the frame products of the Lean source.
+
+\begin{corollary}\label{cor:tc-frame-split}
+Let $q\ge3$, let $F=K(\zeta)$ with $\zeta$ of order~$q$, suppose that $K\ne\Q(i),\Q(\sqrt{-3})$ and that the discriminant of $K$ is prime to~$q$, and let $\Lambda_E$ be the period lattice of the invariant differential of a model of $E$ with good reduction at~$p$, as at the start of this section.
+Let $p$ be an odd prime that splits in~$K$, is unramified in~$F$, and at which $E$ has good reduction.
+Let $\Theta^{\mathrm L}$ be the frame product of $\theta^{\mathrm L}$ along the cyclotomic frame, viewed on $A_q$ through Proposition~\ref{prop:tc-cyclo}.
+Then the expansion of $\Theta^{\mathrm L}$ in formal parameters of $A_q$ at the origin, over the ring of integers $R$ of the completion of $F$ at the prime above~$p$ given by the fixed embedding, is a unit of $R[[s_1,\dots,s_g]]$.
+\end{corollary}
+
+\begin{proof}
+We check the hypotheses of Theorem~\ref{thm:tc-BK}, in the setting of \cite[\S\S2.1 and~2.3]{BK06}.
+The field $F$ is a CM field, normal over~$\Q$, of degree $2g$ with $g=[F:K]$.
+By Proposition~\ref{prop:tc-cyclo}\eqref{cy:cm}, $A_q$ is an abelian scheme with complex multiplication by $\mathcal O_F$, of dimension~$g$, with good reduction at~$p$.
+In the coordinates of $\C^N$, $\mathcal O_F$ acts on the coordinate indexed by $w\in\Phi_F$ through~$w$, so $A_q$ is of type $(F,\Phi_F)$.
+The coordinate differentials $dz_w$ ($w\in\Phi_F$) form a basis of the invariant differentials of $A_q$ over~$R$.
+Indeed, $A_q$ is an abelian subscheme of $E^q$, so the invariant differentials of $A_q$ are the restrictions of those of $E^q$, which are spanned by the coordinate differentials $dx_k$ of the factors.
+Their restrictions are $dx_k=\sum_{w}\overline{w(\zeta^k)}\,dz_w$.
+The minor of this matrix formed by the rows $k=0,\dots,g-1$ is a Vandermonde determinant in the roots of unity $\overline{w(\zeta)}$, which is a product of differences of $q$-th roots of unity, hence a unit at~$p$ because $p\nmid q$.
+So the $dz_w$ are integral combinations of the $dx_k$ and conversely.
+The polarization $H_A$ satisfies $H_A(az,w)=H_A(z,\bar aw)$ for $a\in\mathcal O_F$, because each coordinate contributes $w(a)z_x\overline{w_x}=z_x\overline{w(\bar a)w_x}$; so its imaginary part is $\Phi_F$-admissible.
+By Proposition~\ref{prop:tc-pullback}\eqref{pb:form} and Section~\ref{sec:tc-frames}, $\Theta^{\mathrm L}$ is a theta function for $(\Lambda_A,H_A)$ whose semicharacter takes values $\pm1$; so the line bundle is symmetric, the semicharacter satisfies $\alpha^2=1$, and $2$ is prime to~$p$.
+Here the frame is the unscaled cyclotomic frame $u_k=\zeta^k$ of Section~\ref{sec:tc-cyclo}; the source rescales its frame vectors by a positive real constant, which replaces $\Theta^{\mathrm L}$ by its composite with a homothety of $\C^N$, and the corollary makes no claim about that composite.
+The ordinarity condition asks that no embedding in $\Phi_F$ and no conjugate of one send the chosen prime of~$F$ to the same prime of $\overline{\Q}$ above~$p$.
+Every embedding in $\Phi_F$ restricts to the fixed embedding of~$K$, so it maps the chosen prime above one prime $\mathfrak q$ of~$K$, while every conjugate embedding maps it above~$\bar{\mathfrak q}$, and $\mathfrak q\ne\bar{\mathfrak q}$ because $p$ splits.
+Finally, $\theta^{\mathrm L}(0)=1$, so $\Theta^{\mathrm L}$ does not vanish at the origin and we may take $f=1$.
+Theorem~\ref{thm:tc-BK} now gives the claim.
+\verified[{proof, using \cite{BK06}, Proposition~2.8}]
+\end{proof}
+
+At split primes, therefore, the frame products of the source are integral units on the formal group of~$A_q$, and the argument extracts no divisibility from them there.

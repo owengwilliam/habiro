@@ -1,0 +1,607 @@
+Borger and de~Smit ask whether the cotangent spaces of ray class algebras along the sections $\psi_{\mathfrak a}$ have a dimension that does not depend on~$\mathfrak a$, for large~$\mathfrak a$ \cite[§12.3]{BdS18}.
+They suggest that it might be the number of infinite places.
+Over~$\Q$, the answer is~$1$ in the cyclotomic context.
+In the real-cyclotomic context, the answer at $p=2$ is~$2$ \cite[Props.~3.5, 3.6]{EH-RayClass}.
+This section answers the question for all imaginary quadratic fields.
+
+\subsection{The question and its reduction to a local problem}
+
+\begin{definition}\label{def:Ia}
+For a non-zero ideal $\mathfrak a$ of~$\OK$, let $I_{\mathfrak a}=\ker\big(\psi_{\mathfrak a}:\Rf{\mathfrak a}\to\Rf{(1)}=\OH\big)$.
+This is an ideal with $\Rf{\mathfrak a}/I_{\mathfrak a}=\OH$, so $I_{\mathfrak a}/I_{\mathfrak a}^2$ is a finitely generated $\OH$-module.
+For a maximal ideal $\mathfrak Q$ of~$\OH$ with residue field~$k$, put
+\[
+d_{\mathfrak Q}(\mathfrak a)=\dim_k\big(k\otimes_{\OH}I_{\mathfrak a}/I_{\mathfrak a}^2\big).
+\]
+\end{definition}
+
+Question~7 of \cite[§12.3]{BdS18} is stated for $\psi_{\mathfrak a}:\Rf{\mathfrak r\mathfrak a}\to\Rf{\mathfrak r}=\mathcal O_{K(\mathfrak r)}$, with $\mathfrak r$ a set of real places.
+Since $K$ has no real places, $\mathfrak r$ is empty and $K(\mathfrak r)=H$.
+The question asks whether $d_{\mathfrak Q}(\mathfrak a)$ is constant for $\mathfrak a$ large in the divisibility order.
+\verified[{cited}]
+
+For a local ring $(D,\mathfrak m_D)$ with residue field~$k$, we write $\edim D=\dim_k\mathfrak m_D/\mathfrak m_D^2$, the \emph{embedding dimension}.
+
+\begin{definition}\label{def:localdatum}
+A \emph{local datum} consists of the following:
+\begin{itemize}
+\item a complete discrete valuation ring~$\Oq$ of characteristic zero, with uniformizer~$\pi$ and residue field~$\mathbb F_q$ of characteristic~$p$;
+\item a complete discrete valuation ring $O'$ unramified over~$\Oq$, with residue field~$k'$;
+\item a one-parameter formal group~$\Ehat$ over~$O'$, with coordinate~$T$, together with an action $\alpha\mapsto[\alpha]$ of~$\Oq$ normalized by $[\alpha](T)\equiv\alpha T\bmod T^2$, such that $[\pi](T)$ has Weierstrass degree~$q$;
+\item a finite subgroup $G$ of $\Oq^\times$.
+\end{itemize}
+For $a\ge0$, put $B_a=O'[[T]]/([\pi^a](T))$, on which $G$ acts by $f\mapsto f\circ[u]$.
+Put $\mathcal A_a=B_a^G$ and $I_a=\ker(\mathcal A_a\to O',\ T\mapsto0)$, and
+\[
+d(a)=\dim_{k'}I_a/(I_a^2+\pi I_a).
+\]
+\end{definition}
+
+A CM curve gives a local datum, as follows.
+Let $\mathfrak Q$ be a prime of~$\OH$ at which the curve has good reduction, and let $\mathfrak q=\mathfrak Q\cap\OK$.
+The completion at~$\mathfrak Q$ gives a local datum with $\Oq=\mathcal O_{K,\mathfrak q}$, $O'=\mathcal O_{H,\mathfrak Q}$ and $G=\OK^\times$.
+Indeed, the action of~$\OK$ on the formal group extends to its completion \accepted[{standard}], and it is normalized by the CM normalization.
+Moreover, $[\pi]$ has Weierstrass degree $\#E[\mathfrak q]=q$, since $E[\mathfrak q]$ is connected of rank~$q$ \cite[Lemma~6.10(2), Facts~6.2]{EH-Construction}.
+
+Let $f\in O'[[T]]$ have non-zero reduction modulo~$\pi$.
+The \emph{Weierstrass degree} of $f$ is the order in~$T$ of that reduction.
+For a non-zero element $g$ of $k'[[T]]/(T^M)$, we write $\ord(g)$ for the exponent of its lowest non-zero term.
+The function $\ord$ is additive on products whose orders sum to less than~$M$.
+A product of elements whose orders sum to at least~$M$ is zero.
+For $p=2$, we write $\nu=v_\pi(2)$.
+
+\begin{lemma}\label{lem:localbasics}
+In a local datum, the following hold.
+\begin{enumerate}
+\item\label{lb:weier} The series $[\pi^a](T)$ is a unit times a distinguished polynomial of degree~$q^a$.
+Hence $B_a$ is free of rank $q^a$ over~$O'$, and $B_a/\pi B_a=k'[[T]]/(T^{q^a})$.
+\item\label{lb:edim} We have $\mathcal A_a\cap\pi B_a=\pi\mathcal A_a$, so $\mathcal A_a/\pi\mathcal A_a$ embeds in $B_a/\pi B_a$.
+The ring $\mathcal A_a/\pi\mathcal A_a$ is local, and $d(a)=\edim(\mathcal A_a/\pi\mathcal A_a)$.
+\item\label{lb:zero} We have $d(0)=0$.
+If $G$ acts trivially on $B_a$, then $d(a)=1$ for $a\ge1$.
+\item\label{lb:simple} Consider the maximal ideal of the ring of integers of an algebraic closure of the fraction field of~$O'$.
+The zeros of $[\pi^a](T)$ in it are simple.
+They form a group $\Ehat[\pi^a]$, isomorphic to $\Oq/\pi^a$ as an $\Oq$-module.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\eqref{lb:weier} is Weierstrass preparation.
+Part~\eqref{lb:edim} compares two cotangent spaces.
+Part~\eqref{lb:zero} is a direct computation.
+Part~\eqref{lb:simple} uses the invariant differential.
+
+\eqref{lb:weier}
+By induction, $[\pi^a](T)\equiv\pi^aT\bmod T^2$, and $[\pi^a]=[\pi]\circ[\pi^{a-1}]$ has Weierstrass degree $q^a$.
+Now apply Weierstrass preparation \accepted[{standard}].
+
+\eqref{lb:edim}
+If $\pi b$ is $G$-invariant, then so is~$b$, since $B_a$ is torsion-free.
+This gives the first statement.
+The ring $\mathcal A_a$ is finite over~$O'$.
+It is a subring of the local ring~$B_a$, and it contains~$O'$.
+It is integral over~$O'$, so its maximal ideals lie over $\pi O'$.
+They are contracted from the unique maximal ideal of~$B_a$.
+Hence $\mathcal A_a$ is local, with maximal ideal $\mathfrak m=I_a+\pi O'$.
+We have $\mathcal A_a=O'\oplus I_a$, and $\mathfrak m^2+\pi\mathcal A_a=I_a^2+\pi\mathcal A_a$.
+Moreover $I_a\cap(I_a^2+\pi\mathcal A_a)=I_a^2+\pi I_a$.
+Hence $\mathfrak m/(\mathfrak m^2+\pi\mathcal A_a)\cong I_a/(I_a^2+\pi I_a)$.
+The left side is the cotangent space of $\mathcal A_a/\pi\mathcal A_a$.
+
+\eqref{lb:zero}
+For $a=0$, $B_0=O'$ and $I_0=0$.
+Suppose that $G$ acts trivially.
+Then $\mathcal A_a=B_a$ and $I_a=(T)$.
+Hence $I_a/I_a^2=(T)/(T^2,[\pi^a](T))\cong O'/\pi^aO'$, which has dimension~$1$ over~$k'$ for $a\ge1$.
+
+\eqref{lb:simple}
+Let $\alpha\in\Oq$.
+Compare $[\alpha]^*$ of the invariant differential with $\alpha$ times it.
+This shows that $[\alpha]'(T)$ is $\alpha$ times a unit \accepted[{standard}].
+Hence $[\pi^a]'$ does not vanish at a zero of $[\pi^a]$, and the zeros are simple.
+The module structure is Lubin--Tate theory \accepted[{standard}].
+\verified[{proof}]
+\end{proof}
+
+\begin{lemma}\label{lem:LTindep}
+The number $d(a)$ depends only on $(\Oq,G)$, and not on $O'$ or~$\Ehat$.
+\end{lemma}
+
+\begin{proof}
+We pass to an algebraically closed residue field, where Lubin--Tate theory makes the formal group unique.
+Let $\widehat O$ be the completion of the maximal unramified extension of~$O'$.
+Base change to $\widehat O$ is faithfully flat, and it commutes with $G$-invariants.
+It replaces $k'$ by an algebraic closure, without changing the dimension in Definition~\ref{def:localdatum}.
+Over $\widehat O$, any two formal $\Oq$-modules of height one (that is, with $[\pi]$ of Weierstrass degree~$q$) are isomorphic, by an isomorphism compatible with the $\Oq$-actions, hence with~$G$ \accepted[{standard: Lubin--Tate theory}].
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+Let $\mathfrak a$ be a non-zero ideal of~$\OK$.
+Let $\mathfrak Q$ be a maximal ideal of~$\OH$ of residue characteristic~$p$, let $\mathfrak q=\mathfrak Q\cap\OK$, and let $a=v_{\mathfrak q}(\mathfrak a)$.
+Then $d_{\mathfrak Q}(\mathfrak a)=d(a)$ for a local datum with $\Oq=\mathcal O_{K,\mathfrak q}$ and $G=\OK^\times$.
+\end{proposition}
+
+\begin{proof}
+The proof has four steps.
+We replace $\Rf{\mathfrak a}$ by the invariant torsion of a CM curve near~$\mathfrak q$.
+We identify the zero piece, using the Frobenius lifts alone.
+We localize at a prime above~$\mathfrak q$.
+Finally we observe that only the factor at the origin contributes.
+
+\emph{Choice of curve.}
+By Shimura's theorem \cite[Thm.~4.2]{Gur21}, there are infinitely many primes~$\p_0$ of~$\OK$ for which a CM curve~$E$ of Shimura type over~$H$ has good reduction away from~$\p_0$.
+Choose one whose residue characteristic $p_0$ divides neither $p$ nor $\Nm\,\mathfrak a$, and put $N=p_0$.
+Then $E$ has good reduction away from~$N$.
+Moreover, $\mathfrak q$ and every prime dividing~$\mathfrak a$ lie in the set~$P$ of maximal ideals of $\SK=\OK[1/N]$.
+
+\emph{The zero piece.}
+By Theorem~\ref{thm:C} (for class number one) or Theorem~\ref{thm:Cgen}, there is an isomorphism of $\Lambda_P$-rings $\Rf{\mathfrak a}\otimes\SK\cong\mathcal O(E[\mathfrak a])^G$.
+Since $\mathfrak a$ is supported on~$P$, the operator $\psi_{\mathfrak a}$ acts on both sides.
+The isomorphism matches the images of its actions on points.
+On $\DR{\mathfrak a}$, that image is $\mathfrak a\cdot\DR{\mathfrak a}=[\mathfrak a]\DR{\mathfrak a}$.
+This set is also the image of $\iota_{\mathfrak a}:\DR{(1)}\to\DR{\mathfrak a}$, that is, the set of points through which $\psi_{\mathfrak a}:\Rf{\mathfrak a}\to\OH$ factors.
+On the points $\coprod_\tau E^\tau[\mathfrak a](\Kbar)/G$ of $\mathcal O(E[\mathfrak a])^G$, the action of~$\mathfrak a$ is induced by $\Psi_{\mathfrak a}=\prod_\p\Psi_\p^{v_\p(\mathfrak a)}$.
+This map kills $E[\mathfrak a]$; indeed, as in the proof of Theorem~\ref{thm:Bgen}, its kernel contains $E[\p^s]$ for each $\p^s\,\|\,\mathfrak a$.
+It permutes the conjugates~$E^\tau$ through the Artin symbol of~$\mathfrak a$.
+Hence its image is the set of origins of all the conjugates.
+The map $\psi_{\mathfrak a}:\Rf{\mathfrak a}\to\OH$ is surjective, and $\Rf{\mathfrak a}$ and~$\OH$ are reduced and flat.
+Hence $I_{\mathfrak a}\otimes\SK$ is the ideal of functions that vanish on the zero piece.
+It corresponds to the ideal~$J$ of $\mathcal O(E[\mathfrak a])^G$ of functions that vanish at the origins, that is, to the kernel of restriction to the origin section, $\mathcal O(E[\mathfrak a])^G\to\SH$.
+The two quotients $\OH\otimes\SK$ and~$\SH$ are identified by an isomorphism that may differ from the identity by some $\sigma\in\mathrm{Gal}(H/K)$.
+Let $\mathfrak Q'=\sigma(\mathfrak Q)$, which is a prime above~$\mathfrak q$, and let $k$ be its residue field.
+Then $d_{\mathfrak Q}(\mathfrak a)=\dim(k\otimes J/J^2)$.
+
+\emph{Localization.}
+Let $O'=\mathcal O_{H,\mathfrak Q'}$.
+Base change along the flat map $\SH\to O'$ commutes with $G$-invariants and with $J\mapsto J/J^2$.
+The ring $O'\otimes_{\SH}\mathcal O(E[\mathfrak a])$ is the product of the completed local rings of $E[\mathfrak a]\otimes O'$ at the closed points of its special fibre, and $G$ permutes these factors.
+Hence its invariants are the product, over $G$-orbits, of the invariants of one factor under its stabilizer.
+
+\emph{The factor at the origin.}
+The origin is fixed by~$G$.
+On the factors of the other orbits, restriction to the origin is zero.
+Hence $O'\otimes J$ contains these factors entirely, and $J/J^2$ vanishes there.
+On the factor at the origin, $O'\otimes J$ is the augmentation ideal of its $G$-invariants.
+Write $\mathfrak a=\mathfrak q^a\mathfrak m$ with $\mathfrak q\nmid\mathfrak m$.
+As in the proof of Theorem~\ref{thm:Bgen}, $E[\mathfrak a]=E[\mathfrak q^a]\times E[\mathfrak m]$.
+The scheme $E[\mathfrak m]\otimes O'$ is finite étale.
+Hence its origin section is open and closed in it, and the completed local ring of $E[\mathfrak m]\otimes O'$ at the origin is~$O'$.
+The scheme $E[\mathfrak q^a]\otimes O'$ is supported at the origin.
+Hence the factor at the origin is
+\[
+O'\otimes\mathcal O(E[\mathfrak q^a])=O'[[T]]/([\pi^a](T))=B_a,
+\]
+for the local datum given by the formal group of $E$ over~$O'$, with $\Oq=\mathcal O_{K,\mathfrak q}$ and $G=\OK^\times$.
+Here we use that the ideal of $E[\mathfrak q^a]$, which is generated by the $[\alpha](T)$ for $\alpha\in\mathfrak q^a$, is generated by $[\pi^a](T)$, because $\mathfrak q^a\Oq=\pi^a\Oq$.
+Therefore $k\otimes J/J^2\cong k\otimes I_a/I_a^2$, whose dimension is $d(a)$.
+By Lemma~\ref{lem:LTindep}, it does not depend on the choices.
+\verified[{proof}]
+\end{proof}
+
+\subsection{The tame case}
+
+\begin{proposition}\label{prop:tame}
+In a local datum with $p\nmid\#G$, we have $d(a)=1$ for every $a\ge1$.
+\end{proposition}
+
+\begin{proof}
+We linearize the action of~$G$, and compute invariants monomial by monomial.
+The group~$G$ consists of roots of unity of order prime to~$p$.
+Hence it is cyclic, of some order~$\ell$, and it maps injectively to~$k'^\times$.
+The series $T'=\ell^{-1}\sum_{u\in G}u^{-1}[u](T)$ is again a coordinate, since $T'\equiv T\bmod T^2$.
+It satisfies $T'\circ[u]=uT'$ for $u\in G$.
+We use it as~$T$.
+Since $[\pi^a]$ commutes with $[u]$, we have $[\pi^a](uT)=u[\pi^a](T)$.
+Hence only monomials $T^n$ with $n\equiv1\bmod\ell$ occur in $[\pi^a](T)$, and $[\pi^a](T)=T\,h(T^\ell)$ with $h(0)=\pi^a$.
+Since $\ell$ is invertible, taking $G$-invariants is exact.
+We have $O'[[T]]^G=O'[[t]]$ with $t=T^\ell$, and $([\pi^a])^G=\big(T h(t)\cdot O'[[T]]\big)^G=t\,h(t)\,O'[[t]]$.
+Hence $\mathcal A_a=O'[[t]]/(t\,h(t))$, and $I_a=(t)$.
+Therefore $I_a/I_a^2\cong O'/h(0)=O'/\pi^a$.
+\verified[{proof; computation Q2 (control case $p=3$, $G=\{\pm1\}$)}]
+\end{proof}
+
+\subsection{The wild involution}
+
+\begin{theorem}\label{thm:wild}
+Consider a local datum with $p=2$ and $G=\{\pm1\}\times G'$, with $G'$ of odd order.
+Assume that $G'=1$, or that $\#G'=3$, $\nu=1$ and $q=4$.
+Then $d(a)=1$ for $1\le a\le\nu$, and $d(a)=2$ for $a>\nu$.
+\end{theorem}
+
+The assumption covers every imaginary quadratic field with $w\in\{2,6\}$, at its primes above~$2$.
+For $w=6$, the field is $K=\Q(\sqrt{-3})$, in which $2$ is inert; hence $\nu=1$ and $q=4$.
+
+For $a>\nu$, the extra generator is an invariant function whose reduction modulo~$\pi$ has odd order in~$T$.
+By contrast, the functions of the norm $Y=-T\cdot[-1](T)$ have even order.
+The proof constructs the extra generator explicitly.
+
+\begin{proof}
+We compute the $\iota$-invariants of~$B_a$ in a basis over the norm subring.
+We then exhibit the extra generator, and compare orders modulo~$\pi$.
+Write $\iota=[-1]$ and $R=O'[[T]]$, and let $g_j=[\pi^j](T)$.
+By Lemma~\ref{lem:localbasics}\eqref{lb:simple}, the zeros of~$g_j$, which are the points of $\Ehat[\pi^j]$, are simple.
+
+\emph{Step 1: linearize~$G'$.}
+If $G'\ne1$, choose the coordinate~$T$ so that $G'$ acts linearly, as in the proof of Proposition~\ref{prop:tame}.
+The involution $\iota$ commutes with~$G'$, so $\iota(\zeta T)=\zeta\iota(T)$ for $\zeta\in G'$.
+
+\emph{Step 2: the invariants of~$R$.}
+Let $Y=-T\,\iota(T)$.
+It is $\iota$-invariant, and it equals $T^2$ times a unit, since $\iota(T)\equiv-T\bmod T^2$.
+Iterated Weierstrass division by~$Y$ gives $R=C\oplus CT$, with $C=O'[[Y]]$ \accepted[{standard}].
+The ring $R^\iota$ contains $C$ and is integral over it.
+It has the same fraction field as $C$, because $R$ has rank two over~$C$ and $\iota\ne1$.
+Since $C$ is integrally closed, $R^\iota=C$.
+
+\emph{Step 3: the difference $\iota(T)-T$.}
+In the formal group, $T\ominus\iota(T)=T\oplus T=[2](T)$.
+Moreover, $X\ominus X'$ is $X-X'$ times a unit of $O'[[X,X']]$ \accepted[{standard}].
+Hence $T-\iota(T)$ is a unit times $[2](T)$.
+Put $v=2/\pi^\nu\in\Oq^\times$.
+Then $[2](T)=[\pi^\nu]([v](T))$, which is a unit times~$g_\nu$.
+Indeed, both series have Weierstrass degree $q^\nu$ and the same simple zeros, namely the points of $\Ehat[\pi^\nu]$.
+
+\emph{Step 4: invariants of $B_a$.}
+Suppose first that $a\le\nu$.
+Then $g_a$ divides $g_\nu$, so $\iota(T)\equiv T$ modulo~$g_a$, and $\iota$ acts trivially on~$B_a$.
+If $G'=1$, this gives $d(a)=1$ by Lemma~\ref{lem:localbasics}\eqref{lb:zero}.
+If $\#G'=3$, then $B_a^G=B_a^{G'}$, and Proposition~\ref{prop:tame}, applied to~$G'$, gives $d(a)=1$.
+Now suppose that $a>\nu$.
+Let $D=g_a/g_\nu$.
+It is a unit times a distinguished polynomial of degree $q^a-q^\nu$, whose zeros $Z=\Ehat[\pi^a]\smallsetminus\Ehat[\pi^\nu]$ are simple.
+Let $f=\alpha+\beta T$, with $\alpha,\beta\in C$.
+Then $\iota(f)-f=\beta(\iota(T)-T)$, which is a unit times $\beta g_\nu$.
+Hence $f$ is $\iota$-invariant modulo~$g_a$ if and only if $D$ divides~$\beta$ in~$R$.
+
+\emph{Step 5: an invariant generator of $DR\cap C$.}
+The set~$Z$ is stable under~$\iota$.
+It contains no fixed point of~$\iota$, since those lie in $\Ehat[2]=\Ehat[\pi^\nu]$.
+Choose a set of representatives~$x$ of the pairs $\{x,\iota(x)\}\subset Z$, and let $D'(Y)=\prod(Y-Y(x))$ over these representatives.
+Its coefficients are symmetric functions of the Galois-stable set $\{Y(x)\}$, so they lie in~$O'$.
+For each~$x$, the series $Y(T)-Y(x)$ has Weierstrass degree~$2$, because its reduction is that of~$Y$.
+Its zeros are $x$ and $\iota(x)$.
+In particular, $Y(x')\ne Y(x)$ for $x'\notin\{x,\iota(x)\}$.
+Hence $D'(Y(T))$ has Weierstrass degree $q^a-q^\nu$, with the simple zeros~$Z$.
+It follows that $D'(Y(T))$ is a unit times~$D$.
+Now let $\beta\in C$ with $D\mid\beta$.
+Then $\beta/D'$ lies in $R$ and is $\iota$-invariant, so it lies in~$C$.
+Therefore $B_a^\iota$ is the image of $C+D'C\cdot T$.
+Hence $B_a^\iota/\pi B_a^\iota$ is the subring $\bar S\subseteq k'[[T]]/(T^{q^a})$ generated by the images $\bar Y$ and $\bar z$ of $Y$ and of $z=D'T$.
+
+\emph{Step 6: orders modulo~$\pi$.}
+We have $\ord(\bar Y^j)=2j$ when $2j<q^a$, and $\bar Y^j=0$ otherwise.
+Hence every non-zero element of the image of $k'[[\bar Y]]$ has even order.
+Modulo~$\pi$, $D\equiv T^{q^a-q^\nu}$ times a unit.
+Hence $\ord(\bar z)=\rho:=q^a-q^\nu+1$.
+This order is odd, because $q$ is even, and $\rho<q^a$.
+Since $a>\nu$, we have $q^a\ge2q^\nu$, so $2\rho\ge q^a$ and $\bar z^2=0$.
+Hence $\bar S=k'[[\bar Y]]+\bar z\,k'[[\bar Y]]$.
+
+\emph{Step 7: the embedding dimension when $G'=1$.}
+Here $\mathcal A_a/\pi\mathcal A_a=\bar S$.
+Its maximal ideal is $(\bar Y,\bar z)$, whose square is $(\bar Y^2,\bar Y\bar z)$.
+Suppose that $c\bar Y+c'\bar z=\bar Y^2\eta_1+\bar Y\bar z\eta_2$, with $c,c'\in k'$ and $\eta_1,\eta_2\in\bar S$.
+Write $\eta_i=\eta_i'(\bar Y)+\bar z\eta_i''(\bar Y)$.
+Using $\bar z^2=0$, the relation reads
+\[
+\bar z\big(c'-\bar Y\eta_2'(\bar Y)-\bar Y^2\eta_1''(\bar Y)\big)=\bar Y^2\eta_1'(\bar Y)-c\bar Y.
+\]
+If $c'\ne0$, then the left side has odd order~$\rho$, while the right side has even order or vanishes; this is a contradiction.
+If $c'=0\ne c$, then the right side has order~$2$, while the left side has order at least $\rho+2>2$ or vanishes; this is again a contradiction.
+Hence $\bar Y$ and $\bar z$ are independent in the cotangent space.
+By Lemma~\ref{lem:localbasics}\eqref{lb:edim}, $d(a)=\edim\bar S=2$.
+
+\emph{Step 8: the case $\#G'=3$, $\nu=1$, $q=4$.}
+Let $\zeta$ generate~$G'$.
+Then $Y(\zeta T)=\zeta^2Y(T)$, and the set $\{Y(x)\}$ is stable under multiplication by~$\zeta^{2}$.
+Hence $D'(\zeta^2Y)=\zeta^{2\delta}D'(Y)$, with $\delta=\deg D'$; note that $2\delta+1=\rho$.
+Therefore $\bar Y$ and $\bar z$ are eigenvectors of~$G'$, with characters $\zeta\mapsto\zeta^2$ and $\zeta\mapsto\zeta^{\rho}$.
+Since $\#G'=3$ is invertible, $\mathcal A_a/\pi\mathcal A_a=\bar S^{G'}$, the image of the projector $3^{-1}\sum_{g\in G'}g$.
+The ring $\bar S$ is spanned by the eigenvectors $\bar Y^j$ and $\bar z\bar Y^j$.
+Hence the invariants are spanned by those eigenvectors with trivial character:
+\[
+\bar S^{G'}=k'[[\bar Y^3]]+\bar z\bar Y^{i}\,k'[[\bar Y^3]],
+\]
+where $i\in\{0,1,2\}$ is determined by $\rho+2i\equiv0\bmod3$.
+Here $\rho=4^a-3\equiv1\bmod3$, so $i=1$.
+The element $y=\bar z\bar Y$ has order $\rho+2=4^a-1$, which is odd and less than $4^a$, and $y^2=0$.
+Run the argument of Step~7 with $\bar Y^3$ (of order~$6$) and~$y$ in place of $\bar Y$ and~$\bar z$.
+It shows that $\bar Y^3$ and $y$ are independent in the cotangent space of $\bar S^{G'}$, which they generate.
+Hence $d(a)=2$.
+\verified[{proof; computation Q2: split $2$ for $a\le4$, inert $2$ for $a\le2$, three ramified $2$-adic types for $a\le5$, $\Q(\sqrt{-3})$ at~$2$ for $a\le2$}]
+\end{proof}
+
+\begin{remark}\label{rem:geometry}
+The generator~$\bar z$ is a function on $\Ehat[\pi^a]$ that is invariant under~$\iota$ and vanishes to odd order at the origin modulo~$\pi$.
+Its existence reflects a fact used in Step~4.
+The involution $\iota$ acts trivially on the closed subscheme $\Ehat[2]=\Ehat[\pi^\nu]$, but not on $\Ehat[\pi^a]$ for $a>\nu$.
+Hence the quotient map $\Ehat[\pi^a]\to\Ehat[\pi^a]/\iota$ is not étale along the fixed subscheme, when the residue characteristic equals the order of~$\iota$.
+When $a\le\nu$, all of $\Ehat[\pi^a]$ is fixed, and nothing new appears.
+Over~$\Q$, the same mechanism, with $\Gmh$ and $q\mapsto q^{-1}$, gives the extra dimension in the real-cyclotomic context \cite[Prop.~3.6]{EH-RayClass}.
+There, the analogue of~$D'$ is the explicit polynomial $q^{1-2^{s-1}}\sum_{i<2^{s-1}}q^{2i}$.
+\end{remark}
+
+\subsection{Counting orbits and indicator functions}\label{sec:q7-count}
+
+Theorem~\ref{thm:wild} does not cover two local cases.
+The first is $K=\Q(i)$ at $\mathfrak q=(1+i)$, where $G=\mu_4$ is a $2$-group of order four.
+The second is $K=\Q(\sqrt{-3})$ at $\mathfrak q=(\sqrt{-3})$, where $G=\mu_6$ and $p=3$.
+In both cases, $\Oq$ is ramified over~$\Z_p$.
+This subsection treats them by a second method, which needs no description of the invariants beyond their orders.
+The dimension of $\mathcal A_a/\pi\mathcal A_a$ is the number of $G$-orbits on $\Ehat[\pi^a]$.
+Enough invariants of known order come from norms, and from functions supported on the subgroups $\Ehat[\pi^c]$.
+
+Throughout this subsection, $(\Oq,O',\Ehat,G)$ is a local datum, $g_j=[\pi^j](T)$, $M=q^a$, and $\bar{\mathcal A}_a=\mathcal A_a/\pi\mathcal A_a$.
+By Lemma~\ref{lem:localbasics}\eqref{lb:edim}, we view $\bar{\mathcal A}_a$ as a subring of $k'[[T]]/(T^M)$.
+Points of $\Ehat[\pi^a]$ are taken in the maximal ideal of the ring of integers of a fixed algebraic closure of the fraction field of~$O'$.
+The group $G$ acts on them by $x\mapsto[u](x)$.
+
+\begin{lemma}\label{lem:orbits}
+The $k'$-dimension of $\bar{\mathcal A}_a$ is the number of $G$-orbits on $\Ehat[\pi^a]$.
+It also equals the number of distinct values of $\ord$ on the non-zero elements of $\bar{\mathcal A}_a$.
+\end{lemma}
+
+\begin{proof}
+The first equality compares ranks over $O'$ and over its fraction field.
+The second is linear algebra.
+
+The ring $\mathcal A_a$ is finite and torsion-free over the discrete valuation ring~$O'$, hence free.
+Its rank is $\dim_{k'}\bar{\mathcal A}_a$.
+Let $L'$ be the fraction field of~$O'$.
+Invariants commute with the flat base change to~$L'$, so the rank is $\dim_{L'}(B_a\otimes L')^G$.
+The zeros of $g_a$ are simple (Lemma~\ref{lem:localbasics}\eqref{lb:simple}).
+Hence, after extending scalars to an algebraic closure, $B_a\otimes L'$ becomes the algebra of functions on the finite set $\Ehat[\pi^a]$, with $G$ acting through its action on points.
+The invariant functions are those that are constant on orbits, and their dimension is the number of orbits.
+For the second equality, note that a finite-dimensional subspace $V$ of $k'[[T]]/(T^M)$ has a basis whose elements have pairwise distinct orders, by Gaussian elimination on leading terms.
+Hence $\dim V$ is the number of orders that occur.
+\verified[{proof}]
+\end{proof}
+
+\begin{definition}\label{def:indicator}
+Let $0\le c\le a$.
+Write $[\pi^{a-c}](S)=S\,w_{a-c}(S)$ with $w_{a-c}\in O'[[S]]$, and put $h_c=w_{a-c}(g_c)\in O'[[T]]$.
+The series $h_c$ also depends on~$a$, which the notation suppresses.
+The \emph{norm} of~$T$ is $Y_G=\prod_{u\in G}[u](T)$.
+For $G=\{\pm1\}$, it is the norm coordinate $Y$ of Theorem~\ref{thm:wild}.
+\end{definition}
+
+\begin{lemma}\label{lem:indicator}
+\begin{enumerate}
+\item\label{ind:eq} We have $g_a=g_c\,h_c$.
+The image of $h_c$ in~$B_a$ is the function on $\Ehat[\pi^a]$ that equals $\pi^{a-c}$ on $\Ehat[\pi^c]$ and~$0$ elsewhere.
+\item\label{ind:inv} The images of $h_c$ and of~$Y_G$ lie in~$\mathcal A_a$.
+\item\label{ind:ord} Modulo~$\pi$, $\ord(\bar h_c)=q^a-q^c$ for $c<a$, and $\ord(\bar Y_G^k)=k\,\#G$ whenever $k\,\#G<M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each part follows from the factorization $g_a=[\pi^{a-c}](g_c)$ and from the reduction of $[\pi]$ modulo~$\pi$.
+
+\eqref{ind:eq}
+Since $g_a=[\pi^{a-c}]\circ g_c$, we have $g_a=g_c\,w_{a-c}(g_c)=g_c h_c$.
+Let $x\in\Ehat[\pi^a]$.
+If $x\in\Ehat[\pi^c]$, then $g_c(x)=0$, and $h_c(x)=w_{a-c}(0)=\pi^{a-c}$, because $[\pi^{a-c}](S)\equiv\pi^{a-c}S\bmod S^2$.
+If $x\notin\Ehat[\pi^c]$, then $g_c(x)\ne0=g_a(x)$, so $h_c(x)=0$.
+
+\eqref{ind:inv}
+Let $u\in G$.
+By part~\eqref{ind:eq}, and because $[u]$ preserves $\Ehat[\pi^c]$, the series $h_c\circ[u]-h_c$ vanishes at every point of $\Ehat[\pi^a]$.
+By the proof of Lemma~\ref{lem:orbits}, $B_a$ embeds into the functions on these points.
+Hence $h_c$ is invariant in~$B_a$.
+The norm $Y_G$ is invariant already in $O'[[T]]$, since $u\mapsto u'u$ permutes~$G$.
+
+\eqref{ind:ord}
+Modulo~$\pi$, $[\pi](S)$ is a unit times $S^q$, by its Weierstrass degree.
+Hence $[\pi^b](S)\equiv S^{q^b}$ times a unit, and $w_b(S)\equiv S^{q^b-1}$ times a unit.
+Since $g_c\equiv T^{q^c}$ times a unit, this gives $\bar h_c=T^{q^c(q^{a-c}-1)}$ times a unit.
+Each factor $[u](T)\equiv uT\bmod T^2$ has order~$1$, so $\bar Y_G$ has order $\#G$.
+\verified[{proof}]
+\end{proof}
+
+The image of $h_c$ in $B_a\otimes L'$ is $\pi^{a-c}$ times the indicator function of $\Ehat[\pi^c]$.
+In particular, $h_0$ is $\pi^a$ times the indicator function of the origin.
+Its reduction spans the socle $k'T^{M-1}$ of $k'[[T]]/(T^M)$.
+
+\begin{lemma}\label{lem:ordercount}
+Let $\bar{\mathcal A}\subseteq k'[[T]]/(T^M)$ be a $k'$-subalgebra, and let $n<M$.
+Suppose that $\bar{\mathcal A}$ contains an element~$\bar Y_G$ with $\ord(\bar Y_G^k)=kn$ for $kn<M$.
+Suppose also that $\bar{\mathcal A}$ contains elements $u_1,\dots,u_r$, with orders $e_1,\dots,e_r$, such that:
+\begin{itemize}
+\item the $e_i$ are less than~$M$, pairwise distinct, and not divisible by~$n$;
+\item $e_i+n\ge M$ and $e_i+e_j\ge M$ for all $i,j$;
+\item $\dim_{k'}\bar{\mathcal A}=\#\{k\ge0:kn<M\}+r$.
+\end{itemize}
+Then $\edim\bar{\mathcal A}=1+r$.
+\end{lemma}
+
+\begin{proof}
+The listed elements form a basis whose products are known, and we read off the cotangent space.
+The elements $\bar Y_G^k$ (with $kn<M$) and $u_i$ have pairwise distinct orders, so they are linearly independent.
+Their number is $\dim\bar{\mathcal A}$, so they form a basis.
+The ring $\bar{\mathcal A}$ is local.
+Indeed, the elements of positive order are nilpotent.
+An element of order~$0$ is invertible in $\bar{\mathcal A}$, since by the Cayley--Hamilton theorem its inverse is a polynomial in it.
+Hence the maximal ideal~$\mathfrak m$ consists of the elements of positive order.
+It is spanned by the basis elements of positive order, namely the $\bar Y_G^k$ with $k\ge1$ and the~$u_i$.
+The products of two of these are $\bar Y_G^{k+l}$, $\bar Y_G^ku_i$ and $u_iu_j$.
+The last two kinds have orders at least $M$, so they vanish.
+Hence $\mathfrak m^2$ is spanned by the $\bar Y_G^k$ with $k\ge2$.
+Therefore $\mathfrak m/\mathfrak m^2$ has a basis consisting of the classes of $\bar Y_G$ and $u_1,\dots,u_r$.
+\verified[{proof}]
+\end{proof}
+
+\begin{theorem}\label{thm:ramified}
+\begin{enumerate}
+\item\label{ram:i} Consider any local datum with $\Oq=\Z_2[i]$ and $G=\mu_4$, for instance that of $\Q(i)$ at $1+i$.
+Then $d(1)=1$, $d(2)=2$, and $d(a)=3$ for $a\ge3$.
+\item\label{ram:3} Consider any local datum with $\Oq=\Z_3[\zeta_3]$ and $G=\mu_6$, for instance that of $\Q(\sqrt{-3})$ at $\sqrt{-3}$.
+Then $d(1)=1$, and $d(a)=2$ for $a\ge2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We count orbits.
+We then exhibit $\bar Y_G$, $\bar h_0$ and (for $\Q(i)$) $\bar h_1$ as the generators, and apply Lemma~\ref{lem:ordercount}.
+In both cases, $\Ehat[\pi^a]\cong\Oq/\pi^a$ as an $\Oq$-module (Lemma~\ref{lem:localbasics}\eqref{lb:simple}).
+Hence, for $c\ge1$, the number of points of exact level~$c$ is $\#\Ehat[\pi^c]\smallsetminus\Ehat[\pi^{c-1}]=q^c-q^{c-1}$.
+The stabilizer in~$G$ of a point of exact level~$c$ is the set of $u\in G$ with $u\equiv1\bmod\pi^c$.
+
+\eqref{ram:i}
+Here $q=2$ and $\#G=4$.
+Moreover, $v_\pi(i-1)=1$ and $v_\pi(-1-1)=2$.
+Hence the image of~$G$ in $(\Oq/\pi^c)^\times$ has order $1$, $2$ or $4$, for $c=1$, $c=2$ or $c\ge3$ respectively.
+The orbits are: the origin; one orbit at level~$1$; one orbit at level~$2$; and $2^{c-1}/4=2^{c-3}$ orbits at each level $c\ge3$.
+For $a\ge2$, the total is $2^{a-2}+2$.
+By Lemma~\ref{lem:indicator}, $\bar{\mathcal A}_a$ contains $\bar Y_G$ of order~$4$, $\bar h_1$ of order $2^a-2$, and $\bar h_0$ of order $2^a-1$.
+
+For $a=1$, $\Ehat[\pi]$ has $2$ points, both fixed.
+Hence $\bar{\mathcal A}_1=B_1/\pi B_1=k'[T]/(T^2)$, and $d(1)=1$.
+
+For $a=2$, $\dim\bar{\mathcal A}_2=3$.
+The elements $1,\bar h_1,\bar h_0$ have the distinct orders $0,2,3$, so they form a basis.
+The products $\bar h_1^2$, $\bar h_1\bar h_0$ and $\bar h_0^2$ have orders at least~$4=M$, so they vanish.
+Hence $\mathfrak m^2=0$, and $d(2)=\dim\mathfrak m=2$.
+
+For $a\ge3$, Lemma~\ref{lem:ordercount} applies with $n=4$, $u_1=\bar h_1$ and $u_2=\bar h_0$.
+Indeed, the orders $2^a-2\equiv2$ and $2^a-1\equiv3\bmod4$ are distinct and not divisible by~$4$.
+Each of them plus~$4$, and each pairwise sum, is at least $2^a$.
+Finally, $\#\{k:4k<2^a\}+2=2^{a-2}+2$ is the dimension.
+Hence $d(a)=3$, by Lemma~\ref{lem:localbasics}\eqref{lb:edim}.
+
+\eqref{ram:3}
+Here $q=3$ and $\#G=6$.
+Moreover, $v_\pi(\zeta_3-1)=1$, and $-1\not\equiv1\bmod\pi$.
+Hence the image of~$G$ in $(\Oq/\pi^c)^\times$ has order $2$ for $c=1$, and order $6$ for $c\ge2$.
+The number of orbits is $1+1+\sum_{c=2}^a3^{c-2}=(3^{a-1}+3)/2$.
+
+For $a=1$, $\bar{\mathcal A}_1$ has dimension~$2$, and it contains~$\bar h_0$, of order $3-1=2$.
+Hence $\bar{\mathcal A}_1=k'+k'\bar h_0$ with $\bar h_0^2=0$, and $d(1)=1$.
+
+For $a\ge2$, Lemma~\ref{lem:ordercount} applies with $n=6$ and $u_1=\bar h_0$, of order $3^a-1\equiv2\bmod6$.
+Indeed, $3^a-1+6\ge3^a$ and $2(3^a-1)\ge3^a$.
+Moreover, $\#\{k:6k<3^a\}+1=(3^{a-1}+1)/2+1$ is the dimension.
+Hence $d(a)=2$.
+\verified[{proof; agrees with computation Q2 ($\Q(i)$, $a\le6$; $\Q(\sqrt{-3})$, $a\le4$) and Q4 (orders)}]
+\end{proof}
+
+The same count recovers the tame case.
+When $p\nmid\#G$, the group $G$ embeds in $\mathbb F_q^\times$ and acts freely on $\Ehat[\pi^a]\smallsetminus\{0\}$.
+The number of orbits, $1+(q^a-1)/\#G$, is the number of multiples of $\#G$ below~$q^a$.
+Hence $\bar{\mathcal A}_a=k'[\bar Y_G]$, and $d(a)=1$.
+In the case of the wild involution, consider the elements $\bar z\bar Y^k$ of Theorem~\ref{thm:wild}.
+Their orders form the odd progression $q^a-q^\nu+1+2k$.
+The indicator $\bar h_0$ alone gives only the top order $q^a-1$ of this progression.
+The extra generator there is $z$, whose order is the bottom of the progression.
+
+\subsection{The answer to Question~7}
+
+In the following theorem, $K$ is an imaginary quadratic field and $\mathfrak a$ is a non-zero ideal of~$\OK$.
+Let $\mathfrak Q$ be a maximal ideal of~$\OH$ above the prime~$\mathfrak q$ of~$\OK$, of residue characteristic~$p$.
+Let $a=v_{\mathfrak q}(\mathfrak a)$ and $\nu=v_{\mathfrak q}(p)$.
+For $p=2$, this $\nu$ is the $\nu=v_\pi(2)$ of Theorem~\ref{thm:wild}.
+
+\begin{theorem}\label{thm:D}
+\begin{enumerate}
+\item\label{d:zero} If $a=0$, then $d_{\mathfrak Q}(\mathfrak a)=0$.
+\item\label{d:tame} If $p\nmid w$ and $a\ge1$, then $d_{\mathfrak Q}(\mathfrak a)=1$.
+\item\label{d:wild} If $p=2$ and $w\in\{2,6\}$, then $d_{\mathfrak Q}(\mathfrak a)=1$ for $1\le a\le\nu$, and $d_{\mathfrak Q}(\mathfrak a)=2$ for $a>\nu$.
+\item\label{d:i} If $K=\Q(i)$ and $\mathfrak q=(1+i)$, then $d_{\mathfrak Q}(\mathfrak a)$ is $1$, $2$, $3$ for $a=1$, $a=2$, $a\ge3$ respectively.
+\item\label{d:3} If $K=\Q(\sqrt{-3})$ and $\mathfrak q=(\sqrt{-3})$, then $d_{\mathfrak Q}(\mathfrak a)=1$ for $a=1$, and $d_{\mathfrak Q}(\mathfrak a)=2$ for $a\ge2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The theorem is assembled from the local results through the reduction of Proposition~\ref{prop:reduction}.
+By that proposition, $d_{\mathfrak Q}(\mathfrak a)=d(a)$ for a local datum with $\Oq=\mathcal O_{K,\mathfrak q}$ and $G=\OK^\times$.
+Part~\eqref{d:zero} is Lemma~\ref{lem:localbasics}\eqref{lb:zero}.
+Part~\eqref{d:tame} is Proposition~\ref{prop:tame}.
+Part~\eqref{d:wild} is Theorem~\ref{thm:wild}.
+For $w=2$, we have $G=\{\pm1\}$.
+For $w=6$, we have $K=\Q(\sqrt{-3})$, $\mathfrak q=2\OK$, $\nu=1$, $q=4$ and $G=\{\pm1\}\times\mu_3$.
+Parts~\eqref{d:i} and~\eqref{d:3} are Theorem~\ref{thm:ramified}.
+\verified[{proof}]
+\end{proof}
+
+Let $\mathfrak q$ be a prime of~$\OK$ of residue characteristic~$p$.
+Put $c_{\mathfrak q}=1$ if $p\nmid w$, and $c_{\mathfrak q}=\nu+1$ if $p=2$ and $w\in\{2,6\}$.
+Put $c_{\mathfrak q}=3$ for $\Q(i)$ at $1+i$, and $c_{\mathfrak q}=2$ for $\Q(\sqrt{-3})$ at $\sqrt{-3}$.
+
+\begin{corollary}\label{cor:q7}
+Let $\mathfrak Q$ be a maximal ideal of~$\OH$ over the prime $\mathfrak q$ of~$\OK$, of residue characteristic~$p$.
+Then $d_{\mathfrak Q}(\mathfrak a)=1+v_p(w)$ for every~$\mathfrak a$ divisible by $\mathfrak q^{c_{\mathfrak q}}$.
+Thus, for every imaginary quadratic field, the cotangent dimension of Borger and de~Smit's Question~7 stabilizes at every maximal ideal of~$\OH$.
+At the primes not dividing~$w$, the stable value is~$1$, the number of infinite places of~$K$.
+At the primes dividing~$w$, it is $1+v_p(w)$: that is, $2$ above~$2$ when $w\in\{2,6\}$, $3$ at $1+i$ for $\Q(i)$, and~$2$ at $\sqrt{-3}$ for $\Q(\sqrt{-3})$.
+\end{corollary}
+
+\begin{proof}
+We read off the stable values in Theorem~\ref{thm:D}.
+When $p\nmid w$, the stable value is given by Theorem~\ref{thm:D}\eqref{d:tame}.
+When $p\mid w$, there are three possibilities.
+For $p=2$ with $w\in\{2,6\}$, Theorem~\ref{thm:D}\eqref{d:wild} gives $2=1+v_2(w)$.
+For $\Q(i)$ at $1+i$, Theorem~\ref{thm:D}\eqref{d:i} gives $3=1+v_2(4)$.
+For $\Q(\sqrt{-3})$ at $\sqrt{-3}$, Theorem~\ref{thm:D}\eqref{d:3} gives $2=1+v_3(6)$.
+\verified[{proof}]
+\end{proof}
+
+\begin{example}\label{ex:Drunning}
+Let $K=\Q(\sqrt{-7})$ (Example~\ref{ex:running}).
+The prime $2$ splits, and $\nu=1$ at both primes above it.
+For $\mathfrak a=(2)$, the dimension is~$1$ at both primes above~$2$.
+For $\mathfrak a=(4)$, it is~$2$ at both.
+For $\mathfrak a=(4)\cdot\p$, with $\p$ an odd prime, it is in addition~$1$ at the primes of~$\OH$ above~$\p$.
+Now let $K=\Q(\sqrt{-2})$, where $2$ ramifies and $\nu=2$.
+At the prime above~$2$, the dimension is~$1$ for $v_{\mathfrak q}(\mathfrak a)\in\{1,2\}$, and~$2$ from $v_{\mathfrak q}(\mathfrak a)=3$ on.
+Finally, let $K=\Q(\sqrt{-15})$, of class number two (Example~\ref{ex:q15}).
+The prime $2$ splits, and the answer is as for $\Q(\sqrt{-7})$.
+\verified[{proof; computation Q2}]
+\end{example}
+
+\subsection{Beyond imaginary quadratic fields}\label{subsec:beyond}
+
+All cases of Theorem~\ref{thm:D} fit a simple formula.
+In every local datum, $G$ is cyclic, since it is a finite group of roots of unity in a field.
+Let $G_p$ be the $p$-Sylow subgroup of~$G$.
+For $p^j\mid\#G_p$, let $\zeta_{p^j}$ be a generator of the subgroup of order~$p^j$.
+By Theorem~\ref{thm:D}, every local datum that comes from an imaginary quadratic field satisfies
+\begin{equation}\label{eq:formula}
+d(a)=1+\#\{\,j\ge1:\ p^j\mid\#G_p,\ v_\pi(\zeta_{p^j}-1)<a\,\}\qquad(a\ge1).
+\end{equation}
+Hence $d(a)=1+v_p(\#G)$ for all large~$a$.
+The term for~$j$ appears exactly when the subgroup of order~$p^j$ acts non-trivially on $\Ehat[\pi^a]$.
+Indeed, $[\zeta]$ acts trivially on $\Ehat[\pi^c]$ for $c=v_\pi(\zeta-1)$, and not beyond.
+
+Formula~\eqref{eq:formula} does not hold for arbitrary local data.
+In the examples below, $d(a)$ exceeds the value of the formula: for $\Z_2[\zeta_8]$ and $G=\mu_4$ at $a=5$ and $a=6$, and for $\Z_3[\zeta_9]$ at $a=4$.
+We do not know whether $d(a)$ stabilizes for general local data, nor at what value.
+The following values were computed for local data that do not come from imaginary quadratic fields.
+In each case, $\Ehat$ is the Lubin--Tate module of $\pi T+T^q$ \verified[{computation: \textit{jt\_conj\_checks.py}, by two methods (Smith normal forms over $\Z_p$, and linear algebra over the residue field after reduction of an integral basis of the invariants), at two working precisions}].
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$\mathcal O$ & $G$ & computed $d(a)$ & formula \eqref{eq:formula} \\
+\midrule
+$\Z_2[\zeta_8]$, $\pi=\zeta_8-1$ & $\mu_8$ & $1,2,3,3,4,4$ ($a=1,\dots,6$) & $1,2,3,3,4,4$ \\
+$\Z_2[\zeta_8]$, $\pi=\zeta_8-1$ & $\mu_4$ & $1,1,2,2,4,4$ ($a=1,\dots,6$) & $1,1,2,2,3,3$ \\
+$\Z_3[\zeta_9]$, $\pi=\zeta_9-1$ & $\mu_{18}$ & $1,2,2,4$ ($a=1,\dots,4$) & $1,2,2,3$ \\
+$\Z_3[\zeta_9]$, $\pi=\zeta_9-1$ & $\mu_6$ & $1,1,1,3$ ($a=1,\dots,4$) & $1,1,1,2$ \\
+$\Z_2[\zeta_8]$, $\pi=\zeta_8-1$ & $\{\pm1\}$ & $1,1,1,1,2,2$ ($a=1,\dots,6$) & $1,1,1,1,2,2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In all cases, the dimension of $\bar{\mathcal A}_a$ equals the number of $G$-orbits on $\Ehat[\pi^a]$, as Lemma~\ref{lem:orbits} requires.
+The last row is an instance of Theorem~\ref{thm:wild}, with $\nu=4$.
+
+Let $S_a$ be the set of orders of the nonzero elements of $\bar{\mathcal A}_a$.
+Products realize sums of orders, as long as the sum is below~$q^a$.
+Hence, in general, $d(a)$ is at most the number of minimal generators of $S_a$ under addition below $q^a$.
+In every case in which we computed the orders (sixteen of the cases in the table, recorded by \textit{jt\_conj\_checks.py}), $d(a)$ equals that number.
+After the last threshold, each residue class modulo $\#G$ that first appears among the orders contributes a generator.
+For example, for $\Z_3[\zeta_9]$ and $G=\mu_6$ at $a=4$, the orders are the multiples of $6$ below $56$ and all even numbers from $56$ to $80$.
+The generators have orders $6$, $56$ and $58$.
+For $\mathcal O=\Z_2[\zeta_8]$ and $G=\mu_4$ at $a=5$, the orders of the elements of $\bar{\mathcal A}_5$ are the multiples $0,4,8,\dots,28$ of $\#G$, together with $18,22,26,29,30,31$.
+The indicator functions $h_0$ and $h_1$ account for $31$ and~$30$.
+The generators have orders $4$, $18$, $29$ and $31$.
+In these examples, the ramification index of $\mathcal O$ over $\Z_p$ is larger than in any imaginary quadratic field.
+Hence the progressions of orders that the proof of Theorem~\ref{thm:wild} controls are longer, and a single subgroup of $G$ can contribute more than one generator \plausible.
+We do not know a formula for $d(a)$ for general local data.

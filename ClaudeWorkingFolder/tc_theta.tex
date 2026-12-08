@@ -1,0 +1,65 @@
+% Theta Chains. Section 2: the Hermitian theta function.
+\section{The Hermitian theta function}\label{sec:tc-theta}
+
+Let $\Lambda\subset\C$ be a lattice, let $A(\Lambda)$ be the area of $\C/\Lambda$, and let $\sigma_\Lambda$ be the Weierstrass sigma function.
+For $l\in\Lambda$, put $\chi_\Lambda(l)=1$ if $l\in2\Lambda$ and $\chi_\Lambda(l)=-1$ otherwise.
+By \cite[Lemma~8.7]{EH-Construction} there is a unique constant $c(\Lambda)$ such that the \emph{Hermitian theta function} $\theta_\Lambda(z)=e^{-c(\Lambda)z^2/2}\sigma_\Lambda(z)$ satisfies
+\begin{equation}\label{eq:tc-hermitian}
+\theta_\Lambda(z+l)=\chi_\Lambda(l)\exp\Bigl(\frac{\pi}{A(\Lambda)}\,\bar l\,\bigl(z+\tfrac l2\bigr)\Bigr)\theta_\Lambda(z)\qquad(l\in\Lambda).
+\end{equation}
+
+The Lean source fixes the Hermitian form $H(l,z)=(\pi/A(\Lambda))\,\bar l z$.
+It defines its sigma function as an odd theta function for $H$, with multiplier $\chi_\Lambda$ and derivative~$1$ at the origin, chosen by the axiom of choice from a space of such functions \verified[{cited: \cite{grh-lean}, \textit{Lib/CM/Sigma/Basic.lean}, \textit{PeriodPair.}$\sigma$ and its module documentation}].
+The lattices of the source carry a marked point $t$ of order two, normalized by $\wp_\Lambda''(t)=2$ and such that neither $\omega t$ nor $\bar\omega t$ is a period, where $\omega=(1+\sqrt{-d})/2$ \verified[{cited: \cite{grh-lean}, \textit{Lib/CM/Sigma/Basic.lean}, module documentation, \textit{New.CMLattice}}].
+Its theta function $\theta^{\mathrm{L}}$ is the translate of that sigma function by~$t$, twisted by the Gaussian factor of~$H$ and normalized to take the value~$1$ at the origin:
+\[
+\theta^{\mathrm{L}}(z)=\frac{\exp\bigl(-\frac{\pi}{A(\Lambda)}(z\bar t+\frac{|t|^2}2)\bigr)\,\sigma^{\mathrm{L}}(z+t)}{\exp\bigl(-\frac{\pi}{A(\Lambda)}\frac{|t|^2}2\bigr)\,\sigma^{\mathrm{L}}(t)}
+\]
+\verified[{cited: \cite{grh-lean}, \textit{Lib/CM/Sigma/Basic.lean}, \textit{CMLattice.}$\theta$ and \textit{twistedTranslate}}].
+Here $\sigma^{\mathrm L}$ denotes the sigma function of the Lean source.
+
+\begin{lemma}\label{lem:tc-sigma}
+\begin{enumerate}
+\item\label{ts:sigma} The sigma function of the Lean source is the Hermitian theta function: $\sigma^{\mathrm L}=\theta_\Lambda$.
+\item\label{ts:theta} Consequently $\theta^{\mathrm L}(z)=\theta_\Lambda(z+t)\,e^{-\pi z\bar t/A(\Lambda)}/\theta_\Lambda(t)$, and
+\[
+\theta^{\mathrm L}(z)^2=\bigl(\wp_\Lambda(z)-\wp_\Lambda(t)\bigr)\,\theta_\Lambda(z)^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\eqref{ts:sigma} is a uniqueness statement for theta functions of degree one.
+Part~\eqref{ts:theta} compares zeros and poles of a periodic function.
+
+\eqref{ts:sigma}
+Both functions satisfy the transformation law~\eqref{eq:tc-hermitian}.
+For $\theta_\Lambda$ this is its definition.
+For $\sigma^{\mathrm L}$, the Lean factor of automorphy is $\chi_\Lambda(l)\exp\bigl(H(l,z)+H(l,l)/2\bigr)$, which is the factor in~\eqref{eq:tc-hermitian}.
+The alternating form $\mathcal E=\operatorname{Im}H/\pi$ has determinant~$1$ on~$\Lambda$.
+Hence the theta functions with this factor of automorphy form a space of dimension one \accepted[{standard; Birkenhake--Lange, Complex Abelian Varieties, Thm.~3.2.7}].
+Both functions lie in it and have derivative~$1$ at the origin; for $\theta_\Lambda$ this holds because $\sigma_\Lambda(z)=z+O(z^5)$.
+So they are equal.
+
+\eqref{ts:theta}
+The first formula is the definition of $\theta^{\mathrm L}$, with $\sigma^{\mathrm L}=\theta_\Lambda$.
+For the second, let $Q=\theta^{\mathrm L}(z)^2/\theta_\Lambda(z)^2$.
+By~\eqref{eq:tc-hermitian}, translation by $l\in\Lambda$ multiplies $\theta^{\mathrm L}$ by $\chi_\Lambda(l)\exp\bigl(\frac\pi{A}\bar l(z+\frac l2)\bigr)\exp(2\pi i\,\mathcal E(l,t))$.
+It multiplies $\theta_\Lambda$ by the same factor without $\exp(2\pi i\,\mathcal E(l,t))$.
+Hence translation multiplies $Q$ by $\exp(4\pi i\,\mathcal E(l,t))=\exp(2\pi i\,\mathcal E(l,2t))$, which is~$1$ because $2t\in\Lambda$ and $\mathcal E$ is integral on~$\Lambda$.
+So $Q$ is $\Lambda$-periodic.
+Modulo $\Lambda$, its only pole is a double pole at~$0$, and its only zero is a double zero at $-t\equiv t$.
+Hence $Q=a\bigl(\wp_\Lambda(z)-\wp_\Lambda(t)\bigr)$ for a constant~$a$.
+Near $z=0$ we have $\theta^{\mathrm L}(0)=1$ and $\theta_\Lambda(z)=z+O(z^2)$, so $Q=z^{-2}+O(z^{-1})$; therefore $a=1$.
+\verified[{proof}]
+\end{proof}
+
+The function $\theta_\Lambda$ appears under three names.
+It is the Hermitian theta function of \cite[Lemma~8.7]{EH-Construction}, which trivializes the theta module of the elliptic Habiro ring analytically \cite[Theorem~8.8]{EH-Construction}.
+By Lemma~\ref{lem:tc-sigma}, it is the sigma function of the Lean source.
+It is also the reduced theta function of the divisor $[0]$ in the sense of Bannai and Kobayashi, normalized to have derivative~$1$ at the origin, which they write as $\sigma_\Lambda(z)\exp(-e_2^*z^2/2)$ \verified[{cited: \cite{BKY17}, \S1, equation~(4) and the paragraph after it; \cite{BK06}, \S1.2}].
+The last identification is the same uniqueness argument: a reduced theta function in their sense has the factor of automorphy of~\eqref{eq:tc-hermitian}.
+So $e_2^*=c(\Lambda)$.
+
+Every statement of the Lean source about $\theta^{\mathrm L}$ is therefore a statement about $\theta_\Lambda$, and by Lemma~\ref{lem:tc-sigma}\eqref{ts:theta} the two differ, after squaring, by the rational function $\wp_\Lambda-\wp_\Lambda(t)$.
+In Sections~\ref{sec:tc-split} and~\ref{sec:tc-inert-one} we compare $\theta_\Lambda$ with the other normalizations $e^{-cz^2/2}\sigma_\Lambda$ at split and at inert primes.

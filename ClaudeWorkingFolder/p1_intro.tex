@@ -1,0 +1,122 @@
+Habiro's ring is the limit of the rings $\Z[q]/(q;q)_n$, where $(q;q)_n=\prod_{k=1}^n(1-q^k)$.
+The polynomial $1-q^k$ cuts out the $k$-torsion of the multiplicative group.
+Hence $\Z[q]/(q;q)_n$ is the ring of functions on the effective divisor $\sum_{k\le n}\Gm[k]$ of~$\Gm$.
+This description makes sense for any commutative group scheme whose torsion subgroups are divisors.
+For an elliptic curve $E$ it gives a ring
+\[
+\mathcal H_E=\lim_n\mathcal O\Bigl(\sum_{k\le n}E[k]\Bigr).
+\]
+For $\Gm$, the maps $q\mapsto q^p$ lift Frobenius at every prime.
+For an elliptic curve, multiplication by $p$ is not a Frobenius lift, but complex multiplication supplies one at every prime of good reduction.
+This paper develops the ring $\mathcal H_E$ for elliptic curves with complex multiplication by the ring of integers $\OK$ of an imaginary quadratic field~$K$.
+
+There is a second description of Habiro's levels, and it is the point of view of this paper.
+For the Frobenius lifts $\psi_k(q)=q^k$ we have $1-q^k=\psi_k^*(1-q)$.
+Therefore the level $(q;q)_n=\prod_{k\le n}\psi_k^*(1-q)$ is the product of the pull-backs, by the Frobenius lifts, of the ideal of the origin.
+In other words, Habiro's ring is the completion of the $\Lambda$-scheme $\Gm$ along all of its torsion loci $\psi_k^{-1}(1)$ at once, counted with multiplicity.
+This recipe does not use the group structure.
+It needs only a curve with commuting Frobenius lifts and a point that they fix.
+Three instances appear in this paper and its companions.
+\begin{itemize}
+\item Applied to the Chebyshev line $\Gm/(q\mapsto q^{-1})$, the recipe gives the real-cyclotomic analogue of Habiro's ring.
+This analogue is the ring of invariants of Habiro's ring under $q\mapsto q^{-1}$ \cite[Proposition~7.9]{EH-RayClass}.
+\item Applied to the quotient of a CM elliptic curve by its automorphisms, with Gurney's Frobenius lifts, the recipe gives the canonical ring $\mathcal H_K$ of Section~\ref{sec:canonical}.
+\item Applied to a CM elliptic curve itself, it gives the ring $\mathcal H_E$.
+Here the Frobenius lifts exist only away from the primes of bad reduction.
+\end{itemize}
+The companion paper \cite{EH-RayClass} explains how these completions sit between Borger and de~Smit's ray class algebras and Uramoto's integral Witt vectors.
+Nothing in the present paper depends on it.
+
+\subsection*{Main results}
+Let $H$ be the Hilbert class field of $K$, and let $N\ge1$ be an integer.
+Let $E$ be an elliptic curve over $\OH[1/N]$ with complex multiplication by $\OK$.
+We assume that $E$ is of Shimura type, which means that its torsion points are defined over abelian extensions of $K$ (Definition~\ref{def:shimura}).
+Such curves exist for every $K$.
+For every prime $\p$ of $K$ not dividing $N$, let $\sigma_\p$ be the Artin symbol of~$\p$.
+Gurney showed that there is a unique isogeny $\psi_\p\colon E\to\sigma_\p^*E$ lifting the $N\p$-power Frobenius (Theorem~\ref{thm:gurney2}).
+
+\begin{enumerate}
+\item[\textbf{A.}] \emph{$\Lambda$-structure} (Theorems~\ref{thm:lambdacurve} and~\ref{thm:lambda2}).
+Regard $E$ as a scheme over $\OK[1/N]$.
+Composing $\psi_\p$ with the canonical map $\sigma_\p^*E\to E$ gives an endomorphism $\Psi_\p$ of~$E$.
+The endomorphisms $\Psi_\p$ form a $\Lambda$-structure in Borger's sense, both on $E$ and on $\mathcal H_E$.
+The ring $\mathcal H_E$ is flat over $\OK[1/N]$.
+It contains $\OH[1/N]$ as a $\Lambda$-subring, on which the Frobenius lifts are the Artin symbols.
+\item[\textbf{B.}] \emph{Local structure and gluing} (Proposition~\ref{prop:completion2}, Theorems~\ref{thm:local2} and~\ref{thm:overlap2}, Corollary~\ref{cor:integral2}).
+Fix a prime $\p$ not dividing~$N$.
+The $\p$-adic completion of $\mathcal H_E$ is the product of the completed local rings of $E$ at all closed points of its fibre over~$\p$.
+Within one such factor, the power series at torsion points over the same closed point are related by translation by $\p$-power torsion.
+Globally, $\mathcal H_E$ is the ring of collections of power series at the torsion points that are integral, in this sense, at every~$\p$.
+The factorial divisors decompose into pieces $\Phi_{\mathfrak d}$ indexed by ideals $\mathfrak d$ of~$\OK$.
+Two pieces $\Phi_{\mathfrak d}$ and $\Phi_{\mathfrak d'}$ meet exactly when $\mathfrak d'/\mathfrak d$ is a nonzero power of a single prime not dividing~$N$.
+\item[\textbf{B$'$.}] \emph{Decomposition and rigidity} (Proposition~\ref{prop:decomp}, Theorem~\ref{thm:rigidity} and Proposition~\ref{prop:norational}).
+The primes dividing $N$ are inverted.
+As a consequence, $\mathcal H_E$ is an infinite product of rings, one for each possible $N$-part of the annihilator of a torsion point.
+The factor $\mathcal H_E^{[\OK]}$, which belongs to the torsion of order prime to $N$, is the analogue of Habiro's ring.
+It is an integral domain.
+As in Habiro's ring, an element of this factor is determined by its expansion at the origin, or at any single torsion point whose annihilator is prime to~$N$.
+There is also a difference from Habiro's ring.
+Habiro's ring contains $\Z[q^{\pm1}]$, but $\mathcal H_E$ contains no nonconstant rational function on~$E$.
+Hence every element of $\mathcal H_E$ outside $\OH[1/N]$ is transcendental, and we leave open the problem of finding natural ones.
+The natural algebraic objects are sections of line bundles: the section ring of $L^{\otimes2}$ sits inside the theta module (Proposition~\ref{prop:sectionring}).
+\item[\textbf{C.}] \emph{The theta module} (Theorems~\ref{thm:theta} and~\ref{thm:analytic}).
+Let $L$ be the line bundle of the origin.
+Its square $L^{\otimes2}$ carries an equivariant structure for all the operations $[\alpha]$ and $\Psi_\p$.
+Modulo every prime, this structure reduces to the canonical one.
+At every complex place, its trivialization near the origin is the square of the Hermitian-normalized theta function.
+\item[\textbf{D.}] \emph{Coefficients and twists} (Theorems~\ref{thm:abelian} and~\ref{thm:twist}).
+The construction admits coefficients in finite \'etale algebras, with gluing twisted by Frobenius.
+For abelian coefficients, the reciprocity map removes the twists.
+The rings attached to two twists of $E$ become isomorphic over the abelian extension that trivializes the twist.
+\item[\textbf{E.}] \emph{The canonical ring} (Theorems~\ref{thm:HK} and~\ref{thm:w2}, Proposition~\ref{prop:weber}).
+Gurney's quotient of the universal CM curve by its automorphisms is a projective line over $\OH$ with Frobenius lifts at every prime of~$K$.
+The same construction applied to this line gives a ring $\mathcal H_K$.
+The ring $\mathcal H_K$ is attached to $K$ alone, is defined at every prime, and is a $\Lambda_{\OK}$-ring containing~$\OH$.
+For any curve of Shimura type, pulling back by the Weber function maps $\mathcal H_K$ to the $\OK^\times$-invariants of $\mathcal H_E$, compatibly with the Frobenius lifts.
+Let $w=\#\OK^\times$.
+When $w=2$, a variant $\mathcal H_K^{\flat,N}$ of the canonical ring, built only from torsion loci $X[k\OK]$ with $k$ prime to~$N$, is mapped isomorphically onto the $\{\pm1\}$-invariants of $\mathcal H_E^{[\OK]}$.
+\end{enumerate}
+
+For $K$ of class number one, Sections~\ref{sec:setting}--\ref{sec:cyclo} give a self-contained treatment.
+In that case $E$ is defined over $\OK[1/N]$, and the Frobenius lifts are the endomorphisms $[\pi_\p]$.
+Sections~\ref{sec:general}--\ref{sec:etale} treat the general case.
+Section~\ref{sec:twists} studies how $\mathcal H_E$ depends on the curve.
+Section~\ref{sec:abelianvar} records what carries over to abelian varieties with complex multiplication.
+In dimension at least two, the products of the ideals of torsion subgroups are not flat at primes of residue characteristic at least three (Proposition~\ref{prop:HAnonflat}).
+For this reason, that section replaces the levels by the flat closures of their generic fibres.
+Section~\ref{sec:canonical} constructs the canonical ring.
+We compute two running examples throughout.
+The first is the curve $Y^2=X^3-35X-98$ of conductor $49$, for $K=\Q(\sqrt{-7})$.
+The second is a curve over $\Q(\sqrt5,\sqrt{-3})$ for $K=\Q(\sqrt{-15})$, which has class number two.
+
+\subsection*{Lines of exploration}
+The following directions are natural, but we do not pursue them here.
+\begin{enumerate}
+\item \emph{Explicit class field theory.}
+Borger and de~Smit show that periodic loci of $\Lambda$-schemes generate abelian extensions.
+They also place the classical explicit class field theory of imaginary quadratic fields in this framework, through elliptic curves with complex multiplication \verified[{cited: \cite{BdS18}, abstract and \S11}].
+Theorem~A places $\OH$, with its Artin symbols, inside $\mathcal H_E$.
+Moreover, $\mathcal H_E$ is glued over the torsion points, and their coordinates generate the abelian extensions of~$K$.
+The sequels ask how much of explicit class field theory and of Shimura reciprocity can be read from $\mathcal H_E$ as a $\Lambda$-ring.
+The first sequel \cite{EH-RayClass} describes the general picture and treats the case of~$\Q$ in detail.
+The second \cite{EH-Jugendtraum} treats imaginary quadratic fields.
+\item \emph{Modules and $K$-theory.}
+For the Habiro ring of a number field, Garoufalidis, Scholze, Wheeler and Zagier attach modules to elements of algebraic $K$-theory \cite{GSWZ24}.
+The theta module of Theorem~C is a first example of a module over $\mathcal H_E$.
+One may ask which $K$-group of the curve indexes such modules in general.
+The paper \cite{EH-Regulator} studies the elliptic analogue of their construction, which computations support at split primes and which fails at inert primes, and \cite{EH-ThetaChains} compares the theta module with the theta functions in the Alp\"oge--Claude proof of the Riemann hypothesis.
+\item \emph{Cohomology.}
+Wagner shows that $q$-de Rham cohomology descends to the Habiro ring wherever a well-behaved $q$-Hodge filtration exists \verified[{cited: \cite{Wag25a}, opening of \S3}].
+At each prime, the formal group of $E$ is a Lubin--Tate group.
+One may ask for a cohomology theory over $\mathcal H_E$ whose completions at the primes of $K$ are the prismatic cohomologies for these groups.
+Section~\ref{sec:abelianvar} suggests that a version for abelian varieties with complex multiplication should exist as well.
+Such a theory would differ from the Habiro cohomology of an elliptic curve in the sense of Scholze and Wagner.
+That cohomology is a module over Habiro's ring $\lim_n\Z[q]/(q;q)_n$ itself.
+Garoufalidis and Wheeler propose a description of it by cycles and give explicit classes, for instance for the Legendre family \cite{GW25}.
+By contrast, the ring $\mathcal H_E$ is a completion of the curve along its own torsion, not a ring of coefficients for $q$-series.
+\item \emph{Quantum statistical mechanics.}
+Connes, Marcolli and Ramachandran construct a quantum statistical mechanical system for an imaginary quadratic field.
+Its partition function is the Dedekind zeta function of $K$, and its arithmetic properties incorporate the explicit class field theory of~$K$ \verified[{cited: \cite{CMR05}, Introduction}].
+One could try to imitate their construction, replacing the algebra of $K$-lattices by $\mathcal H_E$ and the semigroup of operations $[\alpha]$ and~$\Psi_\p$.
+We do not know whether the result would contain anything beyond their system.
+\end{enumerate}

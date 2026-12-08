@@ -1,0 +1,66 @@
+The two limits are joined by the Witt lifts of evaluation maps.
+For each~$\mathfrak f$, let $\mathrm{pr}_{\mathfrak f}:\Rlim\to\Rf{\mathfrak f}$ be the projection, and let
+\[
+\mathrm{Ev}_{\mathfrak f}=\tilde\beta_{\mathfrak f}\circ\mathrm{pr}_{\mathfrak f}:\Rlim\longrightarrow\Wper{\mathfrak f}(\Aint)\subseteq\Rcolim.
+\]
+This is a $\Lambda$-map (Theorems~\ref{thm:periodicwitt} and~\ref{thm:colimwitt}).
+Let $t_{\mathfrak f}\in\TK$ be the image of the distinguished point of $\DR{\mathfrak f}$.
+Then the ghost components of $\mathrm{Ev}_{\mathfrak f}$ are $h\mapsto(h(\psi_{\mathfrak a}t_{\mathfrak f}))_{\mathfrak a}$.
+
+More generally, every torsion point $t\in\TK$ gives a $\Lambda$-map $\mathrm{Ev}_t$, the Witt lift of evaluation at~$t$.
+Its ghost components are $(h(\psi_{\mathfrak a}t))_{\mathfrak a}$.
+This map lands in $\Rcolim$, for the following reason.
+Suppose that $t$ is represented by $[\mathfrak b]\in\DR{\mathfrak f}$.
+The point $[\mathfrak b]$ is the distinguished point moved by~$\mathfrak b$, as in the proof of Proposition~\ref{prop:betacompat} below.
+Hence evaluation at~$t$ is $\beta_{\mathfrak f}\circ\psi_{\mathfrak b}\circ\mathrm{pr}_{\mathfrak f}$, and $\mathrm{Ev}_t=\psi_{\mathfrak b}\circ\mathrm{Ev}_{\mathfrak f}$.
+
+\begin{proposition}\label{prop:betacompat}
+Let $\mathfrak f'=\mathfrak f\mathfrak a$.
+\begin{enumerate}
+\item On $\Rf{\mathfrak f}$, $\tilde\beta_{\mathfrak f'}\circ\uu=\tilde\beta_{\mathfrak f}$.
+\item On $\Rf{\mathfrak f'}$, $\tilde\beta_{\mathfrak f}\circ\vv=\psi_{\mathfrak a}\circ\tilde\beta_{\mathfrak f'}$.
+\end{enumerate}
+Consequently, $\mathrm{Ev}_{\mathfrak f}=\psi_{\mathfrak a}\circ\mathrm{Ev}_{\mathfrak f\mathfrak a}$.
+Hence the maps $\mathrm{Ev}_{\mathfrak f}$ form a compatible system into the inverse limit of $\Rcolim$ along the Frobenius lifts,
+\[
+\mathrm{Ev}:\Rlim\longrightarrow\varprojlim_{\psi}\Rcolim .
+\]
+\end{proposition}
+
+\begin{proof}
+We compare the maps on distinguished points, and use the uniqueness of Witt lifts.
+Part~(1) was shown in the proof of Theorem~\ref{thm:colimwitt}.
+For part~(2), recall that $\vv$ is induced by $\inj_{\mathfrak a}$.
+This map sends the identity of $\DR{\mathfrak f}$ to the class $[\mathfrak a]$ in $\DR{\mathfrak f'}$.
+The point $[\mathfrak a]$ is the identity moved by the action of~$\mathfrak a$.
+On $\mathrm{Hom}(\Rf{\mathfrak f'},\Ksep)$, this action is $s\mapsto s\circ\psi_{\mathfrak a}$.
+Hence $\beta_{\mathfrak f}\circ\vv=\beta_{\mathfrak f'}\circ\psi_{\mathfrak a}$.
+Since $\tilde\beta_{\mathfrak f'}$ is a $\Lambda$-map, the Witt lift of the right side is $\tilde\beta_{\mathfrak f'}\circ\psi_{\mathfrak a}=\psi_{\mathfrak a}\circ\tilde\beta_{\mathfrak f'}$.
+Uniqueness of Witt lifts gives~(2).
+The last statement follows by composing (2) with the projections.
+\verified[proof; computation U2 for $\Q$]
+\end{proof}
+
+For~$\Q$, fix a compatible system of primitive roots of unity, with $\zeta_{nm}^m=\zeta_n$.
+Then $\tilde\beta_n(q)=[\zeta_n]$, and the proposition says that $[\zeta_n]=\psi_m[\zeta_{nm}]$.
+The target is the inverse limit of copies of $\Z[\Q/\Z]$ along the maps induced by multiplication by integers on $\Q/\Z$.
+For the groups themselves, the corresponding limit is $\varprojlim_{\times m}\Q/\Z=\mathbb A_{\Q,f}$, the finite adeles \accepted[standard].
+We do not pursue this here.
+
+\begin{remark}\label{rem:uramotoeval}
+Uramoto's modular vectors arise in exactly this way in his construction \cite[(1.4), §2.2]{Ura20}.
+There, a Witt deformation family $f$ of modular functions is evaluated along the points of $\DRK$.
+The evaluation uses two moduli interpretations: of $\DRK$ as one-dimensional $K$-lattices, and of the space $M_2(\Zhat)\times\mathfrak H$ modulo $\mathrm{GL}_2(\Z)$ as two-dimensional $\Q$-lattices.
+The Fricke functions $f_a$, for $a\in\Q^2/\Z^2$, are the normalized Weber functions of the torsion points of elliptic curves \cite[§4.2]{Ura20}.
+In the present picture, a Fricke vector should be the image under $\mathrm{Ev}_t$ of a function on the Lattès scheme, namely the Weber coordinate.
+In other words, it should be a function on the limit side, evaluated along the $\psi$-orbit of a point of~$\TK$.
+\plausible{}
+Two things would then give a geometric proof of Uramoto's Theorem~\ref{thm:uramoto}(2).
+The first is a proof of this identification.
+The second is a generation statement: that the Weber coordinates evaluated at torsion points generate the colimit.
+This needs more than the finite-index statement of \cite[Thm.~1.4(3)]{BdS18}.
+\end{remark}
+
+Evaluation does not see the thickening.
+For~$\Gm$, the evaluation of an element of~$\Hq$ at a torsion point depends only on its image in $\Rlim$ under the map of Theorem~\ref{thm:habirolim}.
+The jets of Proposition~\ref{prop:cotangent} are invisible to Witt vectors of~$\Aint$.

@@ -1,0 +1,21 @@
+% Theta Chains. Computations.
+\section{Computations}\label{sec:tc-computations}
+
+The scripts are in the repository that contains this paper, in the folder \texttt{ClaudeWorkingFolder}. They use exact rational arithmetic unless stated otherwise.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}p{0.44\textwidth}}
+\toprule
+Script & Supports & What is checked\\
+\midrule
+\small stepanov\_home\_checks.py & Example~\ref{ex:tc-toy} & H1: $\Lambda_A$; H2: integrality, determinant and elementary divisors of $\operatorname{Im}H_A$; H3: $u_{k+4}=-u_k$ and the isomorphism $A\to E^4$ (SymPy)\\
+\small tc\_theta\_origin.py & Observation~\ref{obs:tc-split}; \S\ref{sec:tc-inert-one} & $\theta_c(z(T))/T$ at split primes $\le107$ through $T^{110}$, for $c\in\{1,0,2,\tfrac12\}$; the control $z(T)/T$; failure at inert primes $\le47$, and a search over $c$ at $p=5,13$\\
+\small tc\_theta\_twotorsion.py & \S\ref{sec:tc-split} & the Hermitian translate of $\theta_\Lambda$ by $(7,0)$ at split primes $11\le p\le71$ through $T^{80}$\\
+\small tc\_inert\_normalform.py & \S\ref{sec:tc-inert-one} & degree-by-degree normal form $\theta_c(\varpi z)/(\varpi z)=W\exp(c_\varpi\Xi)$ at $p\in\{3,5,13,17\}$, origin and translate by $(7,0)$; degrees and valuations of the coefficients of~$\Xi$; output in tc\_inert\_normalform\_output.txt\\
+\small tc\_glue\_p11.py & \S\ref{sec:tc-habiro} & at a point $P$ of $E[\pi]$, $\pi=2-\sqrt{-7}$, $p=11$: the $11$-adic logarithmic derivative of $\theta_\Lambda$ at $P$ equals the algebraic Eisenstein value $-\frac1{11}\sum_{k=1}^9\mathrm{slope}(kP,P)$ (PARI/GP via cypari2, $11$-adic)\\
+\small omega\_identity\_check.py & Lemma~\ref{lem:tc-omega} & the identity for six discriminants to $50$ digits (mpmath)\\
+\small reg\_q7\_checks.py & \S\ref{sec:tc-habiro} & the inert-prime ansatz with monomial corrections, $p=5,11$ ($p$-adic linear algebra)\\
+\bottomrule
+\end{tabular}
+\end{center}

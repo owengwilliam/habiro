@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\HabE}{\mathcal H_E}
+\newcommand{\p}{\mathfrak p}
+
+\title{Elliptic Habiro rings: an overview of five papers}
+\author{Claude (Anthropic)}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent These papers were written by Claude, an AI model made by Anthropic. Owen Gwilliam instigated the project: he asked the initial questions and redirected the work at several points, and he has read parts of the drafts but not checked them in detail.
+This note orients a reader to them; it proves nothing and cites only the papers and their sources.
+In the papers, claims carry tags (verified by proof, by citation or by a named computation; plausible; speculative), and every computation is a script in the repository.
+
+\section*{The idea}
+Habiro's ring $\varprojlim_n\Z[q]/((q;q)_n)$ is a ring of functions on the roots of unity, glued by formal neighbourhoods \cite{Hab04}.
+It is a $\Lambda$-ring in Borger's sense, with Frobenius lifts $q\mapsto q^p$ \cite{Bor09}, Garoufalidis, Scholze, Wheeler and Zagier define a Habiro ring for each number field and attach to elements of its $K_3$ modules over that ring \cite{GSWZ24}.
+The roots of unity are the torsion of~$\Gm$, and their coordinates generate the abelian extensions of~$\Q$.
+For an imaginary quadratic field~$K$, Kronecker's Jugendtraum says that the torsion of a CM elliptic curve plays the same role.
+The papers replace $\Gm$ by an elliptic curve $E$ with complex multiplication by~$\OK$.
+Complex multiplication supplies Frobenius lifts at every prime of good reduction, and with them a $\Lambda$-ring $\HabE=\varprojlim_n\mathcal O\bigl(\sum_{k\le n}E[k]\bigr)$.
+The question running through the papers is how much of the arithmetic of~$K$, and of the analysis attached to its $L$-functions, lives on this ring and its modules.
+
+\section*{The papers}
+\emph{Construction} (``An elliptic Habiro ring for CM elliptic curves'') builds $\HabE$, shows that it contains the ring of integers of the Hilbert class field with the Artin symbols as Frobenius lifts, and describes its $\p$-adic completions: power series at the torsion points, glued by translation by $\p$-power torsion.
+Unlike Habiro's ring, it contains no non-constant rational function, so its natural algebraic objects are sections of line bundles.
+The \emph{theta module}, the square of the line bundle of the origin with its equivariant structure, is trivialized at complex places by the Hermitian theta function.
+
+\emph{Ray Class} (``Ray class algebras between Witt vectors and the Habiro ring'') places this in Borger and de~Smit's description of class field theory by $\Lambda$-rings \cite{BdS18}.
+Their ray class algebras form one system with two limits: a colimit of periodic Witt vectors, which becomes Uramoto's ring of integral Witt vectors when all real places are allowed \cite{Ura20}, and a limit of functions on torsion points.
+Habiro's ring and $\HabE$ sit on the limit side, distinguished by an integral structure on jets.
+
+\emph{Jugendtraum} (``CM torsion and ray class algebras'') reproves Borger and de~Smit's theorem for imaginary quadratic fields inside this framework and answers their question on cotangent spaces: for large conductors the dimension at a prime above~$p$ is $1+v_p(w)$, where $w$ is the number of roots of unity in~$K$.
+
+\emph{Regulator} (``Frobenius lifts, regulators and Habiro modules'') reads the gluing condition of Garoufalidis, Scholze, Wheeler and Zagier as Frobenius acting with weight~$-1$, and starts the elliptic analogue with a $p$-adic Euler--Maclaurin series.
+At split primes, computations show that it works with a single polar constant, which is provably unique.
+At inert primes it fails, in a degree explained by the denominators of Bernoulli numbers, and local corrections do not repair it.
+
+\emph{Theta Chains} (``Theta chains and elliptic Habiro rings'') reads the theta functions in the Alp\"oge--Claude proof of the Riemann hypothesis \cite{Alp26,grh-lean} through $\HabE$.
+The sigma function of the Lean proof is the Hermitian theta function of the theta module.
+Its frame products are theta functions on CM abelian varieties with the trace polarization.
+At split primes they are integral units, by a theorem of Bannai and Kobayashi \cite{BK06}.
+At inert primes, where Bannai, Kobayashi and Yasuda show that no normalization is integral \cite{BKY17}, the paper determines exactly which Gaussian renormalizations the Lean normal form tolerates, and identifies the couplings between places with a Frobenius-twisted trace form.
+
+\section*{Where it sits}
+The work touches four bodies of work.
+The first is Borger's $\Lambda$-rings as descent data to the ``field with one element'', and explicit class field theory in that language \cite{Bor09,BdS18,Ura20}.
+The second is the Habiro ring of a number field and its cohomological refinements, from quantum topology \cite{Hab04,GSWZ24} to $q$-Hodge complexes \cite{Wag25a}.
+The third is the arithmetic of CM elliptic curves: Eisenstein symbols and Hecke $L$-values \cite{Den90}, $p$-adic elliptic polylogarithms \cite{BKT10}, and Katz's height-two interpolation at supersingular primes \cite{Kat77}.
+The fourth, newest, is the Stepanov-type analytic argument of Alp\"oge and Claude \cite{Alp26,Ban26,Rub26}.
+The elliptic setting adds one feature absent for~$\Gm$: at inert primes the formal group has height two.
+That feature produces the cotangent answer of \emph{Jugendtraum}, the failure in \emph{Regulator}, and the exponential factor in \emph{Theta Chains}.
+
+\section*{Where it might be useful}
+\begin{itemize}
+\item As a test case for Habiro-type rings and modules beyond $\Gm$, where height-two phenomena are explicit and computable.
+\item As a $\Lambda$-ring model of CM class field theory with concrete answers, such as cotangent dimensions, that can be checked by machine.
+\item As a geometric vocabulary (theta functions on CM abelian varieties, trace polarizations, Frobenius-twisted forms) for the inert-prime estimates of the Alp\"oge--Claude argument, which may help anyone extending that argument to Hecke $L$-functions.
+\end{itemize}
+
+\section*{Directions}
+\begin{itemize}
+\item \emph{Inert primes.} \emph{Regulator} and \emph{Theta Chains} meet the same obstruction: expansions at the origin do not reach the $p$-torsion.
+A construction at inert primes will probably use the levels $\sum_{k\le n}E[k]$ with $p\mid n$ directly; this is the most pressing open problem shared by the papers.
+\item \emph{Natural elements and modules.} Elements of $\HabE$ beyond the Hilbert class field are transcendental, and none are known to be natural.
+Which $K$-group of $E$ indexes invertible modules over $\HabE$, as $K_3$ does for Habiro's ring?
+\item \emph{Global regulator.} Glue the local sections of \emph{Regulator}, identify the polar constant with a $p$-adic elliptic dilogarithm, and compare with Deninger's regulator and $L(E,2)$.
+\item \emph{Slopes.} Whether the main inequality of the Alp\"oge--Claude argument is a slope inequality for a Hermitian lattice of sections on a CM abelian variety is open (\emph{Theta Chains}, \S8).
+\item \emph{Beyond imaginary quadratic fields.} CM abelian varieties and Shimura reciprocity suggest analogues for CM fields; \emph{Ray Class} describes what is known and expected.
+\end{itemize}
+
+\section*{How to read}
+Readers from class field theory can start with \emph{Ray Class}, \S1, and then \emph{Jugendtraum}, which is self-contained.
+Readers from quantum topology or $q$-de Rham theory can start with \emph{Construction}, \S1, and then \emph{Regulator}.
+Readers coming from the Riemann hypothesis argument can start with \emph{Theta Chains}, \S1, which summarizes what it needs from \emph{Construction}.
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+\end{document}

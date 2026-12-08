@@ -1,0 +1,22 @@
+Two scripts check the computational claims, and every check passes.
+The scripts are available from the author.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.06\textwidth}p{0.25\textwidth}p{0.58\textwidth}}
+\toprule
+Check & Claim & Scope\\
+\midrule
+\multicolumn{3}{l}{\textit{jt\_q7\_checks.py} (Python, SymPy; $p$-adic Smith normal forms at working precision)}\\
+Q1 & \cite[Prop.~3.6]{EH-RayClass}, Rem.~\ref{rem:geometry} & over $\Q$: $I_n/I_n^2$ for $\Z[\mu_n]$ and $\Z[\mu_n]^\sigma$, $n\le24$\\
+Q2 & Prop.~\ref{prop:tame}, Thms.~\ref{thm:wild}, \ref{thm:ramified}, Ex.~\ref{ex:Drunning} & $d(a)$ for the Lubin--Tate datum of $e=\pi T+T^q$: split~$2$ ($a\le4$), inert~$2$ ($a\le2$), ramified~$2$ of types $\Q_2(\sqrt{-2})$, $\Q_2(\sqrt{-5})$, $\Q_2(\sqrt{-6})$ ($a\le5$), $\Q(i)$ at $1+i$ ($a\le6$), $\Q(\sqrt{-3})$ at~$2$ ($a\le2$) and at $\sqrt{-3}$ ($a\le4$), control $p=3$, $G=\{\pm1\}$ ($a\le2$)\\
+Q3 & the series $[\zeta]$ used in Q2 & the computed $[\zeta]$ commutes with $e$ modulo $T^{30}$ and $p^{100}$, four cases\\
+Q4 & Thm.~\ref{thm:ramified} (cross-check) & orders in $T$ of $\mathcal A_a/\pi\mathcal A_a$: $\Q(\sqrt{-3})$ at $\sqrt{-3}$, $a=2,3$; $\Q(i)$ at $1+i$, $a=3,4$\\
+\multicolumn{3}{l}{\textit{jt\_conj\_checks.py} (Python; $\mathcal O$ of any degree over $\Z_p$; Smith normal forms, and an independent residue-field computation)}\\
+C1--C3 & §\ref{subsec:beyond} & $d(a)$, $\dim\bar A_a$ and the orders in $\bar A_a$ for $\Z_2[\zeta_8]$ with $G=\mu_8$ ($a\le6$) and $G=\mu_4$ ($a\le6$), and $\Z_3[\zeta_9]$ with $G=\mu_{18}$ and $G=\mu_6$ ($a\le4$), $\Z_2[\zeta_8]$ with $G=\{\pm1\}$ ($a\le6$); precision varied ($K=40$ to $60$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In Q2 the group acts through the Lubin--Tate series $[\zeta]$, computed from $e\circ[\zeta]=[\zeta]\circ e$ modulo $T^{Kq^a}$ and reduced modulo $[\pi^a](T)$; the truncation error lies in $\pi^KB_a$, and $p$-adic valuations above about $K/v_\pi(p)$ are treated as zero, with $K=48$ for $q^a\le16$ and $K=30$ otherwise.
+The values for the split case agree with Q1 for $n=2^a$.

@@ -1,0 +1,99 @@
+\subsection{Periodic Witt vectors}
+
+Let $C$ be a flat $\OK$-algebra.
+An element of $\Wit(C)$ is determined by its ghost components $(x_{\mathfrak a})_{\mathfrak a\in\Id}$.
+The operation $\psi_{\mathfrak b}$ acts by $(x_{\mathfrak a})\mapsto(x_{\mathfrak a\mathfrak b})$.
+Borger and de~Smit define the \emph{$\mathfrak f$-periodic Witt vectors} $\Wper{\mathfrak f}(C)$ as those with $x_{\mathfrak a}=x_{\mathfrak b}$ whenever $\mathfrak a\sim_{\mathfrak f}\mathfrak b$.
+They show that these form an $\mathfrak f$-periodic sub-$\Lambda$-ring, and they prove the following theorem.
+
+\begin{theorem}[{\cite[Prop.~9.8, Ex.~9.9]{BdS18}}]\label{thm:periodicwitt}
+The Witt lift $\tilde\beta_{\mathfrak f}:\Rf{\mathfrak f}\to\Wit(\Aint)$ of $\beta_{\mathfrak f}$ is an isomorphism of $\Lambda$-rings onto $\Wper{\mathfrak f}(\Aint)$.
+For $K=\Q$ and $\mathfrak f=(n)\infty$, it sends $q$ to the Teichmüller element $[\zeta_n]$, the Witt vector whose ghost components are $(\zeta_n^m)_{m\ge1}$.
+\end{theorem}
+\verified[cited]
+
+Here the \emph{Witt lift} $\tilde\beta_{\mathfrak f}$ is the $\Lambda$-map that corresponds to the ring map $\beta_{\mathfrak f}$ under the cofree property of Section~\ref{sec:lambda}.
+Each ray class algebra is thus a ring of periodic sequences of algebraic integers, subject to integrality conditions.
+
+\subsection{The colimit is the ring of integral Witt vectors}
+
+Uramoto calls a Witt vector in $\Wit(\Aint)$ \emph{integral} if it is integral over~$\OK$.
+He writes $\Wa_{\OK}(\Aint)$ for the ring of integral Witt vectors, and $\EK=K\otimes\Wa_{\OK}(\Aint)$ for the ring of algebraic Witt vectors.
+Consider the category of finite étale $K$-algebras with $\Lambda$-structure that have an integral model.
+By Theorem~\ref{thm:bds}, it is anti-equivalent to the category of finite $\mathrm{DR}_K$-sets.
+Its Galois objects are the connected objects with a transitive automorphism action.
+They correspond to the finite quotients of $\mathrm{DR}_K$ acting on themselves.
+Uramoto proves two statements \cite[Thm.~3.1.4 and the proof of Prop.~3.1.3]{Ura20}.
+First, $\EK$ is the direct limit of these Galois objects.
+Second, $\Wa_{\OK}(\Aint)$ is the direct limit of their maximal integral models, embedded in $\Wit(\Aint)$ by the Witt lifts of evaluation at a chosen root.
+Uramoto's cycles carry all real places; his relation uses totally positive elements \cite[(2.3)]{Ura20}.
+\verified[cited]
+
+\begin{theorem}\label{thm:colimwitt}
+The maps $\tilde\beta_{\mathfrak f}$ are compatible with the inclusions~$\uu$, and they induce an isomorphism of $\Lambda$-rings
+\[
+\Rcolim\xrightarrow{\ \sim\ }\bigcup_{\mathfrak f}\Wper{\mathfrak f}(\Aint)\subseteq\Wit(\Aint).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:uramoto}
+When $\mathfrak r$ is the set of all real places, $\Rcolim\cong\Wa_{\OK}(\Aint)$ and $K\otimes\Rcolim\cong\EK$.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colimwitt}]
+We check compatibility at the distinguished points, and then use the uniqueness of Witt lifts.
+For $\mathfrak f\mid\mathfrak f'$, the map $\uu$ is induced by $\proj:\DR{\mathfrak f'}\to\DR{\mathfrak f}$, which sends the identity to the identity.
+Hence $\beta_{\mathfrak f'}\circ\uu=\beta_{\mathfrak f}$.
+Both $\tilde\beta_{\mathfrak f'}\circ\uu$ and $\tilde\beta_{\mathfrak f}$ are $\Lambda$-maps $\Rf{\mathfrak f}\to\Wit(\Aint)$ that lift this map.
+By the universal property of Witt vectors, they are equal.
+Thus the isomorphisms of Theorem~\ref{thm:periodicwitt} form a compatible system.
+For $\mathfrak f\mid\mathfrak f'$ we have $\Wper{\mathfrak f}\subseteq\Wper{\mathfrak f'}$, so the union is filtered.
+Hence the colimit maps isomorphically onto the union.
+\verified[proof]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:uramoto}]
+Every finite quotient of $\mathrm{DR}_K$ is a quotient of some $\DR{\mathfrak f}$ with $\mathfrak f$ containing all real places.
+Hence the Galois objects $K\otimes\Rf{\mathfrak f}$ are cofinal among all Galois objects, with the inclusions~$\uu$ as transition maps.
+By \cite[Thm.~3.1.4]{Ura20}, the direct limit of their maximal integral models, embedded by Witt lifts, is $\Wa_{\OK}(\Aint)$.
+By Theorem~\ref{thm:colimwitt}, this direct limit is $\Rcolim$.
+\verified[cited]
+\end{proof}
+
+For other~$\mathfrak r$, for instance $\mathfrak r=(1)$ over~$\Q$, the colimit $\Rcolim$ is a proper subring of $\Wa_{\OK}(\Aint)$.
+Its ghost components are invariant under the sign changes at the real places outside~$\mathfrak r$.
+
+\begin{example}\label{ex:colimQ}
+For~$\Q$ and $\mathfrak r=\infty$, the corollary gives
+\[
+\Wa_{\Z}(\overline\Z)=\varinjlim_{q\mapsto q^m}\Z[q]/(q^n-1)=\Z[\Q/\Z],
+\]
+with the Teichmüller elements $[\zeta]$ of roots of unity as the group basis.
+This identification is due to Uramoto \cite[Cor.~3.3.1]{Ura20}, who deduced it from \cite{BdS08}.
+An element of $\Q[\Q/\Z]$ is a finite combination of the sequences $(e^{2\pi i\gamma m})_{m\ge1}$, for $\gamma\in\Q/\Z$ \cite[§3.3]{Ura20}.
+\verified[cited]
+\end{example}
+
+\subsection{Explicit generators on the colimit side}
+
+On this side, explicit class field theory asks for explicit elements that generate $\EK$ as a $K$-algebra, or that generate each Galois object.
+For~$\Q$, the Teichmüller elements of roots of unity do this.
+For imaginary quadratic~$K$, Uramoto proves the following theorem.
+
+\begin{theorem}[Uramoto]\label{thm:uramoto}
+Let $K$ be imaginary quadratic.
+\begin{enumerate}
+\item The vector $\mathbf j=(j(\mathfrak a^{-1}))_{\mathfrak a\in\Id}$ of $j$-invariants is an integral Witt vector, with coefficients in the ring of integers of the Hilbert class field \cite[Prop.~4.1.1]{Ura20}.
+\item The ring $\EK$ is generated as a $K$-algebra by the vectors $\widehat f_a$ of values of the Fricke functions $f_a$, for $a\in\Q^2/\Z^2$, at the points of $\DRK$ \cite[Thm.~4.3.1]{Ura20}.
+For $\Q(i)$ and $\Q(\sqrt{-3})$, one uses $f_a^2$ and $f_a^3$ instead.
+\end{enumerate}
+\end{theorem}
+\verified[cited] (the statements, at the stated locations; their proofs use Shimura reciprocity and Neshveyev's characterization of the arithmetic subalgebra of the Bost--Connes--Marcolli system, and are not re-derived here)
+
+In Uramoto's description, each vector $\widehat f_a$ is a function on~$\DRK$.
+It is obtained from a ``Witt deformation family'' of modular functions on $M_2(\Zhat)\times\mathfrak H$ \cite[Def.~4.1.2, (1.4)]{Ura20}.
+In Section~\ref{sec:eval}, we explain why such vectors should come from evaluating functions on the limit side at torsion points.
+For CM fields of higher degree, ratios of theta functions on Siegel space give algebraic Witt vectors.
+In general, these generate a proper subalgebra of~$\EK$.
+Uramoto characterizes this subalgebra through a monoid congruence on $\DRK$, and through a Galois correspondence between $\Lambda$-subalgebras of $\EK$ and profinite quotients of $\DRK$ \cite[Prop.~4.1.1, Thm.~4.2.6]{Ura23}.
+\reported[{\cite{Ura23}}]

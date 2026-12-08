@@ -1,0 +1,160 @@
+The ring $\HabE$ depends on the curve $E$, not only on $K$ and~$N$.
+Two CM curves of Shimura type with the same $j$-invariant differ by a twist by a character.
+This section shows that the twist disappears after an abelian extension of scalars.
+Curves with conjugate $j$-invariants are related instead by the maps $c_\sigma$ (proof of Corollary~\ref{cor:unitinv}).
+
+Let $E$ and $E'$ be CM curves of Shimura type over $\SH$ whose generic fibres are isomorphic over $\overline H$, compatibly with the action of~$\OK$.
+The automorphisms of $E\otimes\overline H$ that commute with $\OK$ are the units $\OK^\times$, acting through $[\,\cdot\,]$, and $\operatorname{Gal}(\overline H/H)$ fixes them.
+Hence $E'$ is the twist of $E$ by a continuous character $\chi\colon\operatorname{Gal}(\overline H/H)\to\OK^\times$ \accepted[standard].
+We make this precise.
+For $g\in\operatorname{Gal}(\overline H/H)$, let $g_E=\mathrm{id}\times\Spec(g)$ be the action of $g$ on $E\otimes\overline H$ through the second factor, so that $g_E^*$ is $1\otimes g$ on functions; define $g_{E'}$ in the same way.
+For an isomorphism $\xi\colon E\otimes\overline H\to E'\otimes\overline H$, put $g(\xi)=g_{E'}\circ\xi\circ g_E^{-1}$.
+Then being the twist by $\chi$ means that there is an isomorphism $\xi$ with $g(\xi)=\xi\circ[\chi(g)]$ for all $g\in\operatorname{Gal}(\overline H/H)$.
+Let $\rho_E$ and $\rho_{E'}$ be the characters by which Galois acts on torsion.
+Gurney shows that $\rho_{E'}=\chi\rho_E$ \verified[{cited: \cite{Gur21}, \S2.3(i)}].
+
+\begin{lemma}\label{lem:twistfield}
+\verified[{proof}]
+\uses{lem:twistfield}{def:shimura}
+The character $\chi$ factors through $\operatorname{Gal}(K^{\mathrm{ab}}/H)$, and it is unramified at every prime of $H$ not dividing~$N$.
+Hence the field $L$ cut out by $\chi$ is a finite abelian extension of $K$ that contains $H$ and is unramified outside~$N$.
+The ring $R=\mathcal O_L[1/N]$ is finite \'etale over~$\SH$.
+\end{lemma}
+
+\begin{proof}
+By Definition~\ref{def:shimura}(2), both $\rho_E$ and $\rho_{E'}=\chi\rho_E$ factor through $\operatorname{Gal}(K^{\mathrm{ab}}/H)$.
+Hence $\chi=\rho_{E'}\rho_E^{-1}$ does too, and its fixed field $L$ lies in $K^{\mathrm{ab}}$.
+
+Let $\Pfrak$ be a prime of $H$ not dividing $N$, of residue characteristic~$p$, and choose a prime number $\ell\ne p$.
+Both curves have good reduction at~$\Pfrak$.
+By the criterion of N\'eron, Ogg and Shafarevich, the inertia group at $\Pfrak$ acts trivially on their $\ell$-power torsion \accepted[standard].
+In other words, the components of $\rho_E$ and $\rho_{E'}$ in $\OK\otimes\Z_\ell$ are trivial on inertia.
+(The components at $p$ need not be, which is why we pass to~$\ell$.)
+Hence the image of $\chi$ in $(\OK\otimes\Z_\ell)^\times$ is trivial on inertia.
+The character $\chi$ takes values in the finite group $\OK^\times$, which maps injectively to $(\OK\otimes\Z_\ell)^\times$.
+Therefore $\chi$ itself is trivial on inertia.
+\end{proof}
+
+Since $L/K$ is abelian and unramified outside~$N$, the Artin map gives automorphisms $\tau_{\mathfrak a}$ of $R$, for ideals $\mathfrak a$ prime to~$N$.
+The automorphism $\tau_\p$ restricts to $\artin\p$ on $\mathcal O(\SH)$, and it induces the Frobenius at every prime of $L$ over~$\p$.
+The ring $\HabE\otimes_{\SH}R$ is a $\Lambda_{\SK}$-ring with the Frobenius lifts $\psi_\p\otimes\tau_\p$.
+These lifts are well defined because both factors restrict to $\artin\p$ on $\mathcal O(\SH)$.
+They commute, and $(\psi_\p\otimes\tau_\p)(a\otimes b)=\psi_\p(a)\otimes\tau_\p(b)\equiv a^{\Np}\otimes b^{\Np}$ modulo~$\p$.
+
+\begin{theorem}[dependence on the curve]\label{thm:twist}
+\verified[{proof}]
+\uses{thm:twist}{lem:twistfield,thm:lambda2,thm:gurney2}
+Let $E'$ be the twist of $E$ by $\chi$, and let $L$ and $R=\mathcal O_L[1/N]$ be as in Lemma~\ref{lem:twistfield}.
+\begin{enumerate}
+\item\label{tw:iso}
+The isomorphism $\xi$ is defined over~$R$.
+Pullback along $\xi$ is an isomorphism of $\Lambda_{\SK}$-rings
+\[
+\xi^*\colon\mathcal H_{E'}\otimes_{\SH}R\xrightarrow{\ \sim\ }\HabE\otimes_{\SH}R.
+\]
+\item\label{tw:descent}
+Under $\xi^*$, the subring $\mathcal H_{E'}$ is identified with
+\[
+\bigl\{f\in\HabE\otimes_{\SH}R\;:\;(1\otimes g)(f)=([\chi(g)^{-1}]^*\otimes1)(f)\text{ for all }g\in\operatorname{Gal}(L/H)\bigr\}.
+\]
+Here $g$ acts on $R$ as a ring automorphism, with the conventions fixed above.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We descend $\xi$ to $R$ and match the levels.
+We then identify the Frobenius lifts using Gurney's uniqueness theorem.
+
+\emph{The isomorphism over $R$.}
+For $g$ in $\operatorname{Gal}(\overline H/L)$ we have $\chi(g)=1$, so $g(\xi)=\xi$.
+Hence $\xi$ is defined over~$L$.
+The curves $E\otimes R$ and $E'\otimes R$ are the N\'eron models of their generic fibres over~$R$.
+By the N\'eron mapping property, $\xi$ extends to an isomorphism $\xi\colon E\otimes_{\SH}R\to E'\otimes_{\SH}R$.
+This isomorphism is a homomorphism that commutes with~$\OK$.
+Hence it maps $E[k]\otimes R$ onto $E'[k]\otimes R$, and $\fac n(E)\otimes R$ onto $\fac n(E')\otimes R$.
+Pullback gives isomorphisms $\mathcal O(\fac n(E'))\otimes R\to\mathcal O(\fac n(E))\otimes R$, compatible with restriction.
+Since $R$ is finite projective over~$\mathcal O(\SH)$, we obtain the isomorphism of limits.
+
+\emph{Frobenius lifts.}
+Let $\p$ be a maximal ideal of~$\SK$.
+Let $\Psi_\p^R=\Psip\times\tilde\tau_\p$ be the endomorphism of $E\otimes_{\SH}R=E\times_{\SH}\Spec R$ given by $\Psip$ on the first factor and by the automorphism $\tilde\tau_\p$ of $\Spec R$ on the second.
+Define $\Psi_\p'^R$ in the same way for~$E'$.
+Both reduce modulo $\p$ to the absolute Frobenius, because $\Psip$ does (Theorem~\ref{thm:lambdacurve}) and $\tau_\p$ is the Frobenius of $R$ at~$\p$.
+The endomorphism $\xi\circ\Psi_\p^R\circ\xi^{-1}$ of $E'\otimes R$ covers~$\tilde\tau_\p$.
+It also reduces to the absolute Frobenius, because the absolute Frobenius commutes with every morphism of schemes over~$\mathbb F_p$.
+Write each of $\Psi_\p'^R$ and $\xi\circ\Psi_\p^R\circ\xi^{-1}$ as the projection $\tau_\p^*(E'\otimes R)\to E'\otimes R$ composed with a homomorphism $E'\otimes R\to\tau_\p^*(E'\otimes R)$ over~$R$.
+Both homomorphisms lift the $\Np$-power relative Frobenius.
+Since $L$ is abelian over~$K$, Gurney's uniqueness applies over $\Spec\mathcal O_L[1/N]$ \verified[{cited: \cite{Gur21}, Lemma~5.2}], so the two homomorphisms agree.
+Hence $\xi^*$ intertwines $\psi'_\p\otimes\tau_\p$ with $\psi_\p\otimes\tau_\p$.
+It intertwines the $[\alpha]^*$ because $\xi$ commutes with~$\OK$.
+
+\emph{Descent.}
+The extension $R/\mathcal O(\SH)$ is finite \'etale and Galois, with group $G=\operatorname{Gal}(L/H)$.
+Hence, for every finite locally free $\mathcal O(\SH)$-module $V$, we have $V=(V\otimes R)^G$, with $G$ acting on~$R$ \accepted[standard].
+We apply this to $\mathcal O(\fac n(E'))$, on which $g$ acts by $g_{E'}^*$, and transport the action by~$\xi^*$.
+The transported action is pullback along
+\[
+\xi^{-1}\circ g_{E'}\circ\xi=\xi^{-1}\circ g(\xi)\circ g_E=[\chi(g)]\circ g_E.
+\]
+That is, it is $f\mapsto g_E^*[\chi(g)]^*f=([\chi(g)]^*\otimes g)(f)$, since $[\chi(g)]^*$ acts on the first factor and $g_E^*=1\otimes g$ on the second.
+The invariants are the $f$ with $([\chi(g)]^*\otimes g)(f)=f$.
+Equivalently, $(1\otimes g)(f)=([\chi(g)^{-1}]^*\otimes1)(f)$.
+Invariants commute with limits, which gives part~\eqref{tw:descent}.
+\end{proof}
+
+Thus, with coefficients in the abelian extension that trivializes the twist, the elliptic Habiro rings of the two curves agree.
+The curve itself is then visible only through the descent datum~$\chi$, that is, through the way the Galois group moves the torsion points.
+
+The twist disappears entirely after we take invariants under the units of~$\OK$.
+
+\begin{corollary}[unit invariants]\label{cor:unitinv}
+\verified[{proof}]
+\uses{cor:unitinv}{thm:twist,thm:gurney2}
+Let $E$ and $E'$ be CM curves of Shimura type over $\SH$, for the same~$N$.
+Consider the subrings of invariants under the pullbacks $[u]^*$, for $u\in\OK^\times$.
+There is an isomorphism of $\Lambda_{\SK}$-rings $\mathcal H_{E'}^{\OK^\times}\cong\HabE^{\OK^\times}$, and it does not depend on any choice.
+Let $\sigma\in\operatorname{Gal}(H/K)$ be the element with $j(E')=\sigma(j(E))$.
+Then the isomorphism is $\sigma$-semilinear over $\mathcal O(\SH)$.
+\end{corollary}
+
+\begin{proof}
+We reduce to a twist, where Theorem~\ref{thm:twist} applies.
+We then check that the choices made there act trivially on invariants.
+
+\emph{Reduction to a twist.}
+The $j$-invariants of elliptic curves over $\overline K$ with complex multiplication by $\OK$ lie in~$H$.
+They form one orbit, on which $\operatorname{Gal}(H/K)$ acts simply transitively \accepted[standard].
+Hence $j(E')=\sigma(j(E))=j(\sigma^*E)$ for a unique $\sigma\in\operatorname{Gal}(H/K)$.
+It follows that $E'\otimes\overline H\cong\sigma^*E\otimes\overline H$.
+Both actions of $\OK$ are normalized, so this isomorphism commutes with $\OK$ by Facts~\ref{facts3}\eqref{g:linear}.
+Hence $E'$ is a twist of $\sigma^*E$, which is again of Shimura type over~$\SH$.
+
+The projection $c_\sigma\colon\sigma^*E\to E$ is an isomorphism of $\SK$-schemes.
+Consider the endomorphism $c_\sigma\circ\Psi_\p(\sigma^*E)\circ c_\sigma^{-1}$ of~$\Enat$.
+It covers $\tilde\sigma_\p$ and reduces to the absolute Frobenius.
+It is also the projection composed with a homomorphism lifting the relative Frobenius.
+By Gurney's uniqueness \verified[{cited: \cite{Gur21}, Lemma~5.2}], it equals~$\Psip$.
+Hence $c_\sigma^*\colon\HabE\to\mathcal H_{\sigma^*E}$ is an isomorphism of $\Lambda_{\SK}$-rings that commutes with the~$[u]^*$.
+It is $\sigma$-semilinear over $\mathcal O(\SH)$.
+This is harmless, since the $\Lambda_{\SK}$-structure only involves $\mathcal O(\SK)$-linearity.
+We may therefore assume that $E'$ is the twist of $E$ by a character~$\chi$.
+
+\emph{Twists.}
+Let $L$, $R$ and $G=\operatorname{Gal}(L/H)$ be as in Theorem~\ref{thm:twist}.
+The group $\OK^\times$ acts on $\HabE\otimes R$ through the first factor, and this action commutes with $1\otimes g$.
+On the subring of $\OK^\times$-invariants, $[\chi(g)^{-1}]^*$ acts trivially.
+Hence the condition of Theorem~\ref{thm:twist}\eqref{tw:descent} reads $(1\otimes g)(f)=f$ there.
+Therefore $\xi^*$ identifies $\mathcal H_{E'}^{\OK^\times}$ with
+\[
+\bigl((\HabE\otimes R)^{\OK^\times}\bigr)^G=\bigl(\HabE^{\OK^\times}\otimes R\bigr)^G=\HabE^{\OK^\times}.
+\]
+The first equality holds because invariants of the finite group $\OK^\times$ commute with the flat base change to~$R$.
+The second holds because $R/\mathcal O(\SH)$ is Galois with group~$G$.
+The isomorphism $\xi$ is unique up to composition with some $[u]$ with $u\in\OK^\times$, and $[u]$ acts trivially on invariants.
+Hence the identification does not depend on the choice of~$\xi$.
+It intertwines the Frobenius lifts by Theorem~\ref{thm:twist}\eqref{tw:iso}.
+\end{proof}
+
+Geometrically, $\HabE^{\OK^\times}$ should be built from the images of the factorial divisors in the quotient $E/\OK^\times$, whose coordinate is the Weber function of~$E$.
+Points with nontrivial stabilizers in $\OK^\times$, and the primes over $2$ and~$3$, need care.
+Section~\ref{sec:canonical} makes this expectation precise in one direction (Proposition~\ref{prop:weber}), and, when $w=2$, on the torsion prime to $N$ in both directions (Theorem~\ref{thm:w2}).

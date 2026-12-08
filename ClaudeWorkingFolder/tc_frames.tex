@@ -1,0 +1,232 @@
+% Theta Chains. Section 3: frame products are theta functions of CM abelian varieties.
+\section{Frame products are theta functions of CM abelian varieties}\label{sec:tc-frames}
+
+\subsection{Setting}
+Let $K$ be an imaginary quadratic field with a fixed embedding into~$\C$.
+Let $E=\C/\Lambda_E$ be an elliptic curve, where $\Lambda_E$ is a fractional $\OK$-ideal.
+Every $\OK$-stable lattice, such as the lattices of the Lean source, is of this form up to homothety.
+Let $A_E$ be the area of $\C/\Lambda_E$ and put $H_E(z,w)=z\bar w/A_E$.
+The imaginary part of $H_E$ is integral on~$\Lambda_E$.
+
+\begin{definition}\label{def:tc-theta}
+A \emph{theta function} for $(\Lambda_E,H_E)$ is a holomorphic function $\theta$ on~$\C$ such that, for all $\lambda\in\Lambda_E$,
+\[
+\theta(z+\lambda)=\chi(\lambda)\exp\Bigl(\pi H_E(z,\lambda)+\frac\pi2H_E(\lambda,\lambda)\Bigr)\theta(z),
+\]
+where $\chi\colon\Lambda_E\to\{z:|z|=1\}$ is a semicharacter for $\operatorname{Im}H_E$.
+\end{definition}
+
+Such a function is a section of a line bundle on~$E$ whose Riemann form is $\operatorname{Im}H_E$ \accepted[{standard; Birkenhake--Lange, Ch.~2}].
+The factor $\pi H_E(z,\lambda)=(\pi/A_E)\,z\bar\lambda$ is the Hermitian form $H(\lambda,z)$ of Section~\ref{sec:tc-theta}, written with the opposite convention for which argument is conjugated, and the theta functions $\theta_{\Lambda_E}$ and $\theta^{\mathrm L}$ of Section~\ref{sec:tc-theta} are theta functions in this sense.
+For $\theta^{\mathrm L}$ the semicharacter is $\chi_{\Lambda_E}(\lambda)\exp(2\pi i\,\mathcal E(\lambda,t))$, by the proof of Lemma~\ref{lem:tc-sigma}.
+
+Let $F\supseteq K$ be a CM field.
+Let $\Phi_F$ be the set of complex embeddings of~$F$ that restrict to the fixed embedding of~$K$.
+It is a CM type of~$F$ \accepted[{standard}].
+For $n\ge1$ put $N=n[F:K]$, and index the coordinates of $\C^N$ by $\Phi_F\times\{1,\dots,n\}$.
+
+\begin{definition}\label{def:tc-frame}
+For $y\in F^n$, let $y^\dagger$ be the linear form $y^\dagger z=\sum_{(w,c)}\overline{w(y_c)}\,z_{(w,c)}$ on~$\C^N$.
+Read $y$ as the vector $(w(y_c))_{(w,c)}$ in $\C^N$.
+A finite family of vectors $u_j\in F^n$ ($j\in J$), with multiplicities $m_j\in\Z_{>0}$, is a \emph{tight frame with constant~$M$} if
+\[
+\sum_jm_j\,(u_j^\dagger z)\,u_j=Mz\qquad\text{for all }z\in\C^N.
+\]
+It is a \emph{Parseval frame} if $M=1$.
+The \emph{frame product} of a theta function $\theta$ along the frame is $\Theta(z)=\prod_j\theta(u_j^\dagger z)^{m_j}$.
+\end{definition}
+
+Definition~\ref{def:tc-frame} is the definition of the Lean source, where a Parseval frame is called a \emph{resolution of the identity} \verified[{cited: \cite{grh-lean}, \textit{New/Derivatives/FormalGroup/Resolution.lean}, \textit{dagger} and \textit{IsResolution}; \textit{Vacuum/TightFrames.lean}, \textit{IsTightFrame}}].
+The CM type of the source consists of embeddings that restrict to the inclusion of~$K$ \verified[{cited: \cite{grh-lean}, \textit{Reduction/Data/FieldsAndPlaces.lean}, \textit{phi\_algebraMap}}].
+The proofs below use this property.
+In the source, the frame vectors lie in a fractional ideal and are rescaled by a constant fixed by the area of the lattice; we ignore the rescaling, which multiplies all forms by one positive constant.
+
+\begin{lemma}[Parseval]\label{lem:tc-parseval}
+For a tight frame with constant~$M$, and all $z,z'\in\C^N$,
+\[
+\sum_jm_j\,\overline{u_j^\dagger z'}\;u_j^\dagger z=M\sum_x\overline{z'_x}z_x .
+\]
+\end{lemma}
+
+\begin{proof}
+Pair the frame identity $\sum_jm_j(u_j^\dagger z)u_j=Mz$ with~$z'$ under the standard Hermitian product.
+The pairing of $u_j$ with $z'$ is $\sum_xw(u_{j,c})\overline{z'_x}=\overline{u_j^\dagger z'}$.
+\verified[{proof}]
+\end{proof}
+
+The Lean source proves the same identity \verified[{cited: \cite{grh-lean}, \textit{Resolution.lean}, \textit{IsResolution.sum\_conj\_mul}}].
+
+\subsection{The pullback}
+
+\begin{definition}\label{def:tc-A}
+Fix a tight frame $(u_j,m_j)_{j\in J}$ with constant~$M$.
+Put $\varphi_j(z)=u_j^\dagger z$ and $\Phi=(\varphi_j)_j\colon\C^N\to\C^J$.
+Let $\Lambda_A=\{l\in\C^N:\varphi_j(l)\in\Lambda_E\text{ for all }j\}$ and $A=\C^N/\Lambda_A$.
+The \emph{trace form} on $\C^N$ is $H_A(z,z')=M\sum_xz_x\overline{z'_x}/A_E$.
+\end{definition}
+
+The name refers to the following description.
+Embed $F^n$ in $\C^N$ by $a\mapsto(w(a_c))_{(w,c)}$.
+Since complex conjugation commutes with every embedding of the CM field~$F$, for $a,a'\in F^n$ we have $\sum_xz_x\overline{z'_x}=\sum_c\sum_{w\in\Phi_F}w(a_c\bar a'_c)=\sum_c\operatorname{Tr}_{F/K}(a_c\bar a'_c)$, where the trace is read in~$\C$ through the fixed embedding of~$K$.
+
+\begin{proposition}\label{prop:tc-pullback}
+Let $(u_j,m_j)$ be a tight frame with constant~$M$, and let $\theta$ be a theta function for $(\Lambda_E,H_E)$ with semicharacter~$\chi$.
+\begin{enumerate}
+\item\label{pb:lat} $\Lambda_A$ is a lattice in $\C^N$.
+It is stable under an order $\mathcal O$ of~$F$, acting through~$\Phi_F$.
+Hence $A$ is a complex torus with multiplication by~$\mathcal O$.
+\item\label{pb:hom} Each $\varphi_j$ induces a homomorphism $A\to E$, and $\Phi$ induces a closed embedding $A\to E^J$.
+\item\label{pb:form} The frame product $\Theta=\Phi^*\bigl(\boxtimes_j\theta^{m_j}\bigr)$ is a theta function for $(\Lambda_A,H_A)$, with semicharacter $l\mapsto\prod_j\chi(\varphi_jl)^{m_j}$.
+The form $\operatorname{Im}H_A$ is integral on~$\Lambda_A$.
+In particular $A$ is an abelian variety and $H_A$ is a polarization.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We write the forms $\varphi_j$ as traces, so that $\Lambda_A$ becomes a dual lattice, and then compute the factor of automorphy.
+Identify $\C^N$ with $(F\otimes_K\C)^n$ through $\Phi_F$, writing $z_{(w,c)}=w(a_c)$.
+Every $w\in\Phi_F$ restricts to the fixed embedding of~$K$.
+Hence $\varphi_j(z)=\sum_c\sum_{w\in\Phi_F}w(\bar u_{j,c}a_c)=\sum_c\operatorname{Tr}_{F/K}(\bar u_{j,c}a_c)$, with the trace extended $\C$-linearly.
+
+\eqref{pb:lat}
+The frame identity shows that the vectors $u_j$ span $\C^N$ over~$\C$.
+They lie in $F^n$, so their $K$-span is $F^n$.
+Let $M_0$ be the $\OK$-module generated by the vectors $\bar u_j$.
+It is a lattice in $F^n$: finitely generated, and spanning $F^n$ over~$K$.
+Its dual $M_0^\vee=\{a\in F^n:\sum_c\operatorname{Tr}_{F/K}(m_ca_c)\in\OK\text{ for all }m\in M_0\}$ is again a lattice, because the trace pairing is non-degenerate.
+Write $\Lambda_E=\mathfrak a$, a fractional ideal of~$\OK$.
+The map $\Phi$ is injective (by the frame identity) and defined over~$K$.
+Hence a point $l$ with $\Phi(l)\in\mathfrak a^J\subset K^J$ lies in $F^n$, and then the conditions $\varphi_j(l)\in\mathfrak a$ say that $l\in\mathfrak aM_0^\vee$.
+So $\Lambda_A=\mathfrak aM_0^\vee$, a lattice of rank $2N$.
+The order $\mathcal O=\{x\in F:xM_0\subseteq M_0\}$ preserves $M_0$, hence $M_0^\vee$ and~$\Lambda_A$.
+
+\eqref{pb:hom}
+Each $\varphi_j$ is $\C$-linear and maps $\Lambda_A$ into $\Lambda_E$, by definition.
+The map $\Phi$ is injective on $\C^N$, and $\Lambda_A=\Phi^{-1}(\Lambda_E^J)$ by definition.
+So the induced homomorphism $A\to E^J$ is injective.
+An injective homomorphism of complex tori is a closed embedding.
+
+\eqref{pb:form}
+Let $l\in\Lambda_A$.
+The factor of automorphy of $\theta(\varphi_j(z))$ under $z\mapsto z+l$ is
+\[
+\chi(\varphi_jl)\exp\Bigl(\pi H_E(\varphi_jz,\varphi_jl)+\frac\pi2H_E(\varphi_jl,\varphi_jl)\Bigr).
+\]
+The factor of $\Theta$ is the product of the $m_j$-th powers of these.
+By Lemma~\ref{lem:tc-parseval}, $\sum_jm_jH_E(\varphi_jz,\varphi_jl)=H_A(z,l)$.
+So $\Theta$ has the factor of automorphy of $(\Lambda_A,H_A)$, with the stated semicharacter.
+The form $\operatorname{Im}H_A=\sum_jm_j\varphi_j^*\operatorname{Im}H_E$ is integral on~$\Lambda_A$, because each $\varphi_j$ maps $\Lambda_A$ into $\Lambda_E$.
+A positive definite Hermitian form whose imaginary part is integral on the lattice is a polarization, so $A$ is an abelian variety \accepted[{standard}].
+\verified[{proof}]
+\end{proof}
+
+\begin{remark}[what the Lean source already contains]\label{rem:tc-lean-pullback}
+The analytic content of part~\eqref{pb:form} is in the Lean source.
+There, the forms $m_j\,H$ pulled back along the frame are shown to sum to the standard Hermitian form \verified[{cited: \cite{grh-lean}, \textit{Vacuum/TightFrames.lean}, \textit{sum\_pullForm\_resolutionLinearForm\_apply}}].
+A product of sections pulled back along linear forms that map a vector $u$ to periods is shown to be fixed by the normalized translation by~$u$ on the torus $\C^N$ \verified[{cited: ibid., \textit{normalizedShift\_prod\_comp\_of\_mem\_lattice}}].
+The source also identifies a product of monomial sections, pulled back along a tight frame, with the theta function of a vector in the Weil representation of a Hermitian space over~$F$, by Fourier inversion \verified[{cited: ibid., module documentation and \textit{exists\_isResolutionProduct\_of\_isTightFrame}}].
+That identification is how frame products enter the theta lifts.
+Theta functions of a CM elliptic curve, viewed through the Weil representation of a unitary group of rank one, are also the tool of Finis's work on the divisibility of anticyclotomic $L$-values \verified[{cited: \cite{Fin06}, \S1, and the introduction to \S2}].
+What parts~\eqref{pb:lat} and~\eqref{pb:hom} add is the abelian variety $A$ itself: its lattice, its complex multiplication, and its embedding in~$E^J$.
+These are what allow the Habiro ring of~$A$ of \cite[Section~11]{EH-Construction} to enter (Proposition~\ref{prop:tc-cyclo}\eqref{cy:cm}).
+\end{remark}
+
+\begin{example}[the toy frame]\label{ex:tc-toy}
+Let $K=\Q(\sqrt{-7})$, $\Lambda_E=\OK$, $F=K(\zeta_8)$ and $n=1$.
+Let $u_k=\zeta_8^k/(1+\sqrt{-7})$ for $k=0,\dots,7$, with $m_k=1$.
+This family is a Parseval frame, and:
+\begin{enumerate}
+\item $\Lambda_A=\frac{1-\sqrt{-7}}4\,\mathcal O_F$;
+\item $\operatorname{Im}H_A$ is integral on $\Lambda_A$ with elementary divisors $(2,2,2,2,2,2,2,2)$, so its Pfaffian is~$16$ and the corresponding line bundle has a $16$-dimensional space of sections;
+\item $u_{k+4}=-u_k$, and $(\varphi_0,\dots,\varphi_3)\colon A\to E^4$ is an isomorphism under which $\operatorname{Im}H_A$ is twice the product form.
+\end{enumerate}
+For an odd theta function, such as $\theta_{\Lambda_E}$, the frame product is therefore $\prod_{k=0}^3\theta(x_k)\theta(-x_k)=\prod_{k=0}^3\theta(x_k)^2$ in the coordinates $x_k=\varphi_k(z)$; the four signs cancel.
+In this example, the frame product is the square of a product of one-variable theta functions.
+\verified[{computation: stepanov\_home\_checks.py, H1--H3, exact arithmetic}]
+\end{example}
+
+\subsection{The cyclotomic frames}\label{sec:tc-cyclo}
+The Lean source uses the frame of all powers of a primitive $q$-th root of unity~$\zeta$, which is tight with constant~$q$ \verified[{cited: \cite{grh-lean}, \textit{Vacuum/TightFrames.lean}, \textit{isTightFrame\_pow}}].
+There the order $q$ is a multiple of an integer $q_0$ that is itself a multiple of $18480=16\cdot3\cdot5\cdot7\cdot11$, and the field is $K=\Q(\sqrt{-d})$ for a prime $d\equiv q_0/2-1\bmod q_0$ \verified[{cited: \cite{grh-lean}, \textit{New/Reduction/Data/FieldsAndPlaces.lean}, and \textit{New/Derivatives/Vacuum/TightFrames.lean}, module documentation}].
+Moreover $q$ and $q_0$ have the same prime divisors \verified[{cited: \cite{Ban26}, \S5.1}].
+Every odd prime dividing $q_0$ divides $q_0/2$, so $d\equiv-1$ modulo each such prime; and $d$ is odd.
+Hence $d$ is prime to~$q$.
+Since $8\mid q_0/2$, also $d\equiv7\bmod8$; and since $7\mid q_0$, $d\ne7$.
+
+Let $F=K(\zeta)$ with $\zeta$ a primitive $q$-th root of unity, $n=1$ and $u_k=\zeta^k$ for $k\in\Z/q$.
+Suppose that $K\ne\Q(i),\Q(\sqrt{-3})$, so that the only roots of unity in~$K$ are~$\pm1$.
+Let $\mathcal R\subset\OK^q$ be the module of relations, that is, of vectors $r$ with $\sum_kr_k\zeta^{-k}=0$.
+Let $A_q=\{x\in E^q:\sum_kr_kx_k=0\ \text{for all }r\in\mathcal R\}$.
+
+\begin{definition}\label{def:tc-product-along}
+An entire function $\Theta$ on $\C^N$ is a \emph{product along $r$ linear forms} if $\Theta=U\cdot\prod_{i=1}^r\vartheta_i(\lambda_i(z))$, with $\vartheta_i$ entire functions of one variable, $\lambda_i$ linear forms on~$\C^N$, and $U$ entire without zeros.
+\end{definition}
+
+\begin{proposition}\label{prop:tc-cyclo}
+In the notation just introduced:
+\begin{enumerate}
+\item\label{cy:img} $A_q$ is an abelian subvariety of $E^q$ of dimension $[F:K]$, and $\Phi\colon A\to E^q$ is an isomorphism onto~$A_q$.
+The cyclic shift of coordinates preserves $A_q$ and acts on it as multiplication by~$\zeta^{-1}$.
+\item\label{cy:cm} If the discriminant of $K$ is prime to~$q$, then $A_q\cong\operatorname{Hom}_{\OK}(\mathcal O_F,E)$, with $\mathcal O_F$ acting through its action on itself; so $A_q$ has complex multiplication by the maximal order~$\mathcal O_F$.
+Let $R$ be a Dedekind domain whose field of fractions is a number field, and let $E$ be an elliptic scheme over~$R$ with $\OK\subseteq\operatorname{End}_R(E)$.
+Then the same formula defines an abelian scheme $A_q$ of relative dimension $[F:K]$ over~$R$ with $\mathcal O_F\subseteq\operatorname{End}_R(A_q)$.
+These are the hypotheses of \cite[Definition~11.1 and Proposition~11.2]{EH-Construction}, so the Habiro ring of $A_q$ is defined, with its Frobenius lifts.
+\item\label{cy:two} If $q$ is a power of~$2$ and $K\cap\Q(\zeta)=\Q$, the coordinates $x_0,\dots,x_{q/2-1}$ give an isomorphism $A_q\to E^{q/2}$, and $\Theta=\prod_{k<q/2}\theta(x_k)\theta(-x_k)$.
+\item\label{cy:odd} If $q$ has an odd prime factor, then $\Theta$ is not a product along $[F:K]$ linear forms.
+In particular, it does not split along any decomposition of~$A$ into one-dimensional factors.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~\eqref{cy:img} is a dimension count, part~\eqref{cy:cm} identifies the module of relations, and part~\eqref{cy:odd} counts the directions of the divisor.
+As in the proof of Proposition~\ref{prop:tc-pullback}, $\varphi_k(a)=\operatorname{Tr}_{F/K}(\zeta^{-k}a)$.
+
+\eqref{cy:img}
+A relation $r\in\mathcal R$ gives $\sum_kr_k\varphi_k=0$, so $\Phi(A)\subseteq A_q$.
+The quotient $\OK^q/\mathcal R$ embeds in~$F$ by $r\mapsto\sum_kr_k\zeta^{-k}$.
+So it is torsion-free, hence projective of rank $[F:K]$ over the Dedekind ring~$\OK$.
+Therefore $A_q=\operatorname{Hom}_{\OK}(\OK^q/\mathcal R,E)$ is connected, an abelian variety of dimension $[F:K]=\dim A$.
+By Proposition~\ref{prop:tc-pullback}\eqref{pb:hom}, $\Phi$ is a closed embedding.
+So $\Phi(A)$ is a closed connected subgroup of~$A_q$ of the same dimension, hence equal to~$A_q$.
+The shift $x_k\mapsto x_{k+1}$ corresponds to $a\mapsto\zeta^{-1}a$, because $\varphi_{k+1}(a)=\varphi_k(\zeta^{-1}a)$.
+
+\eqref{cy:cm}
+The image of $\OK^q/\mathcal R$ in $F$ is $\OK[\zeta]$.
+If the discriminants of $K$ and $\Q(\zeta)$ are coprime, then $\OK[\zeta]=\mathcal O_F$ \accepted[{standard; Neukirch, Algebraic Number Theory, Prop.~I.2.11}].
+The discriminant of $\Q(\zeta)$ is divisible only by primes dividing~$q$, so the hypothesis suffices.
+The isomorphism $A_q\cong\operatorname{Hom}_{\OK}(\mathcal O_F,E)$ follows from part~\eqref{cy:img}, and $\mathcal O_F$ acts on $\operatorname{Hom}_{\OK}(\mathcal O_F,E)$ by precomposition with multiplication.
+Over the base $R$, write $\mathcal O_F\cong\OK^{g-1}\oplus\mathfrak b$ as $\OK$-modules, with $g=[F:K]$ and $\mathfrak b$ an ideal of~$\OK$ (Steinitz) \accepted[{standard}].
+Then $\operatorname{Hom}_{\OK}(\mathcal O_F,E)\cong E^{g-1}\times\operatorname{Hom}_{\OK}(\mathfrak b,E)$.
+The second factor is the Serre tensor construction $\mathfrak b^{-1}\otimes_{\OK}E$, an elliptic scheme over~$R$ with $\OK$ acting \accepted[{standard; Serre tensor construction}].
+So $\operatorname{Hom}_{\OK}(\mathcal O_F,E)$ is an abelian scheme of relative dimension~$g$ over~$R$, on which $\mathcal O_F$ acts.
+The degree of the CM field $F$ is $2g$, as \cite[Section~11]{EH-Construction} requires.
+For the Lean source, $d$ is prime to~$q$, so the hypothesis holds.
+
+\eqref{cy:two}
+If $q=2^s$ then $\zeta^{q/2}=-1$, and $[F:K]=[\Q(\zeta):\Q]=q/2$ because $K\cap\Q(\zeta)=\Q$.
+Then $\varphi_{k+q/2}=-\varphi_k$, so projection to the first $q/2$ coordinates is injective on~$A_q$.
+An injective homomorphism between abelian varieties of the same dimension is an isomorphism.
+The formula for $\Theta$ follows by grouping $k$ with $k+q/2$.
+
+\eqref{cy:odd}
+The divisor of $\theta(\varphi_k z)$ is a union of translates of the hypersurface $\ker\varphi_k$.
+Two forms $\varphi_k,\varphi_{k'}$ are proportional over~$\C$ exactly when the coefficient vectors $(w(\zeta^{-k}))_{w\in\Phi_F}$ and $(w(\zeta^{-k'}))_w$ are proportional.
+That happens exactly when $w(\zeta^{k-k'})$ is independent of~$w$, that is, when $\zeta^{k-k'}\in K$.
+The only roots of unity in~$K$ are $\pm1$, so proportionality holds exactly for $k'-k\in\{0,q/2\}$.
+Hence the divisor of~$\Theta$, which is effective, involves at least $q/2$ pairwise distinct kernel directions, and $q$ of them if $q$ is odd.
+The divisor of a product along $r$ linear forms is a union of translates of the hyperplanes $\ker\lambda_i$, so it involves at most $r$ directions.
+If an odd prime $\ell$ divides~$q$, then $[F:K]\le\#(\Z/q)^\times$.
+Moreover $\#(\Z/q)^\times\le q(1-\tfrac12)(1-\tfrac1\ell)<q/2$ for even~$q$, and $\#(\Z/q)^\times<q$ for odd~$q$.
+So $[F:K]$ forms do not suffice.
+\verified[{proof}]
+\end{proof}
+
+For $q=3$ the subvariety is $\{x_0+x_1+x_2=0\}\subset E^3$, and $\Theta=\theta(x_0)\theta(x_1)\theta(-x_0-x_1)$.
+On it, the restriction of $\sum_k|x_k|^2/A_E$, the Hermitian $A_2$ form, equals $H_A$, by Lemma~\ref{lem:tc-parseval} with $M=3$.
+The orders $q$ of the Lean source are multiples of $18480$, so part~\eqref{cy:odd} always applies there, and part~\eqref{cy:two} never does.
+
+The Lean source uses the theta function $\theta^{\mathrm L}$, which is not odd.
+By Definition~\ref{def:tc-theta} and Lemma~\ref{lem:tc-sigma}, $\theta^{\mathrm L}$ is a theta function for $(\Lambda_E,H_E)$ with semicharacter $\chi_{\Lambda_E}\cdot\exp(2\pi i\,\mathcal E(\cdot,t))$.
+Proposition~\ref{prop:tc-pullback} therefore applies to it unchanged: the frame products of the source are theta functions on~$A$ for $H_A$, with the semicharacter $l\mapsto\prod_j\bigl(\chi_{\Lambda_E}(\varphi_jl)\,e^{2\pi i \mathcal E(\varphi_jl,t)}\bigr)^{m_j}$.
+\verified[{proof}]
+Note that these are functions on $A$ itself, not on a translate of $A_q$ in $E^q$: the point $(t,\dots,t)$ need not lie on~$A_q$, and the translation by~$t$ is absorbed into the semicharacter.

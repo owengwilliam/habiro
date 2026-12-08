@@ -1,0 +1,81 @@
+% Theta Chains. Section 8: the main inequality and a slope reading.
+\section{The main inequality and a slope reading}\label{sec:tc-slope}
+
+\subsection{What the main inequality compares}
+The main inequality of the Lean source states $m_\theta\cdot\mathrm{rem}\le f\,a\log^5b$ for its data.
+Here $m_\theta$ is the number of theta lifts in a chain, $\mathrm{rem}$ is a weighted sum over primes less its expected value, which controls the prime sum of the introduction, $f$ is the number of infinite places of the CM field, $b$ is a large scale parameter, and $a=xb$, where $x$ is the length of the prime sum \verified[{cited: \cite{grh-lean}, \textit{New/Reduction/MainInequality.lean}, \textit{star\_inequality} and module documentation; \cite{Ban26}, \S2.1 and Table~1}].
+Banks describes its proof as an instance of a simple model.
+A lattice cannot contain a full set of linearly independent vectors that are all shorter than its covolume allows, by Hadamard's inequality \verified[{cited: \cite{Ban26}, \S2.1}].
+In the proof, the lattice is a lattice of automorphic forms on a unitary group over the CM field $F=K(\zeta)$.
+Two results of the source, which \cite{Ban26} calls Theorems~A and~B, produce many independent forms whose lifts are short.
+Their length is measured by the size of jets of frame products minus the divisibility of those jets at inert primes.
+A third, Theorem~C there, bounds the covolume from below, through critical values of Hecke $L$-functions.
+The same quantity, the \emph{main amount}, a sum over the infinite places of the size of a derivative of prescribed order minus its divisibility, appears on both sides and cancels \verified[{cited: \cite{grh-lean}, \textit{MainInequality.lean}, module documentation; \cite{Ban26}, \S\S2.1 and~7, introduction}].
+Banks places this comparison among the height arguments of transcendence theory and of Arakelov geometry, with one unusual feature: the auxiliary data may change from prime to prime \verified[{cited: \cite{Ban26}, \S4, introduction}].
+Alp\"oge lists Bost's slope inequality among the ingredients \verified[{cited: \cite{Alp26}, p.~4, item~13}], and Rubinstein proves the form of it that the deduction needs \verified[{cited: \cite{Rub26}, \S I.9, table, row~13}].
+
+\subsection{A slope reading}
+In Arakelov geometry, a \emph{slope inequality} (Bost) bounds the slopes of a Hermitian lattice that injects into a filtered space of values, typically jets of sections at points.
+The bound is in terms of the heights of the evaluation maps, with archimedean norms on one side and $p$-adic divisibility on the other \accepted[{standard; Bost, Publ.\ IHES 93 (2001)}].
+The \emph{Fock norm} on polynomials is $\|z^j\|^2=j!$, scaled by a polarization; the squared Gaussian norms of the source have this form \verified[{cited: \cite{Rub26}, \S I.4.2}].
+
+The expositions describe the comparison in the language of slopes of Hermitian lattices.
+Whether it is a slope inequality in Bost's geometric sense, with a lattice of sections and evaluation maps at points, is the following question.
+
+\begin{question}\label{q:tc-slope}
+Is the main inequality a slope inequality, in the sense of Bost, for the following data?
+\begin{itemize}
+\item The lattice of target forms, viewed as sections of an automorphic line bundle over a unitary Shimura variety.
+\item Evaluation at CM points through the chain of theta lifts, whose values are jets of frame products on the CM abelian varieties $A$ of Proposition~\ref{prop:tc-pullback}.
+\item Archimedean norms given by the Fock norms of the trace polarization~$H_A$.
+\item $p$-adic norms given by the Habiro rings of the varieties~$A$ \cite[Section~11]{EH-Construction}, with the normal forms of Sections~\ref{sec:tc-inert-one} and~\ref{sec:tc-inert-several} at inert primes.
+\end{itemize}
+\end{question}
+
+The geometric picture of this paper explains some of these ingredients, and not others.
+\begin{enumerate}
+\item \emph{Archimedean side.} The Hermitian form used on frame products in the source is the Parseval form, which by Proposition~\ref{prop:tc-pullback} is the trace polarization of~$A$ \verified[{proof of Proposition~\ref{prop:tc-pullback}; the form used by the source is cited in Remark~\ref{rem:tc-lean-pullback}}].
+\item \emph{Divisibility.} The divisibility that makes the lifts short comes from the normal form of Theorem~\ref{thm:tc-normal}, a property of $\theta_\Lambda$ pulled back to~$A$.
+The losses sit on the Frobenius-twisted trace forms of Proposition~\ref{prop:tc-hermitian} (Section~\ref{sec:tc-B}).
+\item \emph{The lattice.} The lattice whose covolume is bounded consists of automorphic forms on a unitary group, not of sections on $E$ or~$A$.
+The picture here does not produce it.
+Question~\ref{q:tc-slope} asks whether it is a lattice of sections over a Shimura variety with the varieties $A$ as special points \speculative.
+\item \emph{The prime-by-prime data.} The source twists the theta lifts by anticyclotomic characters of finite order, and this auxiliary twist is chosen separately for each pair of an embedding and a prime, and it is not known whether it must vary \verified[{cited: \cite{Ban26}, \S2.2, last paragraph}].
+Alp\"oge's account also describes an integral structure glued across Hecke characters \verified[{cited: \cite{Alp26}, p.~4, item~15}].
+A single object on which the Frobenius lifts at all primes act at once is what a Habiro-type ring provides.
+Whether such an object could replace the family of twists is the most interesting form of Question~\ref{q:tc-slope} \speculative.
+\end{enumerate}
+
+\subsection{The archimedean constant}
+The size of a derivative of order~$j$ is measured in the source by $\log j!+j\log(M_{\mathrm{lev}}/\Omega)$, where $M_{\mathrm{lev}}$ is the product of two auxiliary primes used as levels, and
+\[
+\Omega=\exp\Bigl(\gamma-\operatorname{Re}\frac{L'}{L}(1,\chi_K)\Bigr)\cdot\frac{2\pi}{\mathrm{rd}_F},
+\]
+where $\mathrm{rd}_F$ is the root discriminant of~$F$ \verified[{cited: \cite{Ban26}, \S6.1, equation for the jet size, and Table~1; \cite{grh-lean}, \textit{Data.jetSize}}].
+The constant $\Omega$ is a period, evaluated in the source by the formula of Chowla and Selberg \verified[{cited: \cite{Ban26}, \S6.1; \cite{grh-lean}, \textit{Lib/CM/ChowlaSelberg.lean}}].
+
+\begin{lemma}\label{lem:tc-omega}
+For an imaginary quadratic field of discriminant $d_K$,
+\[
+\gamma-\frac{L'}{L}(1,\chi_K)=\frac{L'}{L}(0,\chi_K)+\log\frac{|d_K|}{2\pi},
+\qquad\text{hence}\qquad
+\Omega=\exp\Bigl(\frac{L'}{L}(0,\chi_K)\Bigr)\frac{|d_K|}{\mathrm{rd}_F}.
+\]
+\end{lemma}
+
+\begin{proof}
+The identity is the logarithmic derivative of the functional equation at $s=0$.
+The completed function $\Lambda(s)=(|d_K|/\pi)^{(s+1)/2}\Gamma(\tfrac{s+1}2)L(s,\chi_K)$ satisfies $\Lambda(s)=\Lambda(1-s)$ \accepted[{standard}].
+Differentiating logarithmically at $s=0$ gives
+\[
+\tfrac12\log\tfrac{|d_K|}\pi+\tfrac12\psi(\tfrac12)+\tfrac{L'}{L}(0,\chi_K)=-\tfrac12\log\tfrac{|d_K|}\pi-\tfrac12\psi(1)-\tfrac{L'}{L}(1,\chi_K).
+\]
+With $\psi(1)=-\gamma$ and $\psi(\tfrac12)=-\gamma-2\log2$ this is the first formula.
+The second follows by substitution, since $L'/L(1,\chi_K)$ is real.
+\verified[{proof; computation: omega\_identity\_check.py, six discriminants, 50 digits}]
+\end{proof}
+
+By the Chowla--Selberg formula, $\frac{L'}{L}(0,\chi_K)$ is, up to elementary terms, the Faltings height of an elliptic curve with complex multiplication by~$\OK$ \accepted[{standard; normalization not fixed here}].
+So $\log(1/\Omega)$ is, up to discriminant terms, a Faltings height of the CM points at which the evaluation takes place.
+This is what a slope reading predicts, since in a slope inequality the archimedean contribution of an evaluation map at a point is governed by the height of that point \plausible.
+Banks makes a related observation from the analytic side: with this choice of $\Omega$, size and divisibility agree in the main term and in the constant term \verified[{cited: \cite{Ban26}, \S6.1}].

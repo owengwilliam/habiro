@@ -1,0 +1,310 @@
+% Regulator paper, first pass. Section 3: the elliptic analogue, local theory.
+\section{The elliptic analogue: local sections}\label{sec:reg-elliptic}
+
+\subsection{Dictionary}
+Let $K$ be imaginary quadratic, and let $E$ be an elliptic curve with complex multiplication by~$\OK$.
+For a first test we take $K=\Q(\sqrt{-7})$, which has class number one, and $E\colon y^2=x^3-35x-98$.
+Let $\p$ be a prime of~$\OK$ at which $E$ has good reduction.
+We write $\pi_\p$ for the value at~$\p$ of the Hecke character of~$E$.
+It is a generator of~$\p$, and its endomorphism $[\pi_\p]$ reduces to the $\Nm\p$-th power Frobenius \accepted[{standard}].
+A \emph{torsion divisor} is a divisor of degree~$0$ on~$E$, supported on torsion points, whose points sum to the origin.
+It is the divisor of a rational function~$F_\beta$, which is unique up to a constant.
+Table~\ref{tab:reg-dictionary} lists the correspondences used in this section.
+Each entry is a heuristic until a statement below makes it precise.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.44\textwidth}p{0.48\textwidth}}
+\toprule
+GSWZ ($\mathbb G_m$) & elliptic ($E$ with CM by $\OK$)\\
+\midrule
+expansion point $\zeta_m$, coordinate $\log q$ & torsion point~$t_0$ of order prime to~$p$, formal logarithm~$z$\\
+Frobenius lift $q\mapsto q^p$ & Frobenius lift $[\pi_\p]$, $\pi_\p$ the value of the Hecke character of~$E$ at~$\p$; $z\mapsto\pi_\p z$\\
+symbol $[\zeta]$, $\zeta$ a root of unity & torsion divisor $\beta$ of degree~$0$ (input of Deninger's Eisenstein symbol \cite{Den90})\\
+the function $1-\zeta q$ on $\mathbb G_m$ & a rational function $F_\beta$ on~$E$ with divisor~$\beta$\\
+$(q^{1/2}\zeta;q)_\infty$, a sum of $\log(1-\zeta q^{k+1/2})$ along a ray & the Euler--Maclaurin series of $\log F_\beta$ along $(k+\tfrac12)z$\\
+polar part $D_p(\xi)/(m^2\log q)$ & polar part $c/z$, $c$ a $p$-adic elliptic dilogarithm (conjecturally)\\
+$K_3(K)$, weight $2$ & motivic cohomology of~$E$ in weight $2$, controlling $L(E,2)$\\
+\bottomrule
+\end{tabular}
+\caption{The dictionary.}\label{tab:reg-dictionary}
+\end{table}
+The last row shifts degree.
+GSWZ index their modules by $K_3$ of a number field, which is a point.
+For the curve, the natural group is $K_2$ of~$E$, or more precisely the motivic cohomology $H^2_{\mathcal M}(E,\Q(2))$, which has the same weight two.
+The regulators are the Bloch--Wigner dilogarithm and its elliptic analogue, respectively.
+
+One difference matters at once.
+In~$\mathbb G_m$, the ray $\{(k+\frac12)z\}$ runs to a cusp, where $1-\zeta q$ tends to~$1$.
+Hence the integral $\int_0^\infty\log(1-\zeta e^{-w})\,dw$, which produces the polar coefficient, converges.
+On the compact curve~$E$, a ray has no end.
+So the polar coefficient cannot be produced by an archimedean integral along a ray.
+Over~$\C$, the natural replacement is a sum over a two-dimensional cone of~$\OK$.
+Its polar part should be of size $|z|^{-2}$, and not holomorphic \speculative.
+We therefore work $p$-adically, where the polar coefficient is a constant to be determined, as in \cite{GSWZ24}.
+
+\subsection{Euler--Maclaurin series as Volkenborn integrals}
+Let $f\colon\Z_p\to\C_p$ be strictly differentiable.
+Its \emph{Volkenborn integral} is $\int_{\Z_p}f(x)\,dx=\lim_{n\to\infty}p^{-n}\sum_{j=0}^{p^n-1}f(j)$.
+It satisfies $\int_{\Z_p}(x+a)^m\,dx=B_m(a)$, the Bernoulli polynomial \accepted[{standard}].
+
+\begin{definition}\label{def:re-EM}
+Let $g(z)=\sum_{n\ge0}\gamma_nz^n$ be a power series over a field of characteristic zero.
+Let $G(z)=\sum_{n\ge0}\gamma_nz^{n+1}/(n+1)$ be its antiderivative.
+The \emph{Euler--Maclaurin series} of~$g$ with shift~$a$ is
+\[
+N_g^{(a)}(z)=-\sum_{n\ge0}\frac{B_{n+1}(a)}{n+1}\,\gamma_n\,z^n .
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:re-volkenborn}
+\begin{enumerate}
+\item\label{rv:EM} Let $g$ be holomorphic near~$0$, and decaying along the positive real axis.
+As $z\to0^+$, the sum $\sum_{k\ge0}g((k+a)z)$ has the asymptotic expansion $\frac1z\int_0^\infty g(w)\,dw+N_g^{(a)}(z)$.
+\item\label{rv:volk} Coefficientwise, $N_g^{(a)}(z)=-\frac1z\int_{\Z_p}G((x+a)z)\,dx$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first part is the Euler--Maclaurin formula, and the second is the moment formula for the Volkenborn integral.
+Part~\eqref{rv:EM} is \accepted[{standard}].
+It can be checked on $g(w)=e^{-w}$.
+There, $\sum_ke^{-(k+a)z}=e^{-az}/(1-e^{-z})$, and the generating function of the $B_n(a)$ gives the expansion.
+For part~\eqref{rv:volk}, expanding gives
+\[
+\int_{\Z_p}G((x+a)z)\,dx=\sum_n\gamma_n\frac{z^{n+1}}{n+1}\int_{\Z_p}(x+a)^{n+1}dx=\sum_n\gamma_n\frac{z^{n+1}}{n+1}B_{n+1}(a).
+\]
+\verified[{proof}]
+\end{proof}
+
+Take $g(w)=\log(1-\zeta e^{-w})$.
+Then $N_g^{(1/2)}$ is the non-polar part of the expansion of $\log(q^{1/2}\zeta;q)_\infty$ at $q=1$.
+GSWZ compute this part in terms of $\mathrm{Li}_{2-n}(\zeta)$ \cite[(47), (59)]{GSWZ24} \reported[{GSWZ24, (47), (59)}].
+In the elliptic case, let $\omega$ be the invariant differential.
+The antiderivative $G$ of $g$ with respect to the formal logarithm is the integral of $g\,\omega$.
+Hence Lemma~\ref{lem:re-volkenborn}\eqref{rv:volk} writes the local sections as $p$-adic integrals of Coleman type.
+
+\subsection{The local condition at split primes}
+Let $p$ be a prime of good reduction that splits in~$K$, and let $\p$ be a prime of~$\OK$ above~$p$.
+Fix an embedding $K\to\Q_p$ in which $\p$ has positive valuation.
+Let $\pi=\pi_\p\in\OK$ be the generator of~$\p$ whose endomorphism $[\pi]$ reduces to the $p$-th power Frobenius.
+Equivalently, $\pi+\bar\pi=a_p(E)$ and $v_p(\pi)=1$.
+Let $t=-x/y$ be the formal parameter at the origin.
+Let $z=z(t)$ be the formal logarithm, normalized by $z=t+O(t^2)$.
+Recall that $z\circ[\pi]=\pi z$ \accepted[{standard}].
+
+\begin{definition}\label{def:re-local}
+Let $g\in\Q_p[[t]]$.
+Write $N_g^{(1/2)}(z)$ for the Euler--Maclaurin series of the series $g(t(z))$ in~$z$, where $t(z)$ inverts the formal logarithm.
+A \emph{local section at~$p$ for~$g$} is a constant $c\in\Q_p$ with the following property: the series
+\[
+\mathcal D_c(g)\;=\;c\,(\pi^{-1}-p)\,\frac1z+N_g^{(1/2)}(\pi z)-p\,N_g^{(1/2)}(z),
+\]
+expanded in~$t$, lies in $p\,t^{-1}\Z_p[[t]]$.
+\end{definition}
+
+Definition~\ref{def:re-local} is the logarithm of the GSWZ condition \cite[(21)]{GSWZ24} at the expansion point $m=1$, with three changes.
+The series $\widehat f=\exp(c/z+N_g^{(1/2)}(z))$ replaces $\exp(D_p(\xi)/\log q)\,\Theta_\xi$.
+The Frobenius lift $z\mapsto\pi z$ replaces $q\mapsto q^p$.
+The coefficients are fixed by Frobenius, because they lie in~$\Q_p$.
+There is one essential difference.
+In GSWZ, the polar coefficient $D_p(\xi)$ is given in advance.
+Here $c$ is a free parameter, and the question is whether some~$c$ works.
+
+Now let $g=\log F_\beta$, for a torsion divisor~$\beta$ supported on points of $E(\Q_p)$ of order prime to~$p$.
+These points are fixed by $[\pi]$.
+Indeed, their reductions are fixed by Frobenius, and reduction is injective on torsion of order prime to~$p$ \accepted[{standard}].
+Hence the divisor~$\beta$ is preserved by the Frobenius lift, as the definition assumes.
+
+For the test, let $Q\in E(\Q_p)$ be a point of order~$4$ with $x(Q)=7+4\sqrt7$; it halves the rational $2$-torsion point $(7,0)$.
+Let $\beta=2(Q)-2(-Q)$.
+Let $F_\beta=\ell_Q/\ell_{-Q}$ be the ratio of the tangent lines at $Q$ and at~$-Q$.
+Then $F_\beta(0)=1$, and $g=\log F_\beta\in t\Z_p[[t]]$.
+The primes $53$ and $113$ are the smallest split primes for which $Q$ is defined over~$\Q_p$.
+
+\begin{observation}[split primes]\label{obs:re-split}
+Let $p\in\{53,113\}$ and $g=\log F_\beta$.
+\begin{enumerate}
+\item Without a polar term, $\mathcal D_0(g)$ first fails to be divisible by~$p$ at $t^{p-2}$, where the Bernoulli number $B_{p-1}$ has $p$ in its denominator.
+\item For $p=53$, we solve the condition for $c$, using the coefficients of $t^n$ for $-1\le n\le109$.
+The condition is affine-linear in~$c$, so it is a system of congruences, which we solve digit by digit; this amounts to an exhaustive search over the residues of~$c$.
+There is exactly one admissible class of~$c$ modulo $p^4$, and it has $v_p(c)=2$.
+For $p=113$, a constant with $v_p(c)=2$ works through degree~$120$.
+\item If $\pi$ is replaced by $p$ or by $2\pi$, no $c$ works.
+If $\pi$ is replaced by $\pi+p^2$, which agrees with~$\pi$ modulo~$p^2$, some $c$ works.
+\item Replacing the shift $\tfrac12$ by~$0$ changes nothing.
+The reason is that $g$ is odd in~$z$, so only odd~$n$ occur; hence the shift is not tested.
+\item Consider $g=\log F$, with $F=1+t$ and with three random series $F\in1+t\Z_p[[t]]$.
+For each of these, exactly one class of~$c$ works.
+For each monomial $g=t^n$ with $2\le n\le61$, some~$c$ works.
+For $g=t$, for $\log F_\beta+t$, and for $\log F_\beta$ with its linear term removed, no~$c$ works.
+\end{enumerate}
+\verified[{computation: reg\_q7\_checks.py, $p=53$ (degree $\le110$; monomials to degree $62$), $p=113$ (degree $\le120$), with REG\_CONTROL for part (5)}]
+\end{observation}
+
+Part~(5) identifies the natural class of inputs: logarithms of integral unit series, rather than integral series.
+The series $\log F_\beta$ is not integral in~$t$, since $\log(1+u)$ has denominators $1/k$.
+The integral series~$t$ fails, while $\log(1+t)$ passes.
+Since the condition is $\Z_p$-linear in~$g$, it separates $\log(1+t\Z_p[[t]])$ from $t\,\Z_p[[t]]$.
+This matches GSWZ, whose local sections are built from logarithms of Pochhammer factors, and the multiplicative form of Dwork's lemma \cite[Lemma~3.4]{GSWZ24}.
+
+Within that class, the outcome does not depend on~$\beta$.
+The valuation $v_p(c)=2$ is typical rather than forced.
+Indeed, $B_{p-1}$ and the coefficient of $t^{p-2}$ in $1/z$ both have valuation $-1$; the latter because the Hasse invariant is a unit.
+But one random~$F$ gave $v_p(c)=3$.
+The computation shows three things.
+The Frobenius normalization matters (part~(3)).
+The inputs must be logarithms of units (part~(5)).
+And the GSWZ shape of the local condition, with one polar term $c/z$, is the right one at split primes.
+The arithmetic content is the constant $c$ itself, which should be compared with an independent computation (Section~\ref{sec:reg-outlook}).
+For comparison, GSWZ's polar coefficients lie in $p^2\mathcal O_{K_p}$ \cite[Thm.~9, (183)]{GSWZ24}.
+
+\begin{conjecture}\label{conj:re-split}
+Let $p$ be a prime of good reduction split in~$K$.
+For every $F\in1+t\Z_p[[t]]$, there is a unique $c=c_p(F)\in p^2\Z_p$ that is a local section at~$p$ for $g=\log F$.
+For $F=F_\beta$, $c_p(F)$ is a $p$-adic elliptic dilogarithm of~$\beta$: a Coleman integral of $\log F_\beta\cdot\omega$, normalized by an Euler factor at~$\p$.
+\end{conjecture}
+
+\plausible{} (the existence in the first sentence; uniqueness is Proposition~\ref{prop:re-unique}; the identification in the second sentence is \speculative)
+
+\begin{proposition}\label{prop:re-unique}
+Let $p$ be a prime of good reduction split in~$K$, and let $g\in\Q_p[[t]]$.
+Then there is at most one local section at~$p$ for~$g$, even among constants $c\in\C_p$.
+\end{proposition}
+
+\begin{proof}
+The difference of two local sections would make a non-zero multiple of $t/z(t)$ bounded, and $t/z(t)$ has poles in the open unit disc.
+
+Suppose that $c$ and $c'$ are local sections for~$g$.
+Then $\mathcal D_c(g)-\mathcal D_{c'}(g)=(c-c')(\pi^{-1}-p)/z$ lies in $p\,t^{-1}\mathcal O_{\C_p}[[t]]$.
+Put $h(t)=t/z(t)\in1+t\,\Q_p[[t]]$ and $a=(c-c')(\pi^{-1}-p)$.
+Then $a\,h$ has bounded coefficients, so if $a\ne0$ the series $h$ converges on the open unit disc of~$\C_p$.
+The formal logarithm $z(t)$ also converges there, because its coefficient of $t^n$ has valuation at least $-v_p(n)$ \accepted[{standard}].
+So $h\,z=t$ holds as an identity of functions on the open unit disc.
+The formal group of $E$ at~$p$ has height one, so it has non-zero $p$-torsion points $P$ in the open unit disc, and $z(P)=0$ at each of them \accepted[{standard}].
+At such a point $h(P)z(P)=0\ne t(P)$, a contradiction.
+Hence $a=0$.
+Since $v_p(\pi)=1$, $\pi^{-1}\ne p$, and therefore $c=c'$.
+\verified[{proof}]
+\end{proof}
+
+The same argument applies at any prime of good reduction and for any Frobenius lift for which the coefficient of $1/z$ in the difference is non-zero, since it uses only the zeros of the formal logarithm.
+It explains part~(2) of Observation~\ref{obs:re-split}, where the computation found exactly one admissible class.
+
+The first sentence of Conjecture~\ref{conj:re-split} should follow from three ingredients, combined with the distribution property of the Volkenborn integral.
+The first is Dwork's lemma \cite[Lemma~3.4]{GSWZ24}.
+The second is the telescoping construction in the alternative proof of \cite[Thm.~1]{GSWZ24}, in the paragraph after the proof via Theorem~10.
+The third is the Kummer and von Staudt congruences for $B_{n+1}(a)/(n+1)$.
+The polar constant is then forced by the first Bernoulli denominator, as in Observation~\ref{obs:re-split}.
+
+\subsection{The polar constant modulo $p^3$}
+GSWZ determine their polar coefficient modulo $p^3$ by Kontsevich's finite polylogarithm $\mathrm{li}_{2,p}(z)=\sum_{k=1}^{p-1}z^k/k^2$ \cite[Prop.~3.2]{GSWZ24}.
+Precisely, for a root of unity $\zeta\ne1$ with $\zeta^p=\zeta$, they show that $p^{-2}D_p(\zeta)\equiv\mathrm{li}_{2,p}(\zeta)/(\zeta-1)\bmod p$.
+The elliptic analogue replaces the finite polylogarithm by a single Taylor coefficient of the input.
+
+\begin{proposition}\label{prop:re-finite}
+Let $p\ge5$ be split in~$K$.
+Let $g\in\Q_p[[t]]$ have $p$-integral coefficients in the formal logarithm~$z$, up to degree $p-2$, and write $\gamma_{p-2}=[z^{p-2}]\,g$.
+If $c$ is a local section at~$p$ for~$g$, then $v_p(c)\ge2$ and
+\[
+c\equiv p^2\,\bar\pi^{-2}\,\gamma_{p-2}\pmod{p^3}.
+\]
+\end{proposition}
+
+\begin{proof}
+The congruence is the condition of Definition~\ref{def:re-local} on the coefficient of $t^{p-2}$.
+At this coefficient, the first Bernoulli denominator meets the first denominator of the formal logarithm.
+
+\emph{The polar term.}
+Write $\omega=\sum_n\omega_nt^n\,dt$.
+Then $z=\sum_{n\ge1}\omega_{n-1}t^n/n$ and $Z=z/t=\sum_{n\ge0}\omega_nt^n/(n+1)$.
+The coefficients of~$Z$ below $t^{p-1}$ are $p$-integral, and $[t^{p-1}]Z=\omega_{p-1}/p$.
+Hence $[t^{p-1}](1/Z)=-\omega_{p-1}/p+(\text{$p$-integral})$.
+Modulo~$p$, $\omega_{p-1}$ is the Hasse invariant, which is congruent to $a_p(E)=\pi+\bar\pi\equiv\bar\pi$ \accepted[{standard}].
+The polar term contributes $c(\pi^{-1}-p)[t^{p-1}](1/Z)$ to the coefficient of $t^{p-2}$.
+Since $\pi^{-1}=\bar\pi/p$, this contribution is $-c\,\bar\pi^2/p^2$, plus $c$ times a term of valuation $\ge-1$.
+
+\emph{The non-polar part.}
+Put $\kappa_n=-B_{n+1}(\tfrac12)\gamma_n/(n+1)$.
+The non-polar part contributes $\sum_n\kappa_n(\pi^n-p)[t^{p-2}]z^n$.
+For $n<p-2$, we have $p-1\nmid n+1$, so $\kappa_n$ is $p$-integral by the von Staudt--Clausen theorem.
+Moreover, $\pi^n-p$ has positive valuation, and the series $z^n$ has $p$-integral coefficients below $t^p$.
+For $n=p-2$, we have $[t^{p-2}]z^{p-2}=1$.
+Moreover, $B_{p-1}(\tfrac12)=(2^{2-p}-1)B_{p-1}$, with $pB_{p-1}\equiv-1$ and $2^{2-p}\equiv2\bmod p$.
+Also $\pi^{p-2}-p\equiv-p\bmod p^2$.
+Hence $\kappa_{p-2}(\pi^{p-2}-p)\equiv\gamma_{p-2}\bmod p$.
+
+\emph{Conclusion.}
+The condition that the coefficient of $t^{p-2}$ lies in $p\Z_p$ therefore reads
+\[
+\gamma_{p-2}-c\,\bar\pi^2/p^2+c\cdot O(p^{-1})\in p\Z_p.
+\]
+If $v_p(c)\le1$, then the term $c\bar\pi^2/p^2$ has negative valuation, and nothing cancels it.
+Hence $v_p(c)\ge2$.
+Writing $c=p^2c'$ gives $c'\equiv\bar\pi^{-2}\gamma_{p-2}\bmod p$.
+\verified[{proof; computation: reg\_q7\_checks.py, $p=53$ and $p=113$, five inputs}]
+\end{proof}
+
+For $\mathbb G_m$, take $\bar\pi=1$, $z=\log q$ and $g=\log(1-\zeta q)$.
+Then $[z^{p-2}]g=-\mathrm{Li}_{3-p}(\zeta)/(p-2)!\equiv\mathrm{li}_{2,p}(\zeta)/(\zeta-1)\bmod p$.
+Hence Proposition~\ref{prop:re-finite} becomes \cite[Prop.~3.2]{GSWZ24} for $\zeta^p=\zeta$.
+The same pipeline, run on $\mathbb G_m$, recovers $c\equiv p^2\,\mathrm{li}_{2,p}(\zeta)/(\zeta-1)\bmod p^3$, for $p\in\{13,29,53\}$ and three roots of unity each \verified[{computation: reg\_q7\_checks.py with REG\_GM}].
+
+More is true on $\mathbb G_m$.
+There, the polar constant produced by the pipeline is GSWZ's polar coefficient itself: $c=D_p(\zeta)=\mathrm{Li}_2(\zeta)$, Coleman's dilogarithm with $\log\zeta=0$.
+This holds to the full precision to which $c$ is determined: modulo $13^6$ for $p=13$, and modulo $29^4$ for $p=29$, for three roots of unity $\zeta\in\mu_{p-1}$ each.
+Here $D_p(\zeta)=p^2\,\mathrm{Li}_2^{(p)}(\zeta)/(p^2-1)$, where $\mathrm{Li}_2^{(p)}(\zeta)=\sum_{p\nmid n}\zeta^n n^{-2}$ is computed as a $p$-adic integral \verified[{computation: reg\_gm\_dilog.py, $p\in\{13,29\}$}].
+This supports the second sentence of Conjecture~\ref{conj:re-split}.
+On $\mathbb G_m$, the condition of Definition~\ref{def:re-local} singles out exactly the $p$-adic dilogarithm.
+
+For $g=\log F_\beta$, the coefficient $(p-2)!\,\gamma_{p-2}$ is the $(p-2)$-nd derivative of $\log F_\beta$ at the origin.
+This derivative is an Eisenstein--Kronecker number of the torsion divisor~$\beta$.
+Hence Proposition~\ref{prop:re-finite} identifies the polar constant modulo $p^3$ with an elliptic finite dilogarithm of~$\beta$, the analogue of GSWZ's $\mathrm{li}_{2,p}$ \plausible{} (the identification of these derivatives with Eisenstein--Kronecker numbers is standard; the normalization is not checked here).
+
+\subsection{Inert primes}
+Let $p$ be inert in~$K$.
+Then $E$ has supersingular reduction at~$p$, and the formal group has height two.
+The Frobenius lift at $p\OK$ is $[\pm p]$, of degree~$p^2$, acting as $z\mapsto\pm pz$.
+The analogue of Definition~\ref{def:re-local} replaces $\pi$ by $\pm p$, and the factor~$p$ by~$p^2$.
+
+\begin{observation}[inert primes]\label{obs:re-inert}
+Let $p=5$ (degree $\le60$) or $p=13$ (degree $\le180$), and take either sign of the Frobenius lift.
+At $p=5$, take as input $g=\log(1+t)$, or $g=\log F$ for random $F\in1+t\Z_p[[t]]$ (two seeds), or $g=t^3$; at $p=13$, take $g=t+2t^3+t^4$.
+Solving the affine-linear congruences for $c$ shows that no $c$ makes the inert analogue of $\mathcal D_c(g)$ divisible by~$p$.
+For the input $g=t+2t^3+t^4$, at both primes the first coefficient that no choice of $c$ repairs is in degree $p^2-p-1$ (degree $19$ at $p=5$, degree $155$ at $p=13$); below that degree the congruences are solvable.
+\verified[{computation: reg\_q7\_checks.py with REG\_INERT and REG\_INERT\_INPUT}]
+\end{observation}
+
+The degree $p^2-p-1$ at which the failure starts has a simple source.
+The coefficients of the Euler--Maclaurin series are $-B_{n+1}(\tfrac12)/(n+1)$ times those of~$g$.
+By the theorem of von Staudt and Clausen, $p$ divides the denominator of $B_m$ exactly when $(p-1)\mid m$, and then exactly once; at odd $p$ the same holds for $B_m(\tfrac12)=(2^{1-m}-1)B_m$, up to a factor that can only raise the valuation \accepted[{standard}].
+Dividing by $m$ adds $v_p(m)$.
+So $B_m(\tfrac12)/m$ has valuation at least $-1$ for $m<p(p-1)$, and exactly $-2$ at $m=p(p-1)$, which is $n=p^2-p-1$ \verified[{proof; computation: reg\_inert\_bernoulli.py, $p\in\{5,7,11,13\}$}].
+At a split prime the same denominators occur, and the single polar term $c/z$ suffices (Observation~\ref{obs:re-split}).
+At an inert prime it does not, and the first coefficient it cannot repair is the first one with $p^2$ in its denominator.
+This is consistent with the expectation that the Volkenborn integral over $\Z_p$ is the wrong one at inert primes (Section~\ref{sec:reg-outlook}): a correction has to act on exactly the degrees $n$ with $p(p-1)\mid n+1$ \plausible.
+
+The prime $3$ is excluded, as in GSWZ, who assume $p>3$.
+The inputs include logarithms of integral unit series, the class that works at split primes (Observation~\ref{obs:re-split}(5)).
+The choice of the Frobenius lift $[\pm p]$, of norm $p^2$, follows the convention that the Frobenius lift at~$\p$ has degree $\Nm\p$.
+
+The failure is a failure in the formal parameter~$t$.
+The picture changes in the rescaled coordinate $z=\varpi z'$, with $v_p(\varpi)=1/(p^2-1)$.
+This is the natural coordinate at an inert prime, for the following reason.
+The formal group has height two.
+Hence $[p](t)$ is $p\,t$ plus higher terms, with a unit coefficient at $t^{p^2}$.
+Its Newton polygon shows that the nonzero $p$-torsion points have $t$-coordinates of valuation exactly $1/(p^2-1)$.
+The rescaling measures the formal logarithm on that scale.
+For $p=5$ and the inputs above, the coefficients of the Dwork expression in~$z'$ have valuation at least $5/8$.
+The minimum occurs periodically, at the degrees $n\equiv15\bmod24$, where $B_{n+1}$ has $p$ in its denominator.
+For $g=t^3$, the coefficients have valuation at least $9/8$ \verified[{computation: reg\_q7\_checks.py with REG\_INERT, degree $\le100$}].
+Thus, in the rescaled coordinate, the defect is bounded and periodic, instead of growing with the degree.
+This is the behaviour that a single additional polar correction term could repair \speculative.
+
+Observation~\ref{obs:re-inert} parallels a classical phenomenon.
+Mazur and Tate construct a canonical $p$-adic sigma function when $E$ has ordinary reduction at~$p$, that is, at primes split in~$K$.
+No canonical choice exists at supersingular primes \cite{MT91} \reported[{MT91, introduction; not re-read here}].
+At inert primes, the polar part must be richer than $c/z$.
+A height-two formal group has a two-dimensional Dieudonné module.
+The natural candidates are polar terms built from the two Frobenius eigenlines, for example couplings of degree $p+1$ in a Lubin--Tate coordinate of $\Q_{p^2}$ \speculative.

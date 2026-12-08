@@ -1,0 +1,65 @@
+% Theta Chains. Section 7: the elliptic Habiro ring.
+\section{What the elliptic Habiro ring sees}\label{sec:tc-habiro}
+
+\subsection{The theta module}
+Let $E$ be a CM elliptic curve of Shimura type \cite[Definition~6.1]{EH-Construction}, an elliptic curve with complex multiplication by~$\OK$ over the ring $S_H=\mathcal O_H[1/N]$, where $H$ is the Hilbert class field of~$K$ and $N$ is divisible by the primes of bad reduction.
+For $n\ge1$ let $D_n=\sum_{k\le n}E[k]$, the sum of the subgroup schemes $E[k]$ as relative effective Cartier divisors; it is a finite flat scheme over~$S_H$, and $D_n$ is a closed subscheme of $D_{n+1}$.
+The elliptic Habiro ring is $\mathcal H_E=\lim_n\mathcal O(D_n)$ \cite[Definition~7.1]{EH-Construction}.
+Let $O$ be the zero section of~$E$.
+The theta module $M_m=\lim_n\Gamma\bigl(D_n,\mathcal O_E(2mO)|_{D_n}\bigr)$ is a module over $\mathcal H_E$, with operations induced by the Frobenius lifts; for each non-zero $\alpha\in\OK$ these operations involve the rational function $g_{[\alpha]}$ on~$E$ with divisor $2E[\alpha]-2N(\alpha)O$ \cite[Lemma~8.4 and Theorem~8.5]{EH-Construction}.
+Over~$\C$ the module is trivialized by the Hermitian theta function: the section~$1$ of $\mathcal O_E(2mO)$ corresponds to $\theta_\Lambda^{-2m}$, and the Frobenius lifts act through the functions $g_{[\alpha]}$ \cite[Theorem~8.8]{EH-Construction}.
+
+The results of Sections~\ref{sec:tc-split} and~\ref{sec:tc-inert-one} describe $\theta_\Lambda^2$ near the origin at each prime.
+\begin{enumerate}
+\item At a split prime, $\hat\theta_\Lambda(T)^2/T^2$ is an integral unit series (Theorem~\ref{thm:tc-BK}).
+So $\theta_\Lambda^2$ is a candidate for a generator of $M_1$ on the formal neighbourhood of the origin.
+On the running curve at $p=11$, it is also compatible with the expansion at a point $P$ of order~$11$ in the same residue disc.
+Here $\pi_{11}=2-\sqrt{-7}$ generates a prime above~$11$, and $P$ is a non-zero point of $E[\pi_{11}]$.
+For points $Q,R$ of~$E$, let $\mathrm{slope}(Q,R)$ be the slope of the line through $Q$ and~$R$ (the tangent if $Q=R$).
+The $11$-adic value at $T(P)$ of the logarithmic derivative $\hat\theta_\Lambda'/\hat\theta_\Lambda$, taken with respect to~$z$, agrees with the algebraic number $-\frac1{11}\sum_{k=1}^{9}\mathrm{slope}(kP,P)$, which is the value at $P$ of the non-holomorphic Eisenstein function $\zeta_\Lambda(z)-\eta_\Lambda(z)$; the difference has $11$-adic valuation at least $14.3$, while each side has valuation $-1/10$ \verified[{computation: tc\_glue\_p11.py, series degree $150$, precision $11^{50}$}].
+So the re-expansion of $\theta_\Lambda^2$ at~$P$ needs no exponential correction.
+This test does not distinguish normalizations: $\theta_c$ and $\theta_\Lambda$ differ by $\exp(-(c-c(\Lambda))z^2/2)$, and the $11$-adic formal logarithm vanishes at~$P$.
+\item At an inert prime no normalization is integral (Theorem~\ref{thm:tc-BKY}).
+The Lean normal form~\eqref{eq:tc-normal} isolates the defect as the factor $\exp(c_\varpi\Xi)$.
+\end{enumerate}
+
+At an inert prime, moreover, the expansion of the theta function at the origin does not reach the $p$-torsion points, in contrast with the split case.
+
+\begin{proposition}\label{prop:tc-torsion-reach}
+Let $p$ be an odd prime at which $E$ has good supersingular reduction, and let $c$ be $p$-integral.
+Every non-zero point $P\in E[p]$ in the residue disc of the origin has $v(T(P))=\frac1{p^2-1}$, while the series $\hat\theta_c(T)$ converges exactly on the disc $v(T)>\frac p{p^2-1}$.
+In particular $\hat\theta_c$ does not converge at any non-zero point of $E[p]$.
+\end{proposition}
+
+\begin{proof}
+The multiplication-by-$p$ series of a formal group of height two has the form $[p](T)=pT+\cdots$ with $[p](T)\equiv h(T^{p^2})$ modulo~$p$, where $h'(0)$ is a unit.
+Its Newton polygon is therefore a single segment from $(1,1)$ to $(p^2,0)$, so its $p^2-1$ non-zero roots have valuation $\frac1{p^2-1}$ \accepted[{standard}].
+The radius of convergence is Theorem~\ref{thm:tc-BKY}.
+Since $\frac p{p^2-1}>\frac1{p^2-1}$, the points of $E[p]$ lie outside the disc of convergence.
+\verified[{proof}]
+\end{proof}
+
+At a split prime the formal group has height one, $\hat\theta_\Lambda$ converges on the whole open unit disc, and the points of $E[p^\infty]$ in the residue disc of the origin lie inside it; that is what makes the computation at $p=11$ above possible.
+At an inert prime, by Proposition~\ref{prop:tc-torsion-reach}, an integral structure on the theta module near the points of $E[p]$ cannot be obtained by re-expanding $\theta_\Lambda$ from the origin.
+It would have to come from elsewhere, for instance from the algebraic structure of the theta module through the rational functions $g_{[\alpha]}$ \plausible.
+The Lean argument does not need such a structure: it uses only jets at the origin.
+
+
+
+\begin{question}\label{q:tc-inert}
+At an inert prime~$p$, is there an integral structure on the theta module over the formal neighbourhood of the origin whose local generators, restricted to the disc of convergence of $\hat\theta_\Lambda$, have the shape of the Lean normal form: $W\exp(c_\varpi\Xi)$ in the coordinate $\varpi z$, with $W$ integral and $\Xi$ an integral series that is, modulo~$p$, a combination of Frobenius-twisted Hermitian forms?
+\end{question}
+
+The same question can be asked on the CM abelian varieties $A$ of Section~\ref{sec:tc-frames}, whose Habiro rings are defined by \cite[Definition~11.1]{EH-Construction}.
+An affirmative answer would make the frame products sections of an integral theta module on~$A$, and the hypothesis (B) of Section~\ref{sec:tc-B} a statement about its generators.
+
+\subsection{The regulator construction}
+The same obstruction appears in the companion paper \cite{EH-Regulator}.
+There, local sections of line bundles over $\mathcal H_E$ are built from an Euler--Maclaurin series in the formal logarithm, corrected by a polar term $c/z$, as in the construction of Garoufalidis, Scholze, Wheeler and Zagier \cite{GSWZ24}.
+This works at split primes and fails at the inert primes tested ($p=5$ and $p=13$), for every~$c$ \cite[Observation~3.7]{EH-Regulator}; the first failure is in degree $p^2-p-1$, the first degree in which the Euler--Maclaurin coefficients have $p^2$ in their denominator \cite[remark after Observation~3.7]{EH-Regulator}.
+Theorem~\ref{thm:tc-BKY} and the normal form~\eqref{eq:tc-normal} suggest why.
+At an inert prime the formal group has height two, and the Frobenius lift is $[\pm p]$, of degree~$p^2$.
+A correction must be written in the rescaled coordinate $\varpi z$, and it must involve the Frobenius-semilinear term $c_\varpi\Xi$ of degree $p+1$, as the theta function itself does.
+A test with polar term $c/z$ and additional monomials $z^k$ with coefficients in~$\Z_p$, for small sets of exponents~$k$ including $p+1$, finds no solution at $p=5$ through degree~$60$ or at $p=13$ through degree~$180$; for the input $t+2t^3+t^4$, the obstruction first appears in degree $p^2-p-1$ at both primes \verified[{computation: reg\_q7\_checks.py with REG\_INERT, solver solve\_affine}].
+Such monomials cannot model the semilinear coupling $x^p\cdot x$, which needs coefficients in $\Z_{p^2}$ and the Frobenius of~$\Q_{p^2}$.
+So Question~\ref{q:tc-inert}, in the setting of \cite[Conjecture~4.1]{EH-Regulator}, asks whether the inert-prime local sections of the regulator line bundles also have the shape of the Lean normal form.

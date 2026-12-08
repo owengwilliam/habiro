@@ -1,0 +1,171 @@
+This section proves the local maximality theorem on which everything else rests.
+It is Borger and de~Smit's \cite[Prop.~11.9]{BdS18}, which transfers their cyclotomic lemma \cite[Lemma~3.1]{BdS08} to Lubin--Tate torsion.
+We state it for power series rather than polynomials, and with coefficients twisted by Frobenius.
+This is the form needed for class number greater than one (Section~\ref{sec:general}).
+The proof is the same fibre-product and valuation argument.
+
+\subsection{Setting}
+
+Let $\Oq$ be a complete discrete valuation ring of characteristic zero, finite over~$\Z_p$, with uniformizer~$\pi$ and residue field~$\mathbb F_q$.
+Let $F$ be a finite unramified extension of the fraction field of~$\Oq$.
+Let $A$ be its ring of integers, with residue field~$k$.
+Let $\phi:A\to A$ be the $\Oq$-algebra automorphism that lifts $x\mapsto x^q$ on~$k$.
+For a power series $f=\sum a_iT^i\in A[[T]]$, write $f^\phi=\sum\phi(a_i)T^i$.
+
+\begin{definition}\label{def:LT}
+A \emph{Lubin--Tate series} over $(A,\phi)$ is a power series $e\in A[[T]]$ with two properties:
+$e\equiv cT\bmod T^2$ for some $c\in A$ with $v_\pi(c)=1$; and $e\equiv T^q\bmod\pi A[[T]]$.
+Its \emph{twisted iterates} are defined by $e_0=T$ and $e_{s+1}=e^{\phi^s}\circ e_s$.
+Thus $e_1=e$, $e_2=e^\phi\circ e$, and so on.
+Write $e=T\,u(T)$, and, for $s\ge0$, put $\Phi_{s+1}=u^{\phi^s}(e_s)$.
+\end{definition}
+
+If $e$ has coefficients in~$\Oq$, then $e_s=e^{\circ s}$ is the ordinary iterate.
+This is the case for a CM curve over a field of class number one (Section~\ref{sec:one}).
+
+\begin{lemma}\label{lem:LTiterates}
+Let $e$ be a Lubin--Tate series, and let $s\ge0$.
+\begin{enumerate}
+\item\label{li:wp} We have $e_s\equiv c\,c^\phi\cdots c^{\phi^{s-1}}T\bmod T^2$ and $e_s\equiv T^{q^s}\bmod\pi$.
+Hence $e_s$ is a unit of $A[[T]]$ times a distinguished polynomial of degree~$q^s$, and $B_s=A[[T]]/(e_s)$ is free of rank $q^s$ over~$A$.
+\item\label{li:psi} The map $\psi(f)=f^\phi\circ e$ is a ring endomorphism of $A[[T]]$.
+It satisfies $\psi(e_s)=e_{s+1}$, which is divisible by~$e_s$; hence $\psi$ induces an endomorphism of~$B_s$.
+Moreover, $\psi(f)\equiv f^q\bmod\pi$ for $f\in A[[T]]$.
+\item\label{li:split} We have $e_{s+1}=e_s\Phi_{s+1}$, and $\Phi_{s+1}$ is a unit times an Eisenstein polynomial of degree $q^s(q-1)$ over~$A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All three parts follow from the two congruences that define~$e$, by Weierstrass preparation.
+
+\eqref{li:wp}
+By induction, $e_{s+1}=e^{\phi^s}(e_s)\equiv c^{\phi^s}e_s$ modulo $e_s^2$.
+Since $e^{\phi^s}\equiv T^q\bmod\pi$, also $e_{s+1}\equiv(e_s)^q\equiv T^{q^{s+1}}$ modulo~$\pi$.
+A power series whose reduction modulo~$\pi$ has order exactly~$d$ is a unit times a distinguished polynomial of degree~$d$, and the quotient by it is free of rank~$d$ \accepted[{standard: Weierstrass preparation and division over a complete discrete valuation ring}].
+
+\eqref{li:psi}
+Substitution of $e$, which has no constant term, is a continuous ring endomorphism, and so is $f\mapsto f^\phi$.
+We have $\psi(e_s)=e_s^\phi\circ e=e^{\phi^s}\circ\cdots\circ e^{\phi}\circ e=e_{s+1}$.
+Since $e^{\phi^s}$ has no constant term, $e_{s+1}=e^{\phi^s}\circ e_s$ is divisible by~$e_s$.
+For the congruence, $f^\phi(e(T))\equiv f^\phi(T^q)\bmod\pi$.
+Moreover $f^\phi(T^q)\equiv f(T)^q\bmod\pi$, because $\phi(a)\equiv a^q\bmod\pi$ and the $q$-power map is a ring endomorphism of $A[[T]]/\pi$.
+
+\eqref{li:split}
+We have $e_{s+1}=e^{\phi^s}(e_s)=e_s\cdot u^{\phi^s}(e_s)$.
+Modulo~$\pi$, $u\equiv T^{q-1}$, so $\Phi_{s+1}\equiv T^{q^s(q-1)}$.
+Moreover $\Phi_{s+1}(0)=u^{\phi^s}(0)=c^{\phi^s}$ has valuation~$1$.
+By Weierstrass preparation, $\Phi_{s+1}$ is a unit times a distinguished polynomial of degree $q^s(q-1)$ whose constant term has valuation~$1$, that is, an Eisenstein polynomial.
+\verified[{proof}]
+\end{proof}
+
+Let $E_s=F\otimes_AB_s$, with the endomorphism induced by~$\psi$.
+Since $\Oq$ has the single maximal ideal $\pi\Oq$, a $\Lambda_\pi$-order over~$\Oq$ in~$E_s$ (Definition~\ref{def:order}) is a subring with three properties: it is finite over~$\Oq$; it is stable under~$\psi$; and $\psi(b)\equiv b^q\bmod\pi B$ on it.
+
+\begin{theorem}\label{thm:A}
+Let $e$ be a Lubin--Tate series over $(A,\phi)$, and let $s\ge0$.
+Then $B_s=A[[T]]/(e_s)$ is the maximal $\Lambda_\pi$-order over~$\Oq$ in~$E_s$.
+\end{theorem}
+
+\begin{proof}
+The proof is by induction on~$s$.
+The induction step writes $B_{s+1}$ as a fibre product of~$B_s$ and the ring of integers of a totally ramified extension.
+It then shows that a $\Lambda_\pi$-order satisfies the gluing condition.
+The tool is a valuation estimate whose only fixed point is the valuation of a primitive $\pi$-torsion point.
+
+By Lemma~\ref{lem:LTiterates}\eqref{li:wp},\eqref{li:psi}, $B_s$ is a $\Lambda_\pi$-order.
+For $s=0$, we have $E_0=F$, and every $\Lambda_\pi$-order is integral over~$\Oq$, hence contained in~$A$.
+
+Assume the theorem for~$s$.
+Let $\Phi=\Phi_{s+1}$, and let $\lambda$ be a root of~$\Phi$ in an algebraic closure of~$F$.
+By Lemma~\ref{lem:LTiterates}\eqref{li:split}, $A[[T]]/(\Phi)=A[\lambda]$ is the ring of integers of the totally ramified extension $L=F(\lambda)$ of degree $q^s(q-1)$, with uniformizer~$\lambda$ \accepted[{standard: Eisenstein polynomials}].
+Normalize the valuation~$v_L$ of~$L$ by $v_L(\pi)=1$, so that $v_L(\lambda)=1/(q^s(q-1))$.
+Put $\varpi=e_s(\lambda)$.
+Then $u^{\phi^s}(\varpi)=\Phi(\lambda)=0$, so $\varpi$ is a root of $u^{\phi^s}$.
+That series is a unit times an Eisenstein polynomial of degree $q-1$.
+Hence $v_L(\varpi)=1/(q-1)$.
+
+\emph{The fibre product.}
+Let $R=A[[T]]$, $I=(e_s)$ and $J=(\Phi)$.
+Modulo~$e_s$, we have $\Phi=u^{\phi^s}(e_s)\equiv u^{\phi^s}(0)=c^{\phi^s}$, which is $\pi$ times a unit.
+Hence $I+J=(e_s,\pi)$.
+The ideal~$J$ is prime, since $R/J=A[\lambda]$ is a domain.
+Moreover, $\Phi$ does not divide~$e_s$, since $e_s(\lambda)=\varpi\ne0$.
+Hence $I\cap J=IJ=(e_{s+1})$.
+The identity $R/(I\cap J)=R/I\times_{R/(I+J)}R/J$ gives
+\[
+B_{s+1}=A[\lambda]\times_{A[\lambda]/(\varpi)}B_s.
+\]
+Here $B_{s+1}\to A[\lambda]$ sends $T$ to~$\lambda$, the map $B_{s+1}\to B_s$ is the quotient map, and $A[\lambda]/(\varpi)=R/(e_s,\Phi)=B_s/\pi B_s$.
+After tensoring with~$F$, the fibre product becomes the product $E_{s+1}=L\times E_s$.
+
+\emph{The operator on the factors.}
+Let $h\in E_{s+1}$, with image $(b,f)\in L\times E_s$.
+The image of $\psi(h)=h^\phi\circ e$ in~$L$ is $h^\phi(e(\lambda))$.
+By Lemma~\ref{lem:LTiterates}\eqref{li:psi}, $e_s^\phi(e(\lambda))=e_{s+1}(\lambda)=0$.
+Moreover, $h^\phi$ is determined by~$f$ modulo $e_s^\phi$.
+Hence this value depends only on~$f$, and we write it $f^\phi(e(\lambda))$.
+Thus $\psi(b,f)=\big(f^\phi(e(\lambda)),\psi(f)\big)$.
+In particular, the projection $E_{s+1}\to E_s$ is $\psi$-equivariant.
+
+\emph{Reduction to a congruence.}
+Let $B$ be a $\Lambda_\pi$-order in~$E_{s+1}$.
+The projection to $E_s$ is an equivariant ring map, so the image of $B$ in~$E_s$ is a $\Lambda_\pi$-order.
+By induction, it lies in~$B_s$.
+The image of $B$ in~$L$ is finite over~$\Oq$, hence integral, hence contained in~$A[\lambda]$.
+By the fibre product, it suffices to show the following: for $(b,f)\in B$, the elements~$b$ and $f(\lambda)$ agree modulo~$\varpi$.
+For $f\in B_s$, choose a lift $f_0\in A[[T]]$.
+The value $f_0(\lambda)$ is well defined modulo $e_s(\lambda)A[\lambda]=\varpi A[\lambda]$.
+Hence the number $\min\big(v_L(b-f_0(\lambda)),\,1/(q-1)\big)$ does not depend on the lift.
+Let $a$ be the infimum of this number over all $(b,f)\in B$.
+The values of $v_L$ on $A[\lambda]$ lie in $\frac{1}{q^s(q-1)}\Z_{\ge0}\cup\{\infty\}$.
+Hence the infimum is attained, and $0\le a\le1/(q-1)$.
+Moreover, $v_L(b-f_0(\lambda))\ge a$ for every $(b,f)\in B$ and every lift~$f_0$.
+
+\emph{The estimate.}
+Let $(b,f)\in B$, with lift~$f_0$.
+Since $B$ is a $\Lambda_\pi$-order, $(b,f)^q-\psi(b,f)=\pi(c',g)$ for some $(c',g)\in B$.
+Explicitly,
+\[
+b^q-f_0^\phi(e(\lambda))=\pi c',\qquad f^q-\psi(f)=\pi g.
+\]
+In $A[[T]]$, the series $f_0^q-f_0^\phi\circ e$ is divisible by~$\pi$ (Lemma~\ref{lem:LTiterates}\eqref{li:psi}).
+Put $g_0=(f_0^q-f_0^\phi\circ e)/\pi$.
+Its image in $B_s$ satisfies $\pi g_0=\pi g$, and $B_s$ is torsion-free.
+Hence $g_0$ is a lift of~$g$.
+Applying the definition of~$a$ to $(c',g)$, with the lift~$g_0$, gives $v_L(c'-g_0(\lambda))\ge a$.
+Evaluating the definition of $g_0$ at~$\lambda$ gives $f_0(\lambda)^q-f_0^\phi(e(\lambda))=\pi g_0(\lambda)$.
+Subtracting this from the first displayed equation, we get
+\[
+b^q-f_0(\lambda)^q=\pi\big(c'-g_0(\lambda)\big),\qquad\text{so}\qquad v_L\big(b^q-f_0(\lambda)^q\big)\ge1+a.
+\]
+In $\Z[X,Y]$, the polynomial $(X-Y)^q-(X^q-Y^q)$ is divisible by~$p$, since it vanishes modulo~$p$.
+It is also divisible by $X-Y$, since it vanishes at $X=Y$.
+Hence it is divisible by $p(X-Y)$.
+Take $X=b$ and $Y=f_0(\lambda)$, and recall that $v_L(p)\ge1$.
+This gives $v_L\big((b-f_0(\lambda))^q-(b^q-f_0(\lambda)^q)\big)\ge1+a$.
+Hence $v_L\big((b-f_0(\lambda))^q\big)\ge1+a$, and $v_L(b-f_0(\lambda))\ge(1+a)/q$.
+Therefore $\min\big((1+a)/q,\,1/(q-1)\big)\le a$.
+If $a<1/(q-1)$, then $(1+a)/q>a$, which is a contradiction.
+Hence $a=1/(q-1)=v_L(\varpi)$.
+So $\varpi$ divides $b-f_0(\lambda)$ for every $(b,f)\in B$, and $B\subseteq B_{s+1}$.
+\verified[{proof; the argument of {\cite[Lemma~3.1]{BdS08}} and {\cite[Prop.~11.9]{BdS18}}}]
+\end{proof}
+
+\begin{remark}\label{rem:bdscoord}
+Borger and de~Smit state \cite[Prop.~11.9]{BdS18} with a Lubin--Tate \emph{polynomial} $h$.
+They identify $\mathcal O(E[\p^r])$ with $R[z]/(h^{\circ r})$.
+For a CM curve, the multiplication series $[\pi]$ in a given coordinate is a power series.
+Passing to a coordinate in which it becomes a polynomial requires the Frobenius-twisted Lubin--Tate lemma.
+That lemma says: if $f$ and $h$ are Lubin--Tate series over $(A,\phi)$ with the same leading coefficient, then there is a series $\vartheta\equiv T\bmod T^2$ with $f\circ\vartheta=\vartheta^\phi\circ h$ \accepted[{standard: Lubin--Tate; the twisted form is the one used for formal groups over unramified extensions}].
+In the new coordinate $z$, with $T=\vartheta(z)$, one checks that $\psi(z)=h(z)$.
+Theorem~\ref{thm:A} avoids the coordinate change, since its proof uses only the two congruences of Definition~\ref{def:LT}.
+\end{remark}
+
+\begin{example}\label{ex:Arunning}
+Take the curve~$E$ of Example~\ref{ex:running} and the prime $\p=\omega\OK$ of norm~$2$.
+The completion is $\Oq=\Z_2$, with $\omega$ mapped to a uniformizer of~$\Z_2$.
+The formal group of~$E$ over $\Z_2$ has height one.
+The series $e=[\pi_\p]$ in the coordinate $T=-x/y$ is a Lubin--Tate series with $q=2$.
+Theorem~\ref{thm:A} says that $\Z_2[[T]]/([\pi_\p^s](T))=\Z_2\otimes\mathcal O(E[\p^s])$ is the maximal $\Lambda_\p$-order in its generic fibre.
+That generic fibre is a product of the fields $\Q_2(E[\p^j])$ for $j\le s$; for $j\ge1$, the field $\Q_2(E[\p^j])$ has degree $2^{j-1}$.
+\end{example}

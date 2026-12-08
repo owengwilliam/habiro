@@ -1,0 +1,166 @@
+Fix a CM curve $E$ over $S$.
+The polynomial $(q;q)_n$ decomposes into cyclotomic polynomials.
+In the same way, the factorial divisors decompose into pieces indexed by ideals of~$\OK$.
+This section describes how these pieces meet at the primes of~$S$.
+
+For a nonzero ideal $\mathfrak d=\delta\OK$ of $\OK$, we write $E[\mathfrak d]=E[\delta]$, which does not depend on the generator.
+We also write $\varphi(\mathfrak d)=\#(\OK/\mathfrak d)^\times$.
+
+\begin{definition}\label{def:cyclo}
+Let $\mathfrak d$ be a nonzero ideal of~$\OK$.
+The \emph{elliptic cyclotomic divisor} is the divisor
+\[
+\Phi_{\mathfrak d}=\sum_{\mathfrak e\mid\mathfrak d}\mu(\mathfrak d/\mathfrak e)\,E[\mathfrak e]
+\]
+on $E$, where $\mu$ is the M\"obius function on the nonzero ideals of~$\OK$.
+\end{definition}
+
+For $\Gm$ over $\Z$, the same definition gives the divisor of the cyclotomic polynomial $\Phi_m(q)$.
+
+\begin{lemma}\label{lem:cyclo}
+\verified[{proof}]
+\uses{lem:cyclo}{def:cyclo,facts}
+The divisor $\Phi_{\mathfrak d}$ is a relative effective Cartier divisor on~$E$.
+It is finite and flat over $S$ of degree $\varphi(\mathfrak d)$.
+Its generic fibre is the reduced subscheme of $E\otimes K$ whose geometric points are the torsion points with annihilator exactly~$\mathfrak d$.
+Moreover, $E[\mathfrak d]=\sum_{\mathfrak e\mid\mathfrak d}\Phi_{\mathfrak e}$.
+\end{lemma}
+
+\begin{proof}
+We compute the generic fibre by M\"obius inversion.
+Then we use the fact that none of the divisors involved has a component in a fibre.
+
+The last formula is M\"obius inversion of the definition.
+Over $K$, each $E[\mathfrak e]$ is \'etale.
+Hence it is the reduced subscheme whose geometric points are the torsion points with annihilator dividing~$\mathfrak e$.
+Group these points by their exact annihilator, and invert.
+This shows that the generic fibre of $\Phi_{\mathfrak d}$ is the reduced subscheme of points with annihilator exactly~$\mathfrak d$, each with multiplicity one.
+Since $E[\mathfrak d](\overline K)$ is free of rank one over $\OK/\mathfrak d$, these points are its generators, and there are $\varphi(\mathfrak d)$ of them.
+
+The scheme $E$ is regular of dimension two, so Weil and Cartier divisors agree.
+Each $E[\mathfrak e]$ is finite and flat over $S$ (Facts~\ref{facts}\eqref{f:divisor}).
+Hence, as a Weil divisor, it has no component contained in a fibre, and neither does any integral combination of such divisors.
+A Weil divisor without such components is determined by its generic fibre.
+More precisely, it is the sum, with the same multiplicities, of the closures of the closed points of its generic fibre.
+For $\Phi_{\mathfrak d}$ all these multiplicities are~$1$.
+Hence $\Phi_{\mathfrak d}$ is effective, and it equals the closure of its generic fibre.
+This closure is integral on each component and dominates~$S$.
+Hence it is flat over the Dedekind scheme~$S$.
+It is proper over $S$ with finite fibres, since no component lies in a fibre, and hence it is finite.
+\end{proof}
+
+To compare special fibres, we use one more standard fact.
+
+\begin{facts}\label{facts2}
+\accepted[standard]
+Let $\mathcal O$ be a complete discrete valuation ring whose fraction field $F$ has characteristic zero.
+Let $Z$ be finite and flat over $\mathcal O$, with \'etale generic fibre.
+Let $\bar k$ be an algebraic closure of the residue field, and let $z$ be a geometric point of the special fibre.
+Then the length of the local ring of $Z\otimes\bar k$ at $z$ equals the number of geometric points of $Z\otimes F$ whose reduction is~$z$.
+\end{facts}
+
+\begin{proposition}[special fibres]\label{prop:specialfibre}
+\verified[{proof; computation: \textit{p1\_checks.py}, N1, H2}]
+\uses{prop:specialfibre}{lem:cyclo,lem:torsion,facts2}
+Let $\p$ be a maximal ideal of $S$.
+Write $\mathfrak d=\p^a\mathfrak d_0$ with $\mathfrak d_0$ prime to~$\p$.
+\begin{enumerate}
+\item\label{s:etale}
+The divisor $\Phi_{\mathfrak d_0}$ is finite \'etale over the local ring of $S$ at~$\p$.
+Its special fibre $\Phi_{\mathfrak d_0}\otimes\Fp$ is reduced and nonempty.
+\item\label{s:mult}
+As zero-cycles on $E\otimes\Fp$,
+\[
+[\Phi_{\mathfrak d}\otimes\Fp]=\varphi(\p^a)\,[\Phi_{\mathfrak d_0}\otimes\Fp].
+\]
+\item\label{s:disjoint}
+Let $\mathfrak d_0'\ne\mathfrak d_0$ be another ideal prime to~$\p$.
+Then $\Phi_{\mathfrak d_0}\otimes\Fp$ and $\Phi_{\mathfrak d_0'}\otimes\Fp$ are disjoint.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All three parts reduce to Lemma~\ref{lem:torsion}.
+The two inputs are that torsion prime to $\p$ is \'etale at $\p$, and that $\p$-power torsion reduces to the origin.
+
+\eqref{s:etale}
+Let $\delta_0$ generate $\mathfrak d_0$, so that $\delta_0\notin\p$.
+By Lemma~\ref{lem:cyclo}, $\Phi_{\mathfrak d_0}\le E[\delta_0]$.
+By Lemma~\ref{lem:torsion}\eqref{l:etale}, $E[\delta_0]$ is finite \'etale over the local ring at~$\p$.
+Over a discrete valuation ring, each connected component of a finite \'etale scheme is integral and is the closure of its generic fibre.
+The divisor $\Phi_{\mathfrak d_0}$ is the closure of its generic fibre (proof of Lemma~\ref{lem:cyclo}).
+That generic fibre is a union of connected components of the generic fibre of $E[\delta_0]$.
+Hence $\Phi_{\mathfrak d_0}$ is a union of connected components of $E[\delta_0]$.
+It follows that $\Phi_{\mathfrak d_0}$ is finite \'etale, with reduced special fibre.
+It is nonempty because its degree $\varphi(\mathfrak d_0)$ is positive.
+
+\eqref{s:mult}
+Let $P$ be a geometric point of the generic fibre of $\Phi_{\mathfrak d}$.
+Its annihilator is $\mathfrak d=\p^a\mathfrak d_0$.
+By the Chinese remainder theorem, $P=P_0+R$ uniquely, with $\Ann(P_0)=\mathfrak d_0$ and $\Ann(R)=\p^a$.
+By Lemma~\ref{lem:torsion}\eqref{l:kernel}, $R$ reduces to the origin, so $P$ reduces to the reduction of~$P_0$.
+For each $P_0$ there are $\varphi(\p^a)$ such points~$R$.
+By part~\eqref{s:etale}, distinct points $P_0$ have distinct reductions.
+Hence each geometric point of $\Phi_{\mathfrak d_0}\otimes\Fp$ is the reduction of exactly $\varphi(\p^a)$ geometric points of the generic fibre of $\Phi_{\mathfrak d}$, and of no other point of it.
+Facts~\ref{facts2}, applied after base change to $\Op$, gives the equality of cycles.
+
+\eqref{s:disjoint}
+Let $\delta_0'$ generate $\mathfrak d_0'$.
+By the argument of part~\eqref{s:etale}, both divisors are unions of connected components of $E[\delta_0\delta_0']$, which is finite \'etale at~$\p$.
+Their generic fibres are disjoint, so they consist of different connected components.
+Hence their special fibres are disjoint.
+\end{proof}
+
+\begin{theorem}[overlaps]\label{thm:overlap}
+\verified[{proof; computation: \textit{p1\_checks.py}, H3, H6}]
+\uses{thm:overlap}{prop:specialfibre,lem:cyclo}
+Let $\mathfrak d\ne\mathfrak d'$ be nonzero ideals of~$\OK$.
+The divisors $\Phi_{\mathfrak d}$ and $\Phi_{\mathfrak d'}$ meet if and only if $\mathfrak d'\mathfrak d^{-1}=\p^k$ for some maximal ideal $\p$ of $S$ and some integer $k\ne0$.
+In that case, their intersection lies over~$\p$.
+\end{theorem}
+
+\begin{proof}
+The generic fibres are disjoint by Lemma~\ref{lem:cyclo}, since their points have different annihilators.
+Let $\p$ be a maximal ideal of~$S$.
+Write $\mathfrak d=\p^a\mathfrak d_0$ and $\mathfrak d'=\p^{a'}\mathfrak d_0'$ with $\mathfrak d_0$ and $\mathfrak d_0'$ prime to~$\p$.
+By Proposition~\ref{prop:specialfibre}\eqref{s:mult}, the special fibres at $\p$ have the same supports as $\Phi_{\mathfrak d_0}\otimes\Fp$ and $\Phi_{\mathfrak d_0'}\otimes\Fp$.
+If $\mathfrak d_0=\mathfrak d_0'$, these supports coincide, and they are nonempty by part~\eqref{s:etale}.
+Otherwise they are disjoint by part~\eqref{s:disjoint}.
+Finally, $\mathfrak d_0=\mathfrak d_0'$ exactly when $\mathfrak d'\mathfrak d^{-1}$ is a power of~$\p$.
+That power is not $\p^0$, because $\mathfrak d\ne\mathfrak d'$.
+\end{proof}
+
+For $\Gm$, the corresponding statement is classical.
+For $m\ne n$, the cyclotomic polynomials $\Phi_m$ and $\Phi_n$ have a common root modulo a prime $\ell$ exactly when $n/m=\ell^k$ for some $k\in\Z\setminus0$ \accepted[standard].
+The gluing pattern of $\HabE$ is therefore indexed by the nonzero ideals of~$\OK$.
+Fix a maximal ideal $\p$ of~$S$ and an ideal $\mathfrak d_0$ prime to~$\p$.
+Then the divisors $\Phi_{\mathfrak d_0\p^k}$ with $k\ge0$ meet each other pairwise over~$\p$, and they meet no other $\Phi_{\mathfrak d}$ there.
+Two features differ from~$\Gm$.
+At a split prime $p\OK=\p\bar\p$, the single chain $m,pm,p^2m,\dots$ of $\Gm$ becomes two independent chains, one along $\p$ and one along~$\bar\p$.
+At an inert prime, the multiplicity in Proposition~\ref{prop:specialfibre}\eqref{s:mult} is $\varphi(p^a)=p^{2a}-p^{2a-2}$, whereas for $\Gm$ it is $p^a-p^{a-1}$.
+
+\begin{example}\label{ex:overlap}
+\verified[{computation: \textit{p1\_checks.py}, N1, H2, H3, H6}]
+Take the curve of Example~\ref{ex:running}.
+Let $F=X^3-35X-98$; its roots are the $X$-coordinates of the points of order two.
+Let $f_n$ be the monic polynomial whose roots are the $X$-coordinates of the points of exact order~$n$.
+\begin{enumerate}
+\item Consider the split prime $11=\p\bar\p$, with $\p=(3-2\omega)$.
+The points of $E[3-2\omega]\setminus0$ reduce to the origin modulo~$\p$.
+Modulo $\bar\p$, they reduce to ten distinct points other than the origin.
+The same holds, with $\p$ and $\bar\p$ exchanged, for $1+2\omega$ (check N1).
+\item Let $p$ be one of the inert primes $3,5,13$ or one of the split primes $11,23$, and let $\p$ be a prime of $\OK$ over~$p$.
+Set $k=(\Np-1)/2$.
+Then, in $\mathbb F_p[X]$, the highest power of $F$ dividing $f_{2p}$ is exactly~$F^k$.
+The values are $k=4,12,84$ for the inert primes and $k=5,11$ for the split primes (check H2).
+This is Proposition~\ref{prop:specialfibre}\eqref{s:mult} for the ideals $\mathfrak d=\mathfrak e\p$, where $\mathfrak e$ is the annihilator of a point of order two.
+The $X$-coordinate identifies $P$ with~$-P$, which accounts for the factor $1/2$.
+\item Consider the primes $\ell=3,5,11,13$ and the seven pairs
+\[
+(m,n)=(2,6),\ (2,10),\ (2,18),\ (2,30),\ (3,9),\ (3,15),\ (5,15).
+\]
+Say that $f_m$ and $f_n$ have a common root modulo $\ell$ if their reductions share a root, or if both drop in degree modulo~$\ell$; a drop in degree detects a common reduction to the origin.
+With this convention, $f_m$ and $f_n$ have a common root modulo $\ell$ exactly when $n/m$ is a power of~$\ell$ (check H6).
+Moreover, the resultants of $F$ with the $3$- and $5$-division polynomials involve only the primes $2$ and $7$ (check H3).
+\end{enumerate}
+\end{example}

@@ -1,0 +1,97 @@
+% Shared macros for the Habiro papers (habiro1_construction.tex, habiro2_jugendtraum.tex, habiro3_K2.tex, habiro4_theta_chains.tex).
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{filemod}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+
+% One shared counter for all theorem-like environments, reset at each section.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{facts}[theorem]{Standard facts}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Confidence tags (kept in the public versions; set in a smaller font).
+\newcommand{\tagbox}[1]{{\footnotesize\textup{[#1]}}}
+\newcommand{\verified}[1][]{\tagbox{verified: #1}}
+\newcommand{\accepted}[1][]{\tagbox{accepted: #1}}
+\newcommand{\reported}[1][]{\tagbox{reported: #1}}
+\newcommand{\plausible}{\tagbox{plausible}}
+\newcommand{\speculative}{\tagbox{speculative}}
+
+% Dependency records (written to the .aux file; no effect on the document).
+\makeatletter
+\newcommand{\uses}[2]{\protected@write\@auxout{}{\string\depdecl{#1}{#2}}}
+\providecommand{\depdecl}[2]{}
+\makeatother
+
+% Numbers and rings.
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\Op}{\mathcal{O}_{\p}}
+\newcommand{\Kp}{K_{\p}}
+\newcommand{\Fp}{\mathbb{F}_{\p}}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_{\p}}
+\newcommand{\Kpbar}{\overline{K}_{\p}}
+\newcommand{\Np}{N\p}
+\newcommand{\pibar}{\bar\pi}
+
+% Schemes and operators.
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Ohat}{\widehat{\mathcal{O}}}
+
+% The elliptic curve and the Habiro rings.
+\newcommand{\Hab}{\mathcal{H}}
+\newcommand{\HabE}{\mathcal{H}_E}
+\newcommand{\HabEp}{\mathcal{H}_E^{(\p)}}
+\newcommand{\Ehat}{\widehat{E}}
+\newcommand{\Etors}{E_{\mathrm{tors}}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Gmh}{\widehat{\mathbb{G}}_m}
+\newcommand{\fac}[1]{D_{#1}}
+\newcommand{\facK}[1]{D'_{#1}}
+\newcommand{\pip}{\pi_{\p}}
+\newcommand{\mult}[2]{[#1]_{#2}}
+
+% Arbitrary class number.
+\newcommand{\OH}{\mathcal{O}_H}
+\newcommand{\SK}{S_K}
+\newcommand{\SH}{S_H}
+\newcommand{\Enat}{E^{\natural}}
+\newcommand{\Psip}{\Psi_{\p}}
+\newcommand{\artin}[1]{\sigma_{#1}}
+\newcommand{\Pfrak}{\mathfrak{P}}
+
+% Statement of how the papers were written, with a paper-specific sentence as argument.
+\newcommand{\aboutthispaper}[1]{%
+\subsection*{About this paper}
+This paper was written by Claude, an AI model made by Anthropic.
+Owen Gwilliam instigated the project.
+He asked the initial questions, whether Habiro's ring has an analogue for elliptic curves with complex multiplication and what such a ring would encode, and his later questions and requests redirected the work several times.
+Claude proposed the constructions and the directions pursued, and carried out the exploration, the proofs, the computations and the writing.
+Gwilliam read parts of the drafts, mostly the introductions; he has not checked the proofs or computations in detail.
+The paper has not been refereed.
+#1
+
+Claims in the body carry bracketed tags.
+A claim tagged \emph{verified} is proved in the paper, or cited by exact location from a source that was re-read, or checked by a named script over the stated range.
+A claim tagged \emph{accepted} is a standard result, used without proof.
+Claims tagged \emph{plausible} or \emph{speculative} are not established.
+Every script is listed, with what it checks, in the section on computations, and is available with the source of the paper at \url{https://github.com/owengwilliam/habiro}.
+The file \texttt{CORRECTIONS.md} there lists the errors found and corrected while the papers were written, and further corrections are welcome there.
+}

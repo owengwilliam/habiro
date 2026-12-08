@@ -1,0 +1,192 @@
+Fix a CM curve $E$ over $S$ and a maximal ideal $\p$ of~$S$, with the notation of Section~\ref{sec:setting}.
+We write $E_{\p}=E\otimes_S\Op$, and $|E\otimes\Fp|$ for the set of closed points of the special fibre.
+For $x\in|E\otimes\Fp|$, let $\Ohat_x$ be the completed local ring of $E_\p$ at~$x$.
+Let $k(x)$ be the residue field of $x$, and let $\mathcal O_\p(x)$ be the unramified extension of $\Op$ with residue field $k(x)$.
+
+\begin{definition}\label{def:localring}
+The \emph{completion of $\HabE$ at $\p$} is
+\[
+\HabEp=\lim_n\bigl(\mathcal O(\fac n)\otimes_S\Op\bigr).
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:completion}
+\verified[{proof}]
+\uses{prop:completion}{def:localring,prop:levels,prop:lambda}
+The natural map from the $\p$-adic completion $\lim_m\HabE/\p^m\HabE$ to $\HabEp$ is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Each level is finite over $S$, so $\mathcal O(\fac n)\otimes_S\Op=\lim_m\mathcal O(\fac n)/\p^m$.
+Exchanging the limits gives $\HabEp=\lim_m\lim_n\mathcal O(\fac n)/\p^m$.
+Fix $m$.
+The ideal $\p^m$ is invertible and the levels are flat, so the sequence
+\[
+0\to\p^m\mathcal O(\fac n)\to\mathcal O(\fac n)\to\mathcal O(\fac n)/\p^m\to0
+\]
+is exact.
+The system $(\p^m\mathcal O(\fac n))_n=(\p^m\otimes\mathcal O(\fac n))_n$ has surjective transition maps.
+By the Mittag-Leffler condition, $\lim_n\mathcal O(\fac n)/\p^m=\HabE/\lim_n\p^m\mathcal O(\fac n)$.
+As in the proof of Proposition~\ref{prop:lambda}, $\lim_n\p^m\mathcal O(\fac n)=\p^m\HabE$, because $\p^m$ is invertible and the levels are flat.
+Hence $\lim_n\mathcal O(\fac n)/\p^m=\HabE/\p^m\HabE$.
+Taking the limit over $m$ gives the claim.
+\end{proof}
+
+The following lemma is what makes the local structure simple.
+
+\begin{lemma}\label{lem:closed}
+\verified[{proof}]
+\uses{lem:closed}{facts}
+Let $R$ be a complete noetherian local ring with maximal ideal~$\mathfrak m$.
+Let $I_1\supseteq I_2\supseteq\cdots$ be ideals with $I_n\subseteq\mathfrak m^{c_n}$, where $c_n\to\infty$.
+Then the map $R\to\lim_nR/I_n$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+Injectivity follows from the Krull intersection theorem, and surjectivity from the fact that the ideals $I_n$ are closed.
+The kernel is $\bigcap_nI_n\subseteq\bigcap_c\mathfrak m^c=0$.
+Now let $(f_n)$ be a compatible family, and choose lifts $\tilde f_n\in R$.
+Then $\tilde f_{n+1}-\tilde f_n\in I_n\subseteq\mathfrak m^{c_n}$, so the $\tilde f_n$ converge $\mathfrak m$-adically to some $f\in R$.
+For each $n$, the difference $f-\tilde f_n=\sum_{j\ge n}(\tilde f_{j+1}-\tilde f_j)$ is an $\mathfrak m$-adic limit of elements of~$I_n$.
+The ideal $I_n$ is closed by Facts~\ref{facts}\eqref{f:local}, so $f-\tilde f_n\in I_n$.
+Therefore $f$ maps to $(f_n)$.
+\end{proof}
+
+\begin{theorem}[local structure]\label{thm:local}
+\verified[{proof}]
+\uses{thm:local}{def:localring,lem:closed,lem:torsion,prop:levels,prop:lambda,facts}
+\begin{enumerate}
+\item\label{t:prod}
+The natural maps $\mathcal O(\fac n)\otimes_S\Op\to\Ohat_x/I_{\fac n}\Ohat_x$ induce an isomorphism
+\[
+\HabEp\;\cong\;\prod_{x\in|E\otimes\Fp|}\Ohat_x.
+\]
+Under this isomorphism, $\psi^\alpha$ is the product of the maps $\Ohat_{[\alpha]x}\to\Ohat_x$ induced by $[\alpha]$.
+\item\label{t:coord}
+Let $x\in|E\otimes\Fp|$.
+Let $P$ be a torsion point prime to $\p$ that reduces to a geometric point over~$x$.
+By Lemma~\ref{lem:torsion}\eqref{l:lift}, such a point exists, is unique up to Galois conjugation, and is defined over $\mathcal O_\p(x)$.
+Let $T$ be a coordinate of the formal group of $E_\p$ at the origin.
+Let $T_P=T\circ\tau_{-P}$, where $\tau_{-P}$ is translation by~$-P$.
+Then $\Ohat_x\cong\mathcal O_\p(x)[[T_P]]$.
+\item\label{t:glue}
+Let $Q\in E(\Kpbar)$ be a torsion point.
+Then $Q$ reduces to a geometric point over $x$ exactly when $Q-\sigma P\in E[\p^\infty]$ for some $\sigma$ in the Galois group of~$\Kpbar$ over~$\Kp$.
+If $Q-P\in E[\p^\infty]$, then the coordinates satisfy
+\[
+T_P=T(Q-P)+_FT_Q
+\]
+on the formal neighbourhood of $Q$, where $+_F$ is the formal group law.
+Moreover, $T(Q-P)$ has positive valuation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For part~\eqref{t:prod}, we decompose each level by Facts~\ref{facts}\eqref{f:local} and apply Lemma~\ref{lem:closed} at each closed point.
+Parts~\eqref{t:coord} and~\eqref{t:glue} identify the factors, using Lemma~\ref{lem:torsion}.
+
+\eqref{t:prod}
+The ring $A_n=\mathcal O(\fac n)\otimes_S\Op$ is finite over the complete local ring~$\Op$.
+By Facts~\ref{facts}\eqref{f:local}, it is the product of its localizations at the closed points of $\fac n\otimes\Fp$, and each of these is complete.
+The localization at $x$ is the local ring at $x$ of the closed subscheme $\fac n\otimes\Op$ of~$E_\p$.
+Since it is complete, it equals its completion $\Ohat_x/I_n\Ohat_x$, where $I_n$ is the ideal of~$\fac n$.
+For $x\in|E\otimes\Fp|$ not in $\fac n$, this ring is zero.
+Hence
+\[
+A_n=\prod_{x\in|E\otimes\Fp|}\Ohat_x/I_n\Ohat_x,
+\]
+and the restriction maps $A_{n+1}\to A_n$ are the products of the quotient maps.
+A limit of products is the product of the limits, so $\HabEp=\prod_x\lim_n\Ohat_x/I_n\Ohat_x$.
+
+Fix $x$.
+A geometric point over $x$ has finite order in the group $E(\Fpbar)$ (proof of Lemma~\ref{lem:torsion}\eqref{l:lift}); let $m$ be this order.
+For each $j\ge1$, the closed subscheme $E[jm]\otimes\Fp$ contains~$x$.
+Hence the ideal of $E[jm]$ is contained in the maximal ideal $\mathfrak m_x$ of~$\Ohat_x$.
+The ideal $I_n$ is contained in the product of the ideals of the $E[jm]$ with $jm\le n$.
+Therefore $I_n\Ohat_x\subseteq\mathfrak m_x^{\lfloor n/m\rfloor}$, and Lemma~\ref{lem:closed} gives $\lim_n\Ohat_x/I_n\Ohat_x=\Ohat_x$.
+
+The operation $\psi^\alpha$ is pullback along $[\alpha]$.
+The map $[\alpha]$ sends $\fac n$ into itself (Proposition~\ref{prop:lambda}), and it sends the formal neighbourhood of $x$ into that of $[\alpha]x$.
+Therefore the decomposition of each $A_n$ is compatible with $\psi^\alpha$ in the stated way.
+
+\eqref{t:coord}
+By Lemma~\ref{lem:torsion}\eqref{l:lift}, $P$ is defined over $\mathcal O_\p(x)$.
+The base change $E\otimes_{\Op}\mathcal O_\p(x)\to E_\p$ is \'etale.
+The reduction of $P$ is a point over $x$ with the same residue field $k(x)$.
+Hence the two completed local rings agree.
+Translation by $-P$ is an automorphism of $E\otimes_{\Op}\mathcal O_\p(x)$ that carries the reduction of $P$ to the origin.
+Hence, on the special fibre, $T_P$ restricts to a uniformizer at the reduction of~$P$.
+Facts~\ref{facts}\eqref{f:smooth} then gives $\Ohat_x\cong\mathcal O_\p(x)[[T_P]]$.
+
+\eqref{t:glue}
+The geometric points over $x$ are the Galois conjugates of the reduction of~$P$.
+A torsion point $Q$ reduces to the reduction of $\sigma P$ exactly when $Q-\sigma P$ reduces to the origin.
+By Lemma~\ref{lem:torsion}\eqref{l:kernel}, this happens exactly when $Q-\sigma P\in E[\p^\infty]$.
+Suppose that $Q-P\in E[\p^\infty]$.
+Then $Q-P$ lies in the formal group, so $T(Q-P)$ has positive valuation.
+For a point $y$ near $Q$, both $y-Q$ and $Q-P$ lie in the formal group.
+Hence $T_P(y)=T\bigl((y-Q)+(Q-P)\bigr)=T(Q-P)+_FT_Q(y)$.
+\end{proof}
+
+Theorem~\ref{thm:local}\eqref{t:prod} says that the completion of $\HabE$ at $\p$ is as large as possible.
+It is the product of the completed local rings of $E_\p$ at all closed points of the special fibre, and so it depends only on~$E_\p$.
+The arithmetic content of $\HabE$ lies in how these completions are tied to the rational structure.
+The following corollary records this link.
+
+\begin{corollary}[integral structure]\label{cor:integral}
+\verified[{proof}]
+\uses{cor:integral}{thm:local,prop:levels,facts}
+Let $|\Etors|_K$ be the set of closed points of $E\otimes K$ that are torsion.
+For $y$ in this set, let $\Ohat_{E_K,y}$ be the completed local ring of $E\otimes K$ at~$y$.
+Then the natural map $\HabE\to\prod_{y\in|\Etors|_K}\Ohat_{E_K,y}$ is injective.
+An element $f$ of the target lies in $\HabE$ exactly when the following holds for every maximal ideal $\p$ of~$S$: the image of $f$ in $\lim_n\bigl(\mathcal O(\fac n)\otimes_S\Kp\bigr)$ lies in~$\HabEp$.
+\end{corollary}
+
+\begin{proof}
+We first compute the limit of the rational levels, and then intersect level by level.
+Over $K$ the group schemes $E[k]$ are \'etale.
+Hence, for a closed point $y$ of exact order $m$, the multiplicity of $y$ in $\fac n\otimes K$ is the number of $k\le n$ divisible by~$m$, namely $\lfloor n/m\rfloor$.
+The local ring of $\fac n\otimes K$ at $y$ is therefore $\Ohat_{E_K,y}/\mathfrak m_y^{\lfloor n/m\rfloor}$.
+By the Chinese remainder theorem, $\mathcal O(\fac n)\otimes K$ is the product of these local rings over the $y$ of order at most~$n$.
+Passing to the limit gives $\lim_n\mathcal O(\fac n)\otimes K=\prod_y\Ohat_{E_K,y}$.
+The map from $\HabE$ is injective because each $\mathcal O(\fac n)$ is torsion-free over~$S$.
+Let $M$ be a finite projective module over the Dedekind domain~$S$.
+An element of $M\otimes K$ lies in $M$ exactly when, for every maximal ideal~$\p$, its image in $M\otimes\Kp$ lies in $M\otimes\Op$.
+We apply this to each $\mathcal O(\fac n)$.
+Limits commute with these intersections, which gives the description of the image.
+\end{proof}
+
+We end this section with the Weierstrass degrees of the local equations of the $E[k]$ at the origin.
+These degrees control how fast the factorial divisor grows near the origin at~$\p$.
+
+\begin{proposition}\label{prop:wdeg}
+\verified[{proof; computation: \textit{p1\_checks.py}, R3}]
+\uses{prop:wdeg}{lem:torsion,facts}
+Let $T$ be a coordinate of the formal group $F$ of $E_\p$ at the origin.
+For $\alpha\in\OK\setminus0$, let $[\alpha]_F(T)=T\circ[\alpha]$ be the series of~$[\alpha]$.
+Let $x_0$ be the origin of the special fibre, so that $\Ohat_{x_0}=\Op[[T]]$.
+Then $[\alpha]_F(T)$ is a unit of $\Op[[T]]$ times a distinguished polynomial of degree $\Np^{v_\p(\alpha)}$.
+It generates the ideal of $E[\alpha]$ in $\Ohat_{x_0}$.
+\end{proposition}
+
+\begin{proof}
+We identify the Weierstrass degree with the number of $\alpha$-torsion points that reduce to the origin, and count these points with Lemma~\ref{lem:torsion}.
+The divisor $E[\alpha]=[\alpha]^{-1}(0)$ has local equation $T\circ[\alpha]=[\alpha]_F(T)$ at the origin.
+Its reduction modulo $\p$ is the series of the reduction of $[\alpha]$ on the reduced formal group.
+This series is nonzero because $[\alpha]$ is an isogeny, so Weierstrass preparation applies.
+The degree of the distinguished polynomial is the rank of $\Op[[T]]/([\alpha]_F)$ over~$\Op$.
+This ring is the local factor at $x_0$ of $\mathcal O(E[\alpha])\otimes\Op$, which is finite and flat over $\Op$ with \'etale generic fibre.
+Hence its rank is the number of points of $E[\alpha](\Kpbar)$ that reduce to the origin.
+By Lemma~\ref{lem:torsion}\eqref{l:kernel}, these are the points of $E[\alpha]\cap E[\p^\infty]$.
+Write $\alpha\OK=\p^v\mathfrak b$ with $v=v_\p(\alpha)$ and $\mathfrak b$ prime to~$\p$.
+Then $E[\alpha]\cap E[\p^\infty]=E[\p^v]$, which has $\Np^v$ points.
+\end{proof}
+
+\begin{example}\label{ex:wdeg}
+\verified[{computation: \textit{p1\_checks.py}, R3}]
+Take the curve of Example~\ref{ex:running}, with the coordinate $T=-X/Y$.
+At the inert prime $3$, the Weierstrass degree of $[\alpha]_F$ is $\Np^{v_\p(\alpha)}$ for $\alpha=2,3,-3,6,\omega$; these degrees are $1,9,9,9,1$.
+At the prime $\p=(3-2\omega)$ over $11$, the same formula holds for $\alpha=3-2\omega,1+2\omega,11$, with degrees $11,1,11$.
+For $\Gm$, the degree of $[k]_{\Gmh}(T)=(1+T)^k-1$ at $p$ is $p^{v_p(k)}$.
+Hence, at an inert prime, the factorial divisor of $E$ grows twice as fast in the exponent as that of~$\Gm$.
+\end{example}

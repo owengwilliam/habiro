@@ -1,0 +1,118 @@
+Fix a set $\mathfrak r$ of real places; we write $\mathfrak r=(1)$ when it is empty.
+We consider the cycles $\mathfrak f=\mathfrak f_{\mathrm{fin}}\mathfrak r$, ordered by divisibility of their finite parts.
+For $K=\Q$ there are two choices: $\mathfrak r=\infty$, the cyclotomic context, and $\mathfrak r=(1)$, the real-cyclotomic context.
+For imaginary quadratic~$K$, there is only $\mathfrak r=(1)$.
+
+\begin{definition}\label{def:twolimits}
+Let
+\[
+\Rcolim=\varinjlim_{\mathfrak f}\Rf{\mathfrak f}\quad(\text{transition maps }\uu),
+\qquad
+\Rlim=\varprojlim_{\mathfrak f}\Rf{\mathfrak f}\quad(\text{transition maps }\vv).
+\]
+Let $\DRK=\varprojlim_{\mathfrak f}\DR{\mathfrak f}$, the limit over cycles with real part~$\mathfrak r$.
+It is a quotient of $\mathrm{DR}_K$, and its unit group is $G_K^{\mathrm{ab}}$ when $\mathfrak r$ is the set of all real places.
+Let $\TK=\varinjlim_{\mathfrak f}\DR{\mathfrak f}$ be the colimit of sets along the injections~$\inj$, with its actions of $\DRK$ and~$G_K$.
+We call $\TK$ the \emph{torsion set} of~$K$, for the given~$\mathfrak r$.
+\end{definition}
+
+Both $\Rcolim$ and $\Rlim$ are $\Lambda$-rings.
+Indeed, the $\psi_{\p}$ commute with $\uu$ and~$\vv$, and the congruences pass to filtered colimits.
+They also pass to the limit, for the following reason.
+The ideal $\p$ is invertible, so $\p\otimes_{\OK}-$ commutes with inverse limits.
+Since the levels are torsion-free, it follows that $\p\Rlim=\varprojlim\p\Rf{\mathfrak f}$.
+The ring $\Rlim$ is the ring that Borger and de~Smit call $R[\mathfrak r]$ in their discussion of Question~6 \cite[§12.2]{BdS18}.
+
+\begin{proposition}\label{prop:uv}
+The Frobenius lift $\psi_{\mathfrak a}$ factors through a change of conductor in both directions:
+$\psi_{\mathfrak a}=\uu\circ\vv$ on $\Rf{\mathfrak f\mathfrak a}$, and $\psi_{\mathfrak a}=\vv\circ\uu$ on~$\Rf{\mathfrak f}$.
+Consequently, for $x\in\Rf{\mathfrak f}$, we have $\psi_{\mathfrak a}(\uu x)=\uu\vv(\uu x)=\uu(\psi_{\mathfrak a}x)$ in $\Rf{\mathfrak f\mathfrak a}$.
+\end{proposition}
+
+\begin{proof}
+The first statement is \cite[§7.5]{BdS18}.
+It is the image, under the anti-equivalence, of the identity $\proj\circ\inj_{\mathfrak a}=\inj_{\mathfrak a}\circ\proj=[\mathfrak a]$ of \cite[§4.2]{BdS18}.
+The rest is formal.
+\verified[cited; computation U1 for $\Q$]
+\end{proof}
+
+Proposition~\ref{prop:uv} is the structural reason why one family of rings gives two different limits.
+In the colimit, every level embeds, and the Frobenius lifts become the shifts of a periodic sequence (Section~\ref{sec:colim}).
+In the limit, the surjections~$\vv$ are kept, and the Frobenius lifts become endomorphisms of a ring of functions, as on~$\Gm$ (Section~\ref{sec:habiro}).
+
+\begin{proposition}\label{prop:points}
+\begin{enumerate}
+\item The ring maps $\Rcolim\to\Ksep$ form the set $\DRK=\varprojlim\DR{\mathfrak f}$, with its actions of $G_K$ and of $\Id$ by multiplication.
+The ring $K\otimes\Rcolim$ is the ring of locally constant $G_K$-equivariant functions $\DRK\to\Ksep$.
+\item The projections $\mathrm{pr}_{\mathfrak f}:\Rlim\to\Rf{\mathfrak f}$ are surjective.
+The ring maps $\Rlim\to\Ksep$ that factor through some $\Rf{\mathfrak f}$ form the set $\TK=\varinjlim_{\inj}\DR{\mathfrak f}$, with its actions of $G_K$ and of $\DRK$.
+\item The resulting map $\Rlim\to\Map(\TK,\Ksep)$ is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We compute ring maps out of a colimit and out of a limit directly from ring maps out of the levels.
+By construction, $\mathrm{Hom}(\Rf{\mathfrak f},\Ksep)=\DR{\mathfrak f}$.
+Under this identification, precomposition with $\uu$ is $\proj$, and precomposition with $\vv$ is~$\inj$.
+
+(1)
+A ring map from a filtered colimit is a compatible family of maps from the terms.
+Hence $\mathrm{Hom}(\Rcolim,\Ksep)=\varprojlim_{\proj}\DR{\mathfrak f}=\DRK$.
+Since $K\otimes\Rf{\mathfrak f}=\Map_{G_K}(\DR{\mathfrak f},\Ksep)$, tensoring the colimit with~$K$ gives $\varinjlim\Map_{G_K}(\DR{\mathfrak f},\Ksep)$.
+This is the ring of $G_K$-equivariant functions on $\DRK$ that factor through some finite quotient $\DR{\mathfrak f}$, that is, the locally constant ones.
+
+(2)
+The cycles $(k!)\mathfrak r$, for $k\ge1$, are cofinal.
+Indeed, every ideal $\mathfrak f$ divides $(N\mathfrak f)$, which divides $(k!)$ for $k\ge N\mathfrak f$.
+Along this countable chain, the transition maps~$\vv$ are surjective.
+Hence every projection $\mathrm{pr}_{\mathfrak f}$ is surjective.
+A ring map $\Rlim\to\Ksep$ that factors through $\Rf{\mathfrak f}$ is therefore a point of $\DR{\mathfrak f}$, and the factorization is unique because $\mathrm{pr}_{\mathfrak f}$ is surjective.
+Two such points are identified exactly when one is the image of the other under~$\inj$.
+Hence these maps form $\varinjlim_{\inj}\DR{\mathfrak f}$.
+
+(3)
+Let $x\in\Rlim$ vanish at every point of~$\TK$.
+Then the image of $x$ in each $\Rf{\mathfrak f}$ vanishes at every geometric point.
+The ring $\Rf{\mathfrak f}$ is reduced and flat over~$\OK$, so it embeds in $\Map(\DR{\mathfrak f},\Ksep)$.
+Hence the image of $x$ in each $\Rf{\mathfrak f}$ is zero, and $x=0$.
+\verified[proof]
+\end{proof}
+
+Uramoto identified the algebraic Witt vectors with the locally constant equivariant functions on the Deligne--Ribet monoid \cite[Cor.~3.1.6]{Ura20}.
+He deduced this from a characterization, due to Neshveyev, of the arithmetic subalgebra of the Bost--Connes--Marcolli system.
+Part~(1) of Proposition~\ref{prop:points} reproves this description, when combined with the identification of $K\otimes\Rcolim$ with the algebraic Witt vectors (Theorem~\ref{thm:colimwitt}, which uses \cite[Thm.~3.1.4]{Ura20}).
+
+\begin{proposition}\label{prop:TK}
+\begin{enumerate}
+\item Let $K=\Q$ and $\mathfrak r=\infty$.
+Then $\TK=\Q/\Z$; an element $m\in\DRK=\Zhatmon$ acts by multiplication, and $G_{\Q}$ acts through the cyclotomic character.
+Choosing a compatible system of primitive roots of unity identifies $\TK$ with~$\mu_\infty(\overline{\Q})$.
+For $\mathfrak r=(1)$, $\TK=(\Q/\Z)/\{\pm1\}$.
+\item Let $K$ be imaginary quadratic of class number one.
+Then $\TK=(K/\OK)/\OK^\times$, and $\Id$ acts by multiplication by generators.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In both cases, $\DR{\mathfrak f}=(\OK/\mathfrak f)^\circ/U$ (Example~\ref{ex:DR}).
+Here $U=\{1\}$ or $\{\pm1\}$ for~$\Q$, and $U=\OK^\times$ for imaginary quadratic~$K$.
+For $\mathfrak f=(\alpha)$ and $\mathfrak a=(\gamma)$, the injection $\inj_{\mathfrak a}$ is $x\mapsto\gamma x$.
+Consider the map $(\OK/\alpha)/U\to(\alpha^{-1}\OK/\OK)/U$, $x\mapsto x/\alpha$.
+It is a bijection, and up to~$U$ it does not depend on the generator~$\alpha$.
+Since $\gamma x/(\alpha\gamma)=x/\alpha$, it turns $x\mapsto\gamma x$ into the inclusion $\alpha^{-1}\OK/\OK\subset(\alpha\gamma)^{-1}\OK/\OK$.
+Hence $\TK=\varinjlim(\alpha^{-1}\OK/\OK)/U=(K/\OK)/U$.
+\verified[proof; computations U3, U4]
+\end{proof}
+
+The torsion set depends on~$\mathfrak r$, as the two cases for~$\Q$ show.
+Let $K$ be imaginary quadratic of class number one.
+Then $(K/\OK)/\OK^\times$ is the set of torsion points of the CM elliptic curve $\mathbb C/\OK$ modulo its automorphism group.
+In other words, it is the torsion of the Weber curve $E/\mathrm{Aut}(E)\cong\mathbb P^1$.
+For general~$K$, the torsion set is an abstract $\DRK$-set.
+Whether it is the torsion of a $\Lambda$-scheme of finite type is Borger and de~Smit's question (Section~\ref{sec:cft}).
+For~$\Q$, the two limits are group rings of dual groups:
+\[
+\Rcolim=\varinjlim_{q\mapsto q^m}\Z[q]/(q^n-1)=\Z[\Q/\Z],
+\qquad
+\Rlim=\varprojlim_{q\mapsto q}\Z[q]/(q^n-1)=\Z[[\Zhat]]:=\varprojlim_n\Z[\Z/n\Z].
+\]

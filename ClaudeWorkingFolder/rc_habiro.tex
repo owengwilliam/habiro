@@ -1,0 +1,267 @@
+This section treats the basic example of Section~\ref{sec:origin}: the completion of $\Gm$ along its torsion loci, which is Habiro's ring.
+We recall Habiro's results.
+We then place his ring inside the limit $\Rlim=\Z[[\Zhat]]$ of the ray class algebras of~$\Q$.
+Finally, we compare it with the Chebyshev completion and with the Habiro rings of number fields.
+
+\begin{definition}\label{def:habiro}
+Let $\Phicyc{n}$ be the $n$-th cyclotomic polynomial, and let $S$ be a set of positive integers.
+The \emph{$S$-cyclotomic completion} of $\Z[q]$ is $\Zcomp{S}=\varprojlim\Z[q]/(f)$.
+The limit is over the products $f=\prod_{n\in T}\Phicyc{n}^{e_n}$ with $T\subseteq S$ finite and $e_n\ge1$, ordered by divisibility.
+Let $\Nmon$ be the set of all positive integers.
+The \emph{Habiro ring} is $\Hq=\Zcomp{\Nmon}$.
+Equivalently, $\Hq=\varprojlim_n\Z[q]/\poch{n}$, where $\poch{n}=\prod_{k=1}^{n}(1-q^k)$ \cite{Hab04}.
+\end{definition}
+
+Since $1-q^k=-\prod_{d\mid k}\Phicyc{d}$, we have $\poch{n}=\pm\prod_{d\le n}\Phicyc{d}^{\lfloor n/d\rfloor}$.
+Hence the $n$-th level is a nilpotent thickening of the union of the~$\mu_d$ for $d\le n$, in which the primitive $d$-th roots of unity are thickened to order $\lfloor n/d\rfloor$.
+The element $q$ is a unit of $\Hq$, with inverse $\sum_{n\ge0}q^n\poch{n}$ \cite[Prop.~7.1]{Hab04}.
+\verified[proof; cited]
+
+\begin{theorem}[Habiro]\label{thm:habiro}
+\begin{enumerate}
+\item For every root of unity~$\zeta$, the map $\Hq\to\Z[\zeta][[q-\zeta]]$ is injective.
+In particular, $\Hq$ is an integral domain \cite[Thm.~5.4, Cor.~5.5]{Hab04}.
+\item An element of~$\Hq$ is determined by its values on any set of roots of unity that contains infinitely many elements of prime-power order \cite[Thm.~6.3]{Hab04}.
+\item Let $p$ be a prime and let $n,e\ge1$.
+Then $\Phicyc{p^en}\equiv\Phicyc{n}^{d}\bmod p$, where $d=\deg\Phicyc{p^en}/\deg\Phicyc n$.
+If $n/m$ is not an integral power of a prime, then $(\Phicyc{m},\Phicyc{n})=(1)$ \cite[Lemma~4.1]{Hab04}.
+\end{enumerate}
+\end{theorem}
+\verified[cited]
+
+Item~(3) describes the gluing pattern.
+Let $m\ne n$.
+The closed subschemes $\Spec\Z[\zeta_m]$ and $\Spec\Z[\zeta_n]$ of $\Spec\Z[q]$ are disjoint unless $n/m=p^e$ for a single prime~$p$ and some $e\in\Z\smallsetminus\{0\}$.
+In that case, they meet only in characteristic~$p$: modulo~$p$, $\Phicyc{p^en}$ is a power of~$\Phicyc{n}$.
+Arithmetically, the mechanism is as follows.
+Write a root of unity of order $p^em$, with $p\nmid m$, as $\zeta=\eta\xi$, with $\eta$ of order~$p^e$ and $\xi$ of order~$m$.
+The field $\Q(\zeta_{p^e})$ is totally ramified at~$p$, with $\eta-1$ a uniformizer.
+Hence $\zeta-\xi=\xi(\eta-1)$ lies in every prime above~$p$.
+On the other hand, suppose that the ratio of two distinct orders is not of the form $p^e$ with $e\in\Z\smallsetminus\{0\}$.
+Then the difference of two roots of unity of those orders is a unit.
+The incidence graph of the cyclotomic points $\Spec\Z[\zeta_n]$ in $\Spec\Z[q]$ is thus the graph on~$\Nmon$ with an edge labelled~$p$ between $m$ and $pm$.
+This is the graph of $p$-adic ramification in the cyclotomic tower; the ramification is tame at the first step when $p\nmid m$, and wild beyond it.
+
+\subsection{The \texorpdfstring{$\Lambda$}{Lambda}-structure}
+
+\begin{proposition}\label{prop:habirolambda}
+For every $m\ge1$, the endomorphism $q\mapsto q^m$ of $\Z[q]$ maps the ideal $\poch{n}$ into itself.
+The induced maps make $\Hq$ a $\Lambda$-ring.
+The surjections $\Hq\to\Zmu{m}$ are $\Lambda$-maps.
+\end{proposition}
+
+\begin{proof}
+We check stability at each level, and then pass to the limit, using that each level is a free $\Z$-module.
+We have $\psi_m\poch{n}=\prod_{k\le n}(1-q^{mk})$, and $1-q^k$ divides $1-q^{mk}$.
+Hence $\poch{n}$ divides $\psi_m\poch{n}$.
+It follows that each $\psi_m$ induces an endomorphism of $\Z[q]/\poch{n}$, compatible with the transition maps, and these endomorphisms commute.
+The polynomial $\poch{n}$ has leading coefficient $\pm1$, so $\Z[q]/\poch{n}$ is free over~$\Z$.
+Let $a\in\Z[q]/\poch{n}$.
+Since $\psi_p(a)\equiv a^p$ modulo $p$ in $\Z[q]$, there is a unique $b_n$ with $\psi_p(a)-a^p=pb_n$.
+By uniqueness, the $b_n$ are compatible.
+Hence $\psi_p(a)-a^p\in p\Hq$ for $a\in\Hq$.
+The ring $\Hq$ is torsion-free, as a limit of torsion-free groups.
+The ideal $(q^m-1)$ is $\psi$-stable, so the quotient maps are $\Lambda$-maps.
+\verified[proof; computation C2]
+\end{proof}
+
+Since $q$ is a unit of~$\Hq$, the involution $\sigma(q)=q^{-1}$ of $\Z[q^{\pm1}]$ also acts on~$\Hq$.
+It preserves each ideal $(\poch{n})$, since $\sigma\poch{n}=\pm q^{-n(n+1)/2}\poch{n}$.
+It commutes with every~$\psi_m$.
+\verified[proof]
+
+\subsection{Jets and the cyclotomic character}
+
+\begin{proposition}\label{prop:jets}
+Let $\mathfrak m=(q-1)\subset\Z[[q-1]]=\Zcomp{\{1\}}$.
+Every $\psi_m$ preserves~$\mathfrak m$.
+On $\gr^j=\mathfrak m^j/\mathfrak m^{j+1}\cong\Z$, it acts as multiplication by~$m^j$.
+More generally, let $\zeta$ be a root of unity and $m\ge1$.
+Then $\psi_m$ induces a continuous map from the completion of $\Z[\zeta][q]$ at $q=\zeta^m$ to the completion at $q=\zeta$.
+In the coordinates $u'=q\zeta^{-m}-1$ and $u=q\zeta^{-1}-1$, this map is $u'\mapsto(1+u)^m-1=mu+O(u^2)$.
+\end{proposition}
+
+\begin{proof}
+Write $q=1+u$.
+Then $\psi_m(u)=(1+u)^m-1=mu+\binom m2u^2+\cdots$, so $\psi_m(u^j)\equiv m^ju^j$ modulo $u^{j+1}$.
+At~$\zeta$, we have $\psi_m(q)\zeta^{-m}=(q\zeta^{-1})^m=(1+u)^m$.
+\verified[proof; computation C9]
+\end{proof}
+
+Over $\Z_\ell$, the graded piece on which $\psi_p$ acts by~$p^j$ is the $\Lambda$-ring analogue of the Tate twist $\Z_\ell(j)$, on which the arithmetic Frobenius at $p\ne\ell$ acts by $p^j$.
+Each reduced level $\Zmu{n}$ sees only the finite-order part of the cyclotomic character, through the Galois action on roots of unity.
+The jets see its powers.
+The same statement holds $p$-adically in $\Rlim=\Z[[\Zhat]]$.
+Indeed, the $p$-adic completion $\Z_p[[\Zhat]]$ contains $\Z_p[[q-1]]$ as the factor at $q=1$ (Theorem~\ref{thm:habirolim}).
+What $\Hq$ adds is that the jets of its elements at $q=1$ lie in $\Z[[q-1]]$, a single $\Z$-structure for all~$p$.
+
+\subsection{Habiro's ring inside the limit of ray class algebras}
+
+\begin{lemma}\label{lem:padiccofinal}
+Let $p$ be a prime, and let $n,k\ge1$.
+There is an $M\ge1$ with $q^M-1\in\poch{n}\Z[q]+p^k\Z[q]$.
+\end{lemma}
+
+\begin{proof}
+We first find $M$ modulo~$p$, using $1-q^{p^ei}\equiv(1-q^i)^{p^e}\bmod p$.
+We then raise to a $p$-power.
+
+Write each $i\le n$ as $i=p^{e_i}i'$ with $p\nmid i'$.
+Let $L$ be the least common multiple of the~$i'$, and let $e=\sum_{i\le n}p^{e_i}$.
+Modulo~$p$, $\poch{n}\equiv\prod_{i\le n}(1-q^{i'})^{p^{e_i}}$.
+Each $1-q^{i'}$ divides $1-q^L$, so $\poch{n}$ divides $(1-q^L)^e$ in $\mathbb F_p[q]$.
+Choose $j$ with $p^j\ge e$.
+Then $q^{Lp^j}-1\equiv(q^L-1)^{p^j}$ is divisible by $\poch{n}$ modulo~$p$.
+Put $I=\poch{n}\Z[q]$ and $x:=q^{Lp^j}-1$.
+Then $x\in I+p\Z[q]$.
+Now $q^{Lp^{j+k-1}}-1=\sum_{i\ge1}\binom{p^{k-1}}{i}x^i$.
+We have $x^i\in I+p^i\Z[q]$ and $v_p\binom{p^{k-1}}{i}\ge k-1-v_p(i)$.
+Hence each term lies in $I+p^{k-1-v_p(i)+i}\Z[q]\subseteq I+p^k\Z[q]$.
+Take $M=Lp^{j+k-1}$.
+\verified[proof; computation C11]
+\end{proof}
+
+For a prime~$p$, write $\Z_p[[\Zhat]]=\varprojlim_n\Z_p[\Z/n\Z]$ and $\Hq^{\wedge}_p=\varprojlim_k\Hq/p^k\Hq$.
+We give all these limits the inverse-limit topology.
+
+\begin{theorem}\label{thm:habirolim}
+The quotient maps $\Z[q]/\poch{n}\to\Z[q]/(q^n-1)$ induce a $\Lambda$-map
+\[
+\Z[q^{\pm1}]\subset\Hq\longrightarrow\Rlim=\Z[[\Zhat]].
+\]
+This map is injective, with dense image.
+For every prime~$p$, it induces an isomorphism of $p$-adic completions $\Hq^{\wedge}_p\cong\Z_p[[\Zhat]]$.
+\end{theorem}
+
+\begin{proof}
+The existence and equivariance of the map come from the divisibility $q^n-1\mid\poch{n}$.
+Injectivity comes from Habiro's theorem on values.
+The $p$-adic statement comes from the mutual cofinality of the two families of ideals modulo~$p^k$.
+
+Both systems are quotients of $\Z[q]$ by $\psi$-stable ideals, so the map is a $\Lambda$-map.
+Suppose that $h\mapsto0$.
+Evaluation at a root of unity of order~$n$ factors through $\Z[q]/(q^n-1)$.
+Hence $h(\zeta)=0$ for every root of unity~$\zeta$, and $h=0$ by Theorem~\ref{thm:habiro}(2).
+The image contains $\Z[q]$, which is dense.
+Modulo~$p^k$, the ideals $\poch{n}+(p^k)$ and $(q^M-1)+(p^k)$ are cofinal in each other.
+This follows from Lemma~\ref{lem:padiccofinal}, and from the divisibility $q^M-1\mid\poch{M}$.
+Both systems consist of free $\Z$-modules with surjective transition maps.
+Hence reduction modulo~$p^k$ commutes with the limits, and $\Hq/p^k\cong\Z[[\Zhat]]/p^k$, compatibly in~$k$.
+\verified[proof]
+\end{proof}
+
+Thus Habiro's ring and the limit of the ray class algebras are $p$-adically the same, for every~$p$.
+Garoufalidis, Scholze, Wheeler and Zagier describe the $p$-adic completion of Habiro's ring as a product of power series rings, one for each prime-to-$p$ root of unity, in which the nearby $p$-power roots of unity are glued in \cite[(14)]{GSWZ24}.
+Theorem~\ref{thm:habirolim} identifies that product with $\Z_p[[\Zhat]]$.
+\verified[cited]
+Globally, $\Hq$ is a proper subring of $\Z[[\Zhat]]$.
+Both rings are reduced, so $\Hq$ records nothing that $\Z[[\Zhat]]$ forgets; the difference is a $\Z$-structure on the jets.
+The two rings agree modulo every integer, so their difference is uniquely divisible.
+
+\begin{corollary}\label{cor:fracture}
+\verified[proof]
+For every integer $n\ge1$, the map $\Hq/n\Hq\to\Z[[\Zhat]]/n$ is an isomorphism.
+Consequently, the quotient $\Z[[\Zhat]]/\Hq$ is uniquely divisible, that is, a vector space over the rationals.
+Moreover, $\Hq=\Z[[\Zhat]]\cap(\Q\otimes\Hq)$ inside $\Q\otimes\Z[[\Zhat]]$.
+\end{corollary}
+
+\begin{proof}
+We pass from prime powers to all $n$ by the Chinese remainder theorem.
+We then read off divisibility and torsion-freeness from the long exact sequence of $\mathrm{Tor}$.
+
+For a prime power $p^k$, the map $\Hq/p^k\to\Z[[\Zhat]]/p^k$ is the reduction of the isomorphism of $p$-adic completions in Theorem~\ref{thm:habirolim}.
+Hence it is an isomorphism.
+For general $n$, both sides are the products of their reductions modulo the prime powers that exactly divide~$n$.
+Let $V=\Z[[\Zhat]]/\Hq$.
+Tensoring $0\to\Hq\to\Z[[\Zhat]]\to V\to0$ with $\Z/n$ gives the exact sequence
+\[
+\mathrm{Tor}_1(\Z[[\Zhat]],\Z/n)\to\mathrm{Tor}_1(V,\Z/n)\to\Hq/n\to\Z[[\Zhat]]/n\to V/n\to0.
+\]
+The first term vanishes because $\Z[[\Zhat]]$ is torsion-free.
+The map $\Hq/n\to\Z[[\Zhat]]/n$ is an isomorphism.
+Hence $V$ has no $n$-torsion, and $V=nV$.
+A torsion-free divisible abelian group is a $\Q$-vector space.
+Finally, let $x\in\Z[[\Zhat]]$ with $nx\in\Hq$ for some $n\ge1$.
+Then the class of $x$ in $V$ is killed by $n$, so it is zero, and $x\in\Hq$.
+\end{proof}
+
+Corollary~\ref{cor:fracture} raises a question that we do not address.
+Which elements of $\Z[[\Zhat]]$, that is, which compatible families of elements of the rings $\Z[q]/(q^n-1)$, come from~$\Hq$?
+
+Let $I_n=(q-1)\subset\Zmu{n}$ be as in Section~\ref{subsec:q7}.
+Let $J_n=(q-1)\subset\Z[q]/\poch{n}$ be the ideal of the origin in the $n$-th level of~$\Hq$.
+
+\begin{proposition}\label{prop:cotangent}
+We have $\varprojlim_nI_n/I_n^2\cong\varprojlim_n\Z/n\Z=\Zhat$ and $\varprojlim_nJ_n/J_n^2\cong\Z$.
+The map induced by Theorem~\ref{thm:habirolim} is the inclusion $\Z\subset\Zhat$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:q7Q}, $I_n/I_n^2\cong\Z/n\Z$, generated by the class of $q-1$, with the reductions as transition maps.
+For $n\ge2$, the polynomial $\poch{n}$ vanishes modulo $(q-1)^2$, since $1-q$ divides each factor.
+Hence $J_n/J_n^2\cong\Z$ for $n\ge2$, generated by the class of $q-1$, with identity transition maps.
+Both generators are the class of $q-1$, which gives the last statement.
+\verified[proof; computation C3]
+\end{proof}
+
+The tangent direction at the origin is the Tate module $\Zhat$ on the limit side.
+In Habiro's ring, it is the lattice~$\Z$, of which the modules $\Z/n$ are the quotients.
+
+\subsection{Invariants and the Chebyshev line}
+
+Let $y=q+q^{-1}$ and $g_n=\prod_{k\le n}(\psi_k(y)-2)\in\Z[y]$.
+The ideal of the $n$-th level of $\HabC{Y,2}$ is $(g_n)$.
+Since $\psi_k(y)-2=q^{-k}(1-q^k)^2$, we have $g_n=q^{-n(n+1)/2}\poch{n}^2$.
+Hence $q$ is a unit modulo $\poch{n}^2$, and the involution $\sigma(q)=q^{-1}$ acts on $\Z[q]/\poch{n}^2=\Z[q^{\pm1}]/(g_n)$.
+
+\begin{proposition}\label{prop:chebyshev}
+The inclusion $\Z[y]\subset\Z[q^{\pm1}]$ induces isomorphisms
+\[
+\Z[y]/(g_n)\cong\big(\Z[q]/\poch{n}^2\big)^{\sigma},
+\qquad
+\HabC{Y,2}\cong\Hq^{\sigma}.
+\]
+\end{proposition}
+
+\begin{proof}
+We compute invariants on an explicit basis.
+The ring $\Z[q^{\pm1}]$ is free over $\Z[y]$ with basis $1,q$, since $q^2=yq-1$ and $q^{-1}=y-q$.
+For $g\in\Z[y]$ monic, $\Z[q^{\pm1}]/(g)=\Z[y]/(g)\oplus\Z[y]/(g)\,q$.
+Moreover $\sigma(a+bq)=(a+by)-bq$.
+This equals $a+bq$ only if $2b=0$, hence only if $b=0$, since $\Z[y]/(g)$ is torsion-free.
+Hence $(\Z[q^{\pm1}]/(g_n))^\sigma=\Z[y]/(g_n)$.
+Also $\Z[q^{\pm1}]/(g_n)=\Z[q]/\poch{n}^2$, because $q$ is a unit modulo $\poch n$.
+The square $\poch{n}^2$ divides $\poch{2n}$, since the quotient is the Gaussian binomial $\binom{2n}{n}_q$ \accepted[standard].
+Hence the systems $\poch{n}$ and $\poch{n}^2$ are cofinal, and $\Hq=\varprojlim\Z[q]/\poch{n}^2$.
+Invariants commute with limits.
+\verified[proof; computations C6, C7, C10]
+\end{proof}
+
+Compare Borger and de~Smit's computation for the reduced periodic loci $Y(n)$ \cite[Prop.~10.3]{BdS18}.
+For even~$n$, the ring of functions on $Y(n)$ has index two in $\Z[\mu_n]^\sigma$.
+That defect remains on the reduced levels: the image of $\HabC{Y,2}\to\Z[\mu_n]^\sigma$ is the image of $\Z[y]$, which is the ring of functions on $Y(n)$.
+What Proposition~\ref{prop:chebyshev} shows is that taking invariants is exact on the thickened torsion loci, which are the levels of the Habiro completion.
+The reason is that the torsion loci of the quotient pull back to the doubled divisors $(1-q^k)^2$, not to~$\mu_k$.
+One expects the same doubling to relate the Lattès Habiro completion to the $\OK^\times$-invariants of the elliptic one (Section~\ref{sec:iq}).
+On the maximal orders $\Zmu{n}^\sigma$ themselves, invariants fail to be exact at~$2$ in a different sense.
+There, the cotangent space at $q=1$ acquires an extra dimension (Proposition~\ref{prop:q7real}).
+
+\subsection{Number fields and the Frobenius twist}
+
+Let $F$ be a number field, and let $R=\mathcal O_F[1/\Delta]$, with $\Delta$ divisible by the discriminant.
+Garoufalidis, Scholze, Wheeler and Zagier define the Habiro ring $\mathcal H_R$ \cite[Def.~1.1, (13)]{GSWZ24}.
+Its elements are collections $(f_m)_{m\ge1}$ of power series $f_m\in R[\zeta_m][[q-\zeta_m]]$.
+These are glued $p$-adically across $m\mapsto pm$, after applying the Frobenius~$\phi_p$ of $R^\wedge_p$.
+When $F$ is abelian over~$\Q$, they untwist the gluing by $a\mapsto(\phi_ma)_m$, where $\phi_m=\prod_p\phi_p^{v_p(m)}$.
+They obtain $\mathcal H_R\cong\mathcal H_{\Z[1/\Delta]}\otimes R$.
+At the primes dividing~$\Delta$, the gluing is empty \cite[§1.4, footnote~1, and after (13)]{GSWZ24}.
+\verified[cited]
+
+In the present picture, for $F$ abelian, $\mathcal H_R$ is a limit-side object over~$\Q$.
+After untwisting, it is the completion of~$\Gm$ along the torsion~$\mu_\infty$, with coefficients in~$R$, with the gluing at primes dividing~$\Delta$ dropped.
+Let $P$ be the set of primes not dividing~$\Delta$.
+The family $(\phi_p)_{p\in P}$ used for the untwisting is a $\Lambda_P$-structure on~$R$.
+For $F$ Galois over~$\Q$, such a structure exists only when $F$ is abelian (Proposition~\ref{prop:abelian}).
+Otherwise, the Frobenius twist takes its place.
+For an imaginary quadratic field, the Habiro completions of Section~\ref{subsec:origin} are of a different kind.
+They live over the torsion set~$\TK$ of the field itself, not over the torsion set of~$\Q$.

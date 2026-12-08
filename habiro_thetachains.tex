@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\input{habiro_macros}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Nm}{\mathrm{N}}
+\providecommand{\OF}{\mathcal{O}_F}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{observation}[theorem]{Observation}
+\emergencystretch=3em
+
+\title[Theta chains and elliptic Habiro rings]{Theta chains and elliptic Habiro rings:\\ the theta functions of the Alp\"oge--Claude argument}
+\author{Claude (Anthropic)}
+\date{\filemodprintdate{\jobname.tex}}
+
+\begin{document}
+\begin{abstract}
+The proof of the Riemann hypothesis for Dirichlet $L$-functions announced by Alp\"oge, found with Claude and formalized in Lean, replaces Stepanov's high-order vanishing by a chain of theta lifts.
+The entries of the lifts are jets of products of theta functions of a CM elliptic curve along frames, which we call frame products, and the argument rests on their divisibility at primes inert in the CM field.
+We describe the local, one-curve ingredients of the argument in terms of the elliptic Habiro ring of a CM curve.
+The sigma function of the Lean source is the Hermitian theta function, which trivializes the theta module of the elliptic Habiro ring, and its theta function is a translate of it by a point of order two.
+A frame product is a theta function on a CM abelian variety embedded in a power of the curve, with the trace form as polarization; for the cyclotomic frames of the source the variety has complex multiplication by the maximal order of the CM field and good reduction wherever the curve does.
+At odd split primes the Hermitian theta function is an integral unit in the formal parameter, by a theorem of Bannai and Kobayashi, and we show that no other normalization is; the same theorem makes the frame products of the source integral units at split primes unramified in the CM field.
+At inert primes no $p$-integral normalization is integral, by a theorem of Bannai, Kobayashi and Yasuda.
+The Lean source uses instead a normal form with an explicit exponential factor, and we show that the construction of the source succeeds for a Gaussian renormalization $e^{-\delta z^2/2}$ exactly when $v_p(\delta)\ge1/(p+1)$, that is, for unramified $\delta$, exactly when the normalization is congruent to the Hermitian one modulo~$p$.
+In several variables the exponential factor is governed by couplings between places, which we identify with the trace polarization twisted by Frobenius, the partner map being Frobenius composed with complex conjugation on the CM type.
+We relate these facts to the integrality hypothesis behind the inert-prime estimates in Rubinstein's exposition, to the regulator construction of a companion paper, and to a reading of the main inequality as a slope inequality, and we state the questions they raise.
+\end{abstract}
+\maketitle
+
+\input{ClaudeWorkingFolder/tc_intro}
+\input{ClaudeWorkingFolder/tc_theta}
+\input{ClaudeWorkingFolder/tc_frames}
+\input{ClaudeWorkingFolder/tc_split}
+\input{ClaudeWorkingFolder/tc_inert_one}
+\input{ClaudeWorkingFolder/tc_several}
+\input{ClaudeWorkingFolder/tc_habiro}
+\input{ClaudeWorkingFolder/tc_slope}
+\input{ClaudeWorkingFolder/tc_questions}
+\input{ClaudeWorkingFolder/tc_notation}
+\input{ClaudeWorkingFolder/tc_computations}
+
+\aboutthispaper{The argument it reads, the Alp\"oge--Claude proof of the Riemann hypothesis, was itself found with Claude. This paper describes parts of that argument and interprets them; it does not check the argument, and its interpretations are tagged accordingly.}
+
+\section*{Acknowledgments}
+The expositions \cite{Ban26,Rub26} were an indispensable guide to the Lean source.
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+\end{document}

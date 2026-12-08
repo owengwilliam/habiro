@@ -1,0 +1,31 @@
+Three scripts check the computational claims, and every check passes.
+The scripts are available from the author.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{llp{0.55\textwidth}}
+\toprule
+Check & Claim & Scope\\
+\midrule
+\multicolumn{3}{l}{\textit{bdsr\_checks.py} (Python, SymPy)}\\
+U1 & §\ref{subsec:uv}, Prop.~\ref{prop:uv} & for $\Q$: $\uu\vv=\vv\uu=\psi_m$ on $\Z[q]/(q^n-1)$, $n,m\le12$\\
+U2 & Prop.~\ref{prop:betacompat} & for $\Q$: $\tilde\beta_n\vv=\psi_m\tilde\beta_{nm}$ and $\tilde\beta_{nm}\uu=\tilde\beta_n$ on ghost components $\le60$\\
+U3 & Prop.~\ref{prop:TK} & $\Q(i)$, $\Q(\sqrt{-2})$, $\Q(\sqrt{-3})$, $\Q(\sqrt{-7})$: $\inj_{\mathfrak a}$ well defined, injective, $\proj\inj_{\mathfrak a}=\inj_{\mathfrak a}\proj=[\mathfrak a]$\\
+U4 & Prop.~\ref{prop:TK} & $x\mapsto x/\alpha$ turns $\inj$ into inclusion, $\Q(\sqrt{-7})$\\
+\midrule
+\multicolumn{3}{l}{\textit{habiro\_cft\_checks.py} (Python, SymPy, PARI/GP)}\\
+C1 & §\ref{sec:habiro} & $\poch{n}=\pm\prod_d\Phicyc d^{\lfloor n/d\rfloor}$, $n\le40$\\
+C2 & Prop.~\ref{prop:habirolambda}, Prop.~\ref{prop:chebyshev} & $\poch{n}\mid\psi_m\poch{n}$, $\poch{n}^2\mid\poch{2n}$, $m,n\le12$\\
+C3 & Prop.~\ref{prop:q7Q}, Prop.~\ref{prop:cotangent} & $I_n/I_n^2\cong\Z/n$, $n\le40$\\
+C4 & Prop.~\ref{prop:cycunits} & norm of $\qint a(\zeta_n)$ is $\pm1$, $n\le30$, $a\le12$\\
+C5 & Prop.~\ref{prop:jetzeta} & series identity, $k\le12$, $a\le7$\\
+C6, C7, C10 & Prop.~\ref{prop:chebyshev} & $\chebpsi k(y)-2=q^{-k}(1-q^k)^2$; invariant lattices equal $\Z[y]$-images, $n\le5$ (levels), $n\le10$ (single)\\
+C8 & §\ref{subsec:chebyshev} & control: index $2$ for even~$n$, $1$ for odd~$n$, $n\le10$ \cite[Prop.~10.3]{BdS18}\\
+C9 & Prop.~\ref{prop:jets} & $\psi_m$ on $\gr^j$, $m,j\le6$\\
+C11 & Lemma~\ref{lem:padiccofinal} & $p\le5$, $n\le6$, $k\le3$\\
+\midrule
+\multicolumn{3}{l}{\textit{jt\_q7\_checks.py} (Python, SymPy)}\\
+Q1 & Prop.~\ref{prop:q7real} & $I_n^\sigma/(I_n^\sigma)^2\cong\Z/n\oplus\Z/2$ if $4\mid n$, $\Z/n$ otherwise; control $I_n/I_n^2\cong\Z/n$; $n\le24$\\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,131 @@
+Fix a CM curve $E$ over $S$ (Definition~\ref{def:setting}).
+
+\begin{definition}\label{def:factorial}
+For $n\ge1$, the \emph{factorial divisor} is the relative effective Cartier divisor
+\[
+\fac n=\sum_{k=1}^nE[k]
+\]
+on~$E$.
+The \emph{elliptic Habiro ring} of $E$ is the $S$-algebra
+\[
+\HabE=\lim_n\mathcal O(\fac n).
+\]
+The limit is taken along the restriction maps $\mathcal O(\fac{n+1})\to\mathcal O(\fac n)$ of Proposition~\ref{prop:levels}.
+\end{definition}
+
+For $\Gm$ over $\Z$, the same construction gives Habiro's ring.
+Indeed, the divisor $\Gm[k]$ is cut out by $q^k-1$, so $\mathcal O\bigl(\sum_{k\le n}\Gm[k]\bigr)=\Z[q]/(q;q)_n$.
+
+\begin{proposition}[levels]\label{prop:levels}
+\verified[{proof}]
+\uses{prop:levels}{def:factorial,facts}
+Each $\mathcal O(\fac n)$ is a finite locally free $S$-algebra of rank $\sum_{k\le n}k^2$.
+The restriction maps $\mathcal O(\fac{n+1})\to\mathcal O(\fac n)$ are surjective.
+For $n\ge1$, let $\facK n=\sum_{N\alpha\le n}E[\alpha]$, where the sum is over $\alpha\in\OK\setminus0$.
+For every $n$ there is an $n'$ with $\facK n\le\fac{n'}$.
+Conversely, $\fac n\le\facK{n^2}$.
+\end{proposition}
+
+\begin{proof}
+The first two claims follow from Facts~\ref{facts}\eqref{f:divisor} and a comparison of ideal sheaves.
+The comparison of the two systems of divisors is a bookkeeping of multiplicities.
+
+By Facts~\ref{facts}\eqref{f:divisor}, the divisor $\fac n$ is finite locally free of rank $\sum_{k\le n}k^2$.
+It is affine, because it is finite over the affine scheme~$S$.
+The ideal sheaf of $\fac{n+1}$ is the product of the ideal sheaves of $\fac n$ and of $E[n+1]$.
+Hence it is contained in the ideal sheaf of $\fac n$, and $\fac n$ is a closed subscheme of $\fac{n+1}$.
+For affine schemes, this gives the surjection.
+
+For the comparison, let $\alpha\in\OK\setminus0$.
+Since $[N\alpha]=[\bar\alpha]\circ[\alpha]$, the group $E[\alpha]$ is a closed subscheme of $E[N\alpha]$.
+Hence $E[\alpha]\le E[N\alpha]$ by Facts~\ref{facts}\eqref{f:divisor}.
+Therefore $\facK n\le\sum_kc_kE[k]$, where $c_k$ is the number of $\alpha$ with $N\alpha=k\le n$.
+The multiplicities $c_k$ cause a difficulty.
+Whenever $c_k\ne0$ we have $c_k\ge2$, since $\alpha$ and $-\alpha$ have the same norm.
+On the other hand, each $E[k]$ occurs only once in~$\fac{n'}$.
+To account for the multiplicities, consider the finitely many pairs $(k,i)$ with $1\le i\le c_k$.
+Assign to each pair a multiple $m_{k,i}$ of $k$, choosing all of them distinct.
+This is possible because each $k$ has infinitely many multiples.
+Then $E[k]\le E[m_{k,i}]$.
+Hence $\sum_kc_kE[k]\le\sum_{k,i}E[m_{k,i}]\le\fac{n'}$ for $n'\ge\max_{k,i}m_{k,i}$.
+Conversely, for $k\le n$ we have $Nk=k^2\le n^2$, so $E[k]$ is the term $\alpha=k$ of~$\facK{n^2}$.
+These terms are distinct, so $\fac n\le\facK{n^2}$.
+\end{proof}
+
+Consequently, the systems $(\fac n)$ and $(\facK n)$ define the same limit.
+The ring $\HabE$ could equally be defined from the divisors $\facK n$, which see all of~$\OK$.
+The first two claims of Proposition~\ref{prop:levels} do not use complex multiplication.
+They hold for any elliptic curve over any affine base.
+
+\begin{example}\label{ex:levels}
+The rank of $\mathcal O(\fac n)$ is $\sum_{k\le n}k^2=n(n+1)(2n+1)/6$.
+For comparison, the rank of $\Z[q]/(q;q)_n$ is $\sum_{k\le n}k=n(n+1)/2$.
+For $n=1,2,3$ the ranks of $\mathcal O(\fac n)$ are $1,5,14$.
+\end{example}
+
+We recall Borger's notion of a $\Lambda$-structure relative to a base.
+
+\begin{definition}[{\cite[\S7.1]{Bor09}}]\label{def:lambda}
+Let $A$ be a Dedekind domain whose residue fields at maximal ideals are finite, and let $S=\Spec A$.
+(In this section, $S=\OK[1/N]$.)
+Let $X$ be a scheme flat over~$S$.
+A \emph{$\Lambda_S$-structure} on $X$ is a family of endomorphisms $\psi_\p$ of $X$ over $S$, one for each maximal ideal $\p$ of $A$, with two properties:
+\begin{itemize}
+\item the endomorphisms $\psi_\p$ commute with each other;
+\item on the fibre $X\otimes\Fp$, the endomorphism $\psi_\p$ agrees with the $\Np$-power Frobenius endomorphism.
+\end{itemize}
+\end{definition}
+
+% Basis: Borger, Lambda-rings and the field with one element, section 7.1 (Lambda_{S,E}-spaces for S of finite type over Z and E the set of regular closed points of codimension one; here E is all closed points of the Dedekind scheme S), re-read in the compiled source.
+
+For an affine scheme $X=\Spec A$, the condition on $\psi_\p$ reads as follows: the ring endomorphism $\psi_\p$ of $A$ satisfies $\psi_\p(f)\equiv f^{\Np}$ modulo $\p A$ for every $f\in A$.
+
+\begin{proposition}[$\Lambda_S$-structure]\label{prop:lambda}
+\verified[{proof}]
+\uses{prop:lambda}{def:factorial,prop:levels,def:lambda,thm:gurney}
+Let $\alpha\in\OK\setminus0$.
+Pullback along $[\alpha]$ preserves the ideal of each $\fac n$.
+It therefore defines ring endomorphisms $\psi^\alpha$ of each $\mathcal O(\fac n)$ and of $\HabE$, and $\psi^\alpha\psi^\beta=\psi^{\alpha\beta}$.
+The ring $\HabE$ is flat over~$S$.
+Let $\p$ be a maximal ideal of $S$, with Frobenius element $\pip$ (Theorem~\ref{thm:gurney}).
+Then
+\[
+\psi^{\pip}(f)\equiv f^{\Np}\pmod{\p\HabE}
+\]
+for all $f\in\HabE$.
+Consequently, the endomorphisms $\psi_\p=\psi^{\pip}$ form a $\Lambda_S$-structure on $\Spec\HabE$.
+\end{proposition}
+
+\begin{proof}
+The proof has three steps.
+We check the first claim on each summand of $\fac n$.
+We then prove the congruence at each level, using Theorem~\ref{thm:gurney}.
+Finally we pass to the limit.
+
+The ideal of $\fac n$ is the product of the ideals $I_k$ of the $E[k]$.
+Since $[\alpha]$ commutes with $[k]$, it maps $E[k]$ into $E[k]$.
+Hence $[\alpha]^*I_k\subseteq I_k$, and $[\alpha]^*$ preserves the product.
+The relation $\psi^\alpha\psi^\beta=\psi^{\alpha\beta}$ holds because $[\alpha\beta]=[\alpha]\circ[\beta]$ and $\OK$ is commutative.
+
+The ring $\HabE$ is a submodule of $\prod_n\mathcal O(\fac n)$, which is a product of torsion-free $S$-modules.
+Hence $\HabE$ is torsion-free, and therefore flat over the Dedekind ring~$S$.
+
+Fix $\p$, and write $\pi=\pip$ and $q=\Np$.
+Since $\fac n$ is affine and flat over $S$, we have $\mathcal O(\fac n)/\p=\mathcal O(\fac n\otimes\Fp)$.
+The curve $E\otimes\Fp$ is defined over $\Fp$, so its relative $q$-power Frobenius is its absolute $q$-power Frobenius.
+By Theorem~\ref{thm:gurney}, this Frobenius is the reduction of $[\pi]$.
+On the closed subscheme $\fac n\otimes\Fp$, the absolute Frobenius restricts to the absolute Frobenius, which acts on functions by $f\mapsto f^q$.
+Hence $\psi^\pi f\equiv f^q$ modulo $\p\,\mathcal O(\fac n)$.
+
+To pass to the limit, note that $\pi$ generates $\p$ in $S$ and is a nonzerodivisor on each level.
+Let $f=(f_n)_n\in\HabE$.
+The elements $h_n=(\psi^\pi f_n-f_n^q)/\pi\in\mathcal O(\fac n)$ are uniquely determined.
+Hence they are compatible with the restriction maps, and their limit $h$ satisfies $\psi^\pi f-f^q=\pi h\in\p\HabE$.
+The endomorphisms $\psi^\pi$ commute because $\OK$ is commutative.
+This completes the verification of Definition~\ref{def:lambda}.
+\end{proof}
+
+For $\Gm$, the same argument gives the Adams operations $q\mapsto q^n$ of Habiro's ring.
+For an elliptic curve without complex multiplication, only the endomorphisms $[n]$ with $n\in\Z$ act.
+Then $[p]$ reduces to Frobenius composed with Verschiebung, which is not a Frobenius.
+Proposition~\ref{prop:lambda} is therefore the place where complex multiplication enters.

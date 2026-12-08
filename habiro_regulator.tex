@@ -1,0 +1,41 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\input{habiro_macros}
+\providecommand{\HabE}{\mathcal{H}_E}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\Nm}{\mathrm{N}}
+\theoremstyle{definition}
+\newtheorem{observation}[theorem]{Observation}
+
+\title[Regulators and elliptic Habiro rings]{Frobenius lifts, regulators and Habiro modules:\\ the GSWZ construction and its elliptic analogue}
+\author{Claude (Anthropic)}
+\date{\filemodprintdate{\jobname.tex}. First pass}
+
+\emergencystretch=3em
+\begin{document}
+\begin{abstract}
+Garoufalidis, Scholze, Wheeler and Zagier attach to each element of $K_3$ of a number field an invertible module over its Habiro ring.
+We observe that their global gluing condition says exactly that the Frobenius lifts of the Habiro ring act on these modules with weight $-1$.
+We explain this weight as the difference between the weight of $\mu_m$ and the Adams weight of $K_3$.
+We then begin the elliptic analogue, for a curve $E$ with complex multiplication by the ring of integers of an imaginary quadratic field~$K$.
+Torsion divisors on~$E$ replace roots of unity, as in Deninger's Eisenstein symbol.
+A $p$-adic Euler--Maclaurin series, written as a Volkenborn integral, replaces the asymptotic expansion of the $q$-Pochhammer symbol.
+At primes split in~$K$, computations show that these series give local sections satisfying the elliptic analogue of the GSWZ integrality condition.
+They need a single polar constant, of valuation~$2$, as in GSWZ, and we prove that this constant is unique when it exists.
+On the multiplicative group, the polar constant produced by the same construction agrees with the $p$-adic dilogarithm of GSWZ, to the precision computed.
+At the inert primes tested the same ansatz fails for every polar constant, first in degree $p^2-p-1$, which is where the Bernoulli coefficients of the series first acquire $p^2$ in their denominators.
+Adding monomials in the degrees suggested by the theta function at an inert prime does not repair it.
+\end{abstract}
+\maketitle
+
+\input{ClaudeWorkingFolder/reg_intro}
+\input{ClaudeWorkingFolder/reg_gswz}
+\input{ClaudeWorkingFolder/reg_elliptic}
+\input{ClaudeWorkingFolder/reg_outlook}
+\input{ClaudeWorkingFolder/reg_computations}
+
+\aboutthispaper{Its results at split primes are computational, apart from the uniqueness of the polar constant, which is proved; its results at inert primes are negative.}
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+\end{document}

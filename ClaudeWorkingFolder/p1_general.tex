@@ -1,0 +1,355 @@
+In this section and the next, $K$ is an arbitrary imaginary quadratic field.
+Let $H$ be its Hilbert class field, and $\OH$ the ring of integers of~$H$.
+For a nonzero ideal $\mathfrak a$ of $\OK$, we write $\artin{\mathfrak a}\in\operatorname{Gal}(H/K)$ for its Artin symbol.
+We use the following facts from class field theory \accepted[standard].
+\begin{itemize}
+\item The extension $H/K$ is unramified at every prime.
+\item The map $\mathfrak a\mapsto\artin{\mathfrak a}$ is a surjective homomorphism from the group of fractional ideals of $K$ onto $\operatorname{Gal}(H/K)$, and its kernel is the group of principal ideals.
+\item Let $\p$ be a prime of~$K$.
+The automorphism $\artin\p$ fixes every prime $\Pfrak$ of $H$ over~$\p$, and $\artin\p(x)\equiv x^{\Np}$ modulo $\Pfrak$ for $x\in\OH$.
+\end{itemize}
+Since $H/K$ is unramified, $\OH/\p\OH$ is the product of the fields $\OH/\Pfrak$.
+Hence $\artin\p(x)\equiv x^{\Np}$ modulo $\p\OH$.
+
+\subsection{Curves of Shimura type}
+
+\begin{definition}\label{def:shimura}
+Let $N$ be a positive integer, and set $\SK=\OK[1/N]$ and $\SH=\OH[1/N]$.
+A \emph{CM curve of Shimura type over $\SH$} is an elliptic curve $E$ over $\SH$ together with a ring homomorphism $\alpha\mapsto[\alpha]$ from $\OK$ to $\operatorname{End}_{\SH}(E)$, with two properties:
+\begin{enumerate}
+\item the endomorphism $[\alpha]$ acts on the Lie algebra of $E$ as multiplication by the image of $\alpha$ in $\mathcal O(\SH)$;
+\item the action of $\operatorname{Gal}(\overline K/H)$ on the torsion points of the generic fibre factors through $\operatorname{Gal}(K^{\mathrm{ab}}/H)$.
+\end{enumerate}
+\end{definition}
+
+Condition~(2) is Gurney's definition of Shimura type \verified[{cited: \cite{Gur21}, \S4.1}].
+Condition~(1) is his normalization of the complex multiplication \verified[{cited: \cite{Gur21}, \S1.1}].
+Suppose that $K$ has class number one, so that $H=K$.
+Then every CM curve over $K$ is of Shimura type \verified[{cited: \cite{Gur21}, \S4.1}].
+In this case Definition~\ref{def:shimura} reduces to Definition~\ref{def:setting}.
+Indeed, $\operatorname{End}_{\SH}(E)$ embeds in the endomorphism ring of the generic fibre, which is an order of $K$ containing~$\OK$; hence $\operatorname{End}_{\SH}(E)=\OK$.
+Condition~(2) concerns only the generic fibre.
+We therefore also say that an elliptic curve over $H$ with complex multiplication by $\OK$, normalized as in~(1), is of Shimura type when it satisfies~(2).
+
+Such curves exist for every~$K$.
+By a theorem of Shimura, there are infinitely many primes $\p_0$ of $K$ with the following property: some CM elliptic curve over $H$ of Shimura type has good reduction at every prime of $H$ not dividing~$\p_0$ \verified[{cited: \cite{Gur21}, Theorem~4.2}].
+Take $N=N\p_0$.
+The N\'eron model of such a curve over $\OH[1/N]$ is a CM curve of Shimura type over~$\SH$.
+The endomorphisms extend by the N\'eron mapping property, and condition~(1) can be arranged by composing with complex conjugation on~$\OK$.
+On the other hand, no CM elliptic curve over $H$ of Shimura type has good reduction everywhere \verified[{cited: \cite{Gur21}, Proposition~4.3}].
+Hence $N>1$.
+
+Fix a CM curve $E$ of Shimura type over~$\SH$.
+For a nonzero ideal $\mathfrak a$ of $\OK$, let $E[\mathfrak a]$ be the subgroup scheme of points killed by every $[\alpha]$ with $\alpha\in\mathfrak a$.
+If $\mathfrak a=\alpha\OK$, then $E[\mathfrak a]=E[\alpha]$.
+
+\begin{facts}\label{facts3}
+\begin{enumerate}
+\item\label{g:torsion}
+The group scheme $E[\mathfrak a]$ is finite locally free over $\SH$ of degree $N\mathfrak a$.
+It is \'etale exactly over the open subscheme where $\mathfrak a$ generates the unit ideal, that is, away from the primes dividing~$\mathfrak a$ \verified[{cited: \cite{Gur21}, Proposition~1.6 and \S1.5}].
+It is a relative effective Cartier divisor on $E$ \accepted[standard].
+Over an algebraically closed field of characteristic zero, $E[\mathfrak a]$ is free of rank one over $\OK/\mathfrak a$ \accepted[standard].
+\item\label{g:linear}
+Let $E$ and $E'$ be elliptic curves over $\SH$ with $\OK$-actions normalized as in Definition~\ref{def:shimura}(1).
+Then every homomorphism $f\colon E\to E'$ is $\OK$-linear \verified[{proof}].
+\end{enumerate}
+\end{facts}
+
+\begin{proof}[Proof of~\eqref{g:linear}]
+Let $\alpha\in\OK$, and consider the homomorphism $g=f\circ[\alpha]-[\alpha]\circ f$.
+On Lie algebras it induces $f_*\alpha-\alpha f_*$, which is zero because both actions are multiplication by the same scalar.
+The generic fibre has characteristic zero.
+There, a homomorphism of elliptic curves that is zero on Lie algebras is zero.
+Since $E'$ is separated and $\SH$ is integral, it follows that $g=0$.
+\end{proof}
+
+\subsection{Frobenius lifts}
+
+Let $\sigma\in\operatorname{Gal}(H/K)$.
+Let $\tilde\sigma\colon\SH\to\SH$ be the automorphism of schemes with $\tilde\sigma^*=\sigma$ on $\mathcal O(\SH)$.
+Let $\sigma^*E=E\times_{\SH,\tilde\sigma}\SH$, with the pulled-back $\OK$-action.
+Then $\sigma^*E$ is again a CM curve of Shimura type over~$\SH$.
+Condition~(1) holds because $\sigma$ fixes $\OK\subseteq\mathcal O(\SH)$.
+Indeed, the Lie algebra of $\sigma^*E$ is the pullback by $\tilde\sigma$ of the Lie algebra of~$E$, so it carries the same scalar action.
+Condition~(2) is preserved because $\operatorname{Gal}(\overline K/K^{\mathrm{ab}})$ is normal in $\operatorname{Gal}(\overline K/K)$.
+The projection $c_\sigma\colon\sigma^*E\to E$ is an isomorphism of schemes covering~$\tilde\sigma$.
+For every $\SH$-morphism $f\colon X\to Y$, the square
+\[
+c_\sigma\circ\sigma^*f=f\circ c_\sigma
+\]
+commutes, since it is a base change.
+For a maximal ideal $\p$ of $\SK$, we write $\sigma_\p^*E$ and $c_\p$ for $\artin\p^*E$ and~$c_{\artin\p}$.
+
+\begin{theorem}[Gurney]\label{thm:gurney2}
+\verified[{cited: \cite{Gur21}, Lemma~5.2 and Theorem~5.3}]
+For every maximal ideal $\p$ of $\SK$ there is a unique homomorphism
+\[
+\psi_\p\colon E\to\sigma_\p^*E
+\]
+of group schemes over $\SH$ that reduces modulo $\p$ to the $\Np$-power relative Frobenius of $E\otimes_{\OK}\Fp$ over $\SH\otimes_{\OK}\Fp$.
+Its kernel is $E[\p]$.
+For maximal ideals $\p$ and $\mathfrak l$ of $\SK$,
+\[
+\sigma_{\mathfrak l}^*(\psi_\p)\circ\psi_{\mathfrak l}=\sigma_\p^*(\psi_{\mathfrak l})\circ\psi_\p
+\]
+as homomorphisms from $E$ to $(\artin\p\artin{\mathfrak l})^*E$.
+\end{theorem}
+
+% Basis: Gurney, (5.1) sets S = Spec O_L[g^{-1}] unramified over O_K with E good over S; here L = H, g = N O_K. Theorem 5.3: (ii) Shimura type implies (i) existence of unique psi_p lifting the Np-power relative Frobenius of E_p / S_p, S_p = S x_{O_K} O_K/p, and the commuting square. Lemma 5.2: uniqueness and kernel E[p].
+% Gurney's relative Frobenius has target sigma_p^*(E) reduced mod p, which is the Frobenius twist because sigma_p restricts to the q-power Frobenius of S_p.
+
+The relative Frobenius in Theorem~\ref{thm:gurney2} has the right target, for the following reason.
+On $\SH\otimes_{\OK}\Fp$, the automorphism $\tilde\sigma_\p$ restricts to the absolute $\Np$-power Frobenius.
+Hence $\sigma_\p^*E\otimes_{\OK}\Fp$ is the Frobenius twist of $E\otimes_{\OK}\Fp$.
+
+\begin{definition}\label{def:Enat}
+Let $\Enat$ be the scheme $E$, regarded as a scheme over $\SK$ through $\SH\to\SK$.
+For a maximal ideal $\p$ of $\SK$, let
+\[
+\Psip=c_\p\circ\psi_\p\colon\Enat\to\Enat.
+\]
+\end{definition}
+
+The morphism $\Psip$ is an endomorphism of $\Enat$ over $\SK$, because $\tilde\sigma_\p$ is an automorphism of $\SH$ over~$\SK$.
+It is not a morphism over $\SH$ unless $\artin\p=1$, that is, unless $\p$ is principal.
+
+\begin{theorem}[$\Lambda_{\SK}$-structure on the curve]\label{thm:lambdacurve}
+\verified[{proof}]
+\uses{thm:lambdacurve}{thm:gurney2,def:Enat,def:lambda,facts3}
+The endomorphisms $\Psip$, for $\p$ running over the maximal ideals of $\SK$, form a $\Lambda_{\SK}$-structure on $\Enat$ (Definition~\ref{def:lambda}).
+Moreover:
+\begin{enumerate}
+\item\label{lc:base}
+$\Psip$ covers $\tilde\sigma_\p$ on $\SH$, so on $\mathcal O(\SH)$ it induces the Artin symbol~$\artin\p$;
+\item\label{lc:alpha}
+$\Psip\circ[\alpha]=[\alpha]\circ\Psip$ for every $\alpha\in\OK$;
+\item\label{lc:torsion}
+$\Psip$ maps $E[\mathfrak a]$ into itself for every nonzero ideal $\mathfrak a$ of~$\OK$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We read the Frobenius condition off Theorem~\ref{thm:gurney2}, using the factorization of the absolute Frobenius.
+We deduce commutativity from Gurney's commuting square by base change.
+
+The scheme $\Enat$ is flat over $\SK$, because $E$ is flat over $\SH$ and $\SH$ is finite \'etale over~$\SK$.
+
+\emph{Frobenius.}
+Let $q=\Np$, let $S_\p=\SH\otimes_{\OK}\Fp$, and let $X=E\otimes_{\OK}\Fp$.
+The scheme $X$ is also the fibre $\Enat\otimes_{\SK}\Fp$.
+Let $X^{(q)}=X\times_{S_\p,\Fr_{S_\p}}S_\p$.
+The absolute $q$-power Frobenius of $X$ factors as $W\circ F_{X/S_\p}$, where $F_{X/S_\p}\colon X\to X^{(q)}$ is the relative Frobenius and $W\colon X^{(q)}\to X$ is the projection \accepted[standard].
+On $S_\p$, the automorphism $\tilde\sigma_\p$ restricts to~$\Fr_{S_\p}$.
+Hence the reduction of $\sigma_\p^*E$ is $X^{(q)}$, and the reduction of $c_\p$ is~$W$.
+By Theorem~\ref{thm:gurney2}, the reduction of $\psi_\p$ is $F_{X/S_\p}$.
+Therefore the reduction of $\Psip$ is the absolute $q$-power Frobenius of~$X$.
+
+\emph{Commutativity.}
+Let $\sigma,\tau\in\operatorname{Gal}(H/K)$.
+We identify $\sigma^*\tau^*E$ with $E\times_{\SH,\tilde\tau\circ\tilde\sigma}\SH$.
+Since $\operatorname{Gal}(H/K)$ is abelian, this is also $\tau^*\sigma^*E$.
+All projections below are the projections of these fibre products.
+Let $\p$ and $\mathfrak l$ be maximal ideals of~$\SK$.
+Let $c'\colon\sigma_\p^*\sigma_{\mathfrak l}^*E\to\sigma_{\mathfrak l}^*E$ be the projection.
+By the base-change square, $\psi_{\mathfrak l}\circ c_\p=c'\circ\sigma_\p^*(\psi_{\mathfrak l})$.
+Hence
+\[
+\Psi_{\mathfrak l}\circ\Psip=c_{\mathfrak l}\circ c'\circ\sigma_\p^*(\psi_{\mathfrak l})\circ\psi_\p.
+\]
+Here $c_{\mathfrak l}\circ c'$ is the projection to $E$ of $E\times_{\SH,\tilde\sigma}\SH$, where $\tilde\sigma=\tilde\sigma_{\mathfrak l}\circ\tilde\sigma_\p$.
+Symmetrically, $\Psip\circ\Psi_{\mathfrak l}$ is the projection for $\tilde\sigma_\p\circ\tilde\sigma_{\mathfrak l}$, composed with $\sigma_{\mathfrak l}^*(\psi_\p)\circ\psi_{\mathfrak l}$.
+Since $\operatorname{Gal}(H/K)$ is abelian, $\tilde\sigma_\p\circ\tilde\sigma_{\mathfrak l}=\tilde\sigma_{\mathfrak l}\circ\tilde\sigma_\p$, so the two projections are the same.
+The two composites therefore agree by the last statement of Theorem~\ref{thm:gurney2}.
+
+\eqref{lc:base}
+This holds because $c_\p$ covers $\tilde\sigma_\p$ and $\psi_\p$ is a morphism over~$\SH$.
+
+\eqref{lc:alpha}
+By Facts~\ref{facts3}\eqref{g:linear}, $\psi_\p\circ[\alpha]=[\alpha]\circ\psi_\p$.
+On the right, $[\alpha]$ is the action on $\sigma_\p^*E$, which is $\sigma_\p^*[\alpha]$.
+By the base-change square, $c_\p\circ\sigma_\p^*[\alpha]=[\alpha]\circ c_\p$.
+
+\eqref{lc:torsion}
+By part~\eqref{lc:alpha}, $\psi_\p$ maps $E[\mathfrak a]$ into $(\sigma_\p^*E)[\mathfrak a]=\sigma_\p^*(E[\mathfrak a])$.
+The projection $c_\p$ maps this group onto $E[\mathfrak a]$.
+\end{proof}
+
+\begin{remark}\label{rem:h1}
+When $K$ has class number one, $H=K$ and every $\artin\p$ is trivial.
+Then $c_\p$ is the identity, and $\Psip=\psi_\p=[\pip]$ is the Frobenius endomorphism of Theorem~\ref{thm:gurney}.
+
+In general, let $\p=\pi\OK$ be a principal prime.
+Then $\psi_\p$ is an endomorphism of $E$ with kernel $E[\p]$.
+The ring $\operatorname{End}_{\SH}(E)$ is $\OK$, because the endomorphism ring of the generic fibre is an order containing~$\OK$.
+Hence $\psi_\p=[\beta]$ for some $\beta$ with $E[\beta]=E[\pi]$.
+By Facts~\ref{facts3}\eqref{g:torsion}, $\beta=u\pi$ for a unit~$u$.
+For a non-principal prime, $\psi_\p$ goes to the conjugate curve $\sigma_\p^*E$, and $\Psip$ is not a morphism over~$\SH$.
+The global functions on $\Enat$ form the ring $\mathcal O(\SH)$, and on this ring the $\Lambda_{\SK}$-structure is given by the Artin symbols.
+
+Conversely, consider an elliptic curve over $\OH[1/N]$ with complex multiplication by $\OK$, normalized as in Definition~\ref{def:shimura}(1).
+Suppose that, for every prime $\p$ of $K$ not dividing $N$, it admits a homomorphism $E\to\sigma_\p^*E$ lifting the $\Np$-power relative Frobenius, with the commuting squares of Theorem~\ref{thm:gurney2}.
+Gurney shows that the curve is then of Shimura type \verified[{cited: \cite{Gur21}, Theorem~5.3, (i) implies (ii), with $L=H$ and $g=N\OK$}].
+So Shimura type is exactly the condition for $\Enat$ to carry endomorphisms $\Psip$ of the form $c_\p\circ\psi_\p$ with these properties.
+\end{remark}
+
+\begin{proposition}[comparison with Serre's tensor construction]\label{prop:serre}
+\verified[{proof}]
+\uses{prop:serre}{thm:gurney2,facts3}
+Let $\p$ be a maximal ideal of $\SK$.
+Let $i_\p\colon E\to\p^{-1}\otimes_{\OK}E$ be the isogeny induced by the inclusion $\OK\subseteq\p^{-1}$; its kernel is $E[\p]$ \verified[{cited: \cite{Gur21}, \S1.5}].
+There is a unique isomorphism $\gamma_\p\colon\p^{-1}\otimes_{\OK}E\to\sigma_\p^*E$ with $\psi_\p=\gamma_\p\circ i_\p$.
+\end{proposition}
+
+\begin{proof}
+Both $i_\p$ and $\psi_\p$ are isogenies with kernel $E[\p]$ (Theorem~\ref{thm:gurney2}).
+An isogeny of elliptic curves over $\SH$ is the fppf quotient by its kernel, which is a finite locally free subgroup scheme \accepted[standard].
+Hence both $\p^{-1}\otimes E$ and $\sigma_\p^*E$ are the quotient $E/E[\p]$.
+It follows that $\psi_\p$ factors uniquely through $i_\p$, by an isomorphism.
+\end{proof}
+
+Borger and de~Smit define operations $\psi_{\mathfrak a}$ on the moduli stack of elliptic curves with complex multiplication by $\OK$, and on its universal curve \verified[{cited: \cite{BdS18}, \S11.1}].
+On the stack, $\psi_{\mathfrak a}$ sends $E$ to $\mathfrak a^{-1}\otimes E$; on the universal curve, it sends $(E,x)$ to $(\mathfrak a^{-1}\otimes E,1\otimes x)$.
+Proposition~\ref{prop:serre} compares the two constructions for a curve of Shimura type.
+It says that $\Psip$ is their $\psi_\p$ followed by the isomorphism $c_\p\circ\gamma_\p\colon\p^{-1}\otimes E\to E$ covering~$\tilde\sigma_\p$.
+Thus the point of the moduli stack given by $E$ is compatible with the two families of operations.
+Theorem~\ref{thm:lambdacurve} says that, along this point, the operations of Borger and de~Smit become honest endomorphisms of a scheme.
+
+\subsection{A test for Shimura type, and an example of class number two}
+
+When the class group is cyclic, one isogeny decides whether a curve is of Shimura type.
+We use two invariants of Gurney \verified[{cited: \cite{Gur21}, \S\S2.1--2.2}].
+Let $E$ be a CM elliptic curve over~$H$.
+The first invariant is the character $\rho_E\colon\operatorname{Gal}(H^{\mathrm{ab}}/H)\to\widehat{\OK}^\times$ by which Galois acts on the torsion $E(\overline K)_{\mathrm{tors}}\cong K/\OK$.
+The second is the class $c_E\in\operatorname{Cl}_K$ of the period lattice of~$E$.
+
+\begin{lemma}\label{lem:cyclic}
+\verified[{proof}]
+\uses{lem:cyclic}{def:shimura}
+Suppose that $\operatorname{Cl}_K$ is cyclic, generated by the class of a prime~$\p$.
+Let $E$ be an elliptic curve over $H$ with complex multiplication by $\OK$, normalized as in Definition~\ref{def:shimura}(1).
+Then $E$ is of Shimura type if and only if $E/E[\p]\cong\sigma_\p^*E$ over~$H$.
+\end{lemma}
+
+\begin{proof}
+We compare the invariants $(\rho,c)$ of the two curves.
+Then we identify the resulting condition $\rho^{\sigma}=\rho$ with Shimura type, by a computation with commutators.
+
+The pair $(\rho_E,c_E)$ determines $E$ up to isomorphism over $H$ \verified[{cited: \cite{Gur21}, Proposition~2.4}].
+The natural map $E\to\p^{-1}\otimes_{\OK}E$ is an isogeny with kernel $E[\p]$ \verified[{cited: \cite{Gur21}, \S1.5}].
+Hence the quotient $E/E[\p]$ is $\p^{-1}\otimes_{\OK}E$, and its invariants are $(\rho_E,[\p]^{-1}c_E)$ \verified[{cited: \cite{Gur21}, \S2.3(iii)}].
+Let $\tilde\sigma$ be any extension of $\artin\p$ to $H^{\mathrm{ab}}$, and set $\rho_E^{\sigma}(g)=\rho_E(\tilde\sigma g\tilde\sigma^{-1})$.
+The invariants of $\sigma_\p^*E$ are $(\rho_E^{\sigma},[\p]^{-1}c_E)$ \verified[{cited: \cite{Gur21}, \S2.3(ii)}].
+Hence $E/E[\p]\cong\sigma_\p^*E$ if and only if $\rho_E^{\sigma}=\rho_E$.
+
+Let $G=\operatorname{Gal}(H^{\mathrm{ab}}/K)$ and $A=\operatorname{Gal}(H^{\mathrm{ab}}/H)$.
+Then $A$ is an abelian normal subgroup of~$G$.
+The quotient $G/A=\operatorname{Gal}(H/K)$ is cyclic, generated by the image of~$\tilde\sigma$.
+The map $a\mapsto\tilde\sigma a\tilde\sigma^{-1}a^{-1}$ is a continuous homomorphism $A\to A$, so its image $B$ is a closed subgroup.
+The subgroup $B$ is normal in $G=\overline{\langle\tilde\sigma\rangle}A$.
+The quotient $G/B$ is abelian, because $\tilde\sigma$ commutes with $A$ modulo~$B$.
+Since $B$ consists of commutators, $B$ is the closure of the commutator subgroup of~$G$.
+The maximal abelian extension of $K$ inside $H^{\mathrm{ab}}$ is $K^{\mathrm{ab}}$, since $K^{\mathrm{ab}}$ contains $H$ and is abelian over~$H$.
+Hence $\operatorname{Gal}(H^{\mathrm{ab}}/K^{\mathrm{ab}})=B$.
+Now $\rho_E^{\sigma}=\rho_E$ means that $\rho_E$ is trivial on~$B$.
+Equivalently, the Galois action on torsion factors through $\operatorname{Gal}(K^{\mathrm{ab}}/H)$, which is Definition~\ref{def:shimura}(2).
+\end{proof}
+
+\begin{example}[the running example of class number two]\label{ex:q15}
+\verified[{computation: \textit{p1\_q15\_checks.py}, Q1--Q4}]
+Let $K=\Q(\sqrt{-15})$.
+It has class number two and Hilbert class field $H=K(\sqrt5)=\Q(\sqrt5,\sqrt{-3})$ \accepted[standard].
+Put $\phi=(1+\sqrt5)/2$ and $w=(-1+\sqrt{-3})/2$.
+The prime $2$ splits in $K$ as $\p\bar\p$, where $\p^2=\bigl((1+\sqrt{-15})/2\bigr)$.
+Neither factor is principal, since $K$ has no element of norm~$2$.
+Hence $\artin\p$ is the nontrivial element of $\operatorname{Gal}(H/K)$; it fixes $\sqrt{-15}$ and sends $\sqrt5$ to~$-\sqrt5$.
+Let $E$ be the curve over $H$ given by
+\[
+y^2-\phi w\,xy=x^3+(-2+\phi-2w+\phi w)x^2+w(54\phi-87)x+301-186\phi.
+\]
+\begin{enumerate}
+\item The $j$-invariant of $E$ is $(-191025+85995\sqrt5)/2$.
+Its conjugate $(-191025-85995\sqrt5)/2$ is $j\bigl((1+\sqrt{-15})/2\bigr)$.
+Hence $E$ has complex multiplication by~$\OK$ (check Q1).
+\item The discriminant of this model has norm $3^{12}$.
+The conductor of $E$ is $\Pfrak_3^2$, where $\Pfrak_3$ is the prime of $H$ over~$3$ (check Q2).
+\item The three points of order two are defined over~$H$.
+Exactly two of the three quotients by them have $j$-invariant $\artin\p(j(E))$, and both are isomorphic to $\sigma_\p^*E$ over $H$ (check Q3).
+These two points span $E[\p]$ and $E[\bar\p]$, for the following reason.
+The quotients by $E[\p]$ and $E[\bar\p]$ are $\p^{-1}\otimes E$ and $\bar\p^{-1}\otimes E$.
+These curves have complex multiplication by $\OK$ and lattice class $[\p]^{-1}c_E\ne c_E$, hence $j$-invariant $\artin\p(j(E))$.
+Only two of the three quotients have that $j$-invariant.
+By Lemma~\ref{lem:cyclic}, $E$ is of Shimura type.
+Its N\'eron model over $\SH=\OH[1/3]$ is a CM curve of Shimura type with $N=3$.
+\item Let $\Pfrak=\p\OH$; it is a prime of $H$ with residue field $\mathbb F_4$.
+Let $P_\p$ be the point of order two whose $x$-coordinate has negative valuation at $\Pfrak$ and positive valuation at $\bar\p\OH$.
+It spans $E[\p]$, in accordance with Lemma~\ref{lem:torsion2}\eqref{l2:kernel}.
+There are two isomorphisms $E/\langle P_\p\rangle\cong\sigma_\p^*E$.
+For exactly one of them, the composite $E\to\sigma_\p^*E$ reduces modulo $\Pfrak$ to $(x,y)\mapsto(x^2,y^2)$, which is the relative Frobenius over~$\mathbb F_4$.
+The other gives its negative (check Q4).
+The first composite is Gurney's lift $\psi_\p$ of Theorem~\ref{thm:gurney2}, and $\Psi_\p$ is $\psi_\p$ followed by the conjugation~$c_\p$.
+\end{enumerate}
+\end{example}
+
+The next lemma replaces Lemma~\ref{lem:torsion}.
+For a prime $\Pfrak$ of $\SH$, we write $\mathcal O_\Pfrak$ for the completion of $\OH$ at $\Pfrak$, $H_\Pfrak$ for its fraction field, and $\mathbb F_\Pfrak$ for the residue field.
+As in Section~\ref{sec:setting}, torsion points of $E(\overline H_\Pfrak)$ have reductions in $E(\overline{\mathbb F}_\Pfrak)$.
+A torsion point is \emph{prime to} a prime $\p$ of $K$ if its annihilator in $\OK$ is not contained in~$\p$.
+
+\begin{lemma}\label{lem:torsion2}
+\verified[{proof}]
+\uses{lem:torsion2}{facts3,thm:gurney2,facts}
+Let $\p$ be a maximal ideal of $\SK$, and let $\Pfrak$ be a prime of $\SH$ over~$\p$.
+\begin{enumerate}
+\item\label{l2:etale}
+Let $\mathfrak a$ be a nonzero ideal with $\mathfrak a\not\subseteq\p$.
+Then $E[\mathfrak a]$ is finite \'etale over the local ring of $\SH$ at~$\Pfrak$.
+Reduction is a bijection $E[\mathfrak a](\overline H_\Pfrak)\to E[\mathfrak a](\overline{\mathbb F}_\Pfrak)$.
+\item\label{l2:kernel}
+A torsion point of $E(\overline H_\Pfrak)$ reduces to the origin exactly when it lies in $E[\p^\infty]=\bigcup_rE[\p^r]$.
+\item\label{l2:lift}
+Every $x\in E(\overline{\mathbb F}_\Pfrak)$ is the reduction of exactly one torsion point prime to~$\p$.
+This point is defined over the unramified extension of $H_\Pfrak$ whose residue field is the field of definition of~$x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\eqref{l2:etale} comes from Facts~\ref{facts3}\eqref{g:torsion}.
+Part~\eqref{l2:kernel} comes from the kernel of $\psi_\p$ and a decomposition of $p$-power torsion.
+Part~\eqref{l2:lift} follows from the first two parts.
+
+\eqref{l2:etale}
+Since $\mathfrak a\not\subseteq\p$, the ideal $\mathfrak a$ is invertible on the local ring at~$\Pfrak$.
+Hence $E[\mathfrak a]$ is finite \'etale there, by Facts~\ref{facts3}\eqref{g:torsion}.
+Over the strict henselization of that local ring, a finite \'etale scheme is a disjoint union of copies of the base.
+Hence its points over the separably closed residue field correspond bijectively to its sections, which are its points over~$\overline H_\Pfrak$.
+
+\eqref{l2:kernel}
+The reduction map on torsion points is a homomorphism of $\OK$-modules.
+Let $x$ be a point of $E(\overline{\mathbb F}_\Pfrak)$ killed by~$\p$.
+Then $x$ is a geometric point of the reduction of $E[\p]=\ker\psi_\p$.
+This reduction is the kernel of a relative Frobenius, so its only geometric point is the origin.
+Hence $E(\overline{\mathbb F}_\Pfrak)$ has no nonzero $\p$-torsion.
+It follows that it has no nonzero $\p$-power torsion either: if $x\ne0$ is killed by $\p^r$ with $r$ minimal, then $\p^{r-1}x$ is a nonzero submodule killed by~$\p$.
+Consequently, $E[\p^\infty]$ reduces to the origin.
+Conversely, let $Q$ be a torsion point reducing to the origin.
+Let $p$ be the characteristic of~$\Fp$.
+By Facts~\ref{facts}\eqref{f:formal}, $Q\in E[p^r]$ for some~$r$.
+Write $p\OK=\p^e\mathfrak b$ with $\mathfrak b\not\subseteq\p$.
+By the Chinese remainder theorem, $E[p^r]=E[\p^{er}]\oplus E[\mathfrak b^r]$.
+The component of $Q$ in $E[\p^{er}]$ reduces to the origin, as shown above.
+Hence the component in $E[\mathfrak b^r]$ also reduces to the origin, and it is zero by part~\eqref{l2:etale}.
+
+\eqref{l2:lift}
+The point $x$ has finite order.
+By the proof of part~\eqref{l2:kernel}, the finite $\OK$-module $\OK x$ has no $\p$-primary part.
+Hence $\mathfrak a=\Ann(x)$ is not contained in~$\p$.
+By part~\eqref{l2:etale}, $x$ is the reduction of a unique $P\in E[\mathfrak a](\overline H_\Pfrak)$.
+This point is prime to $\p$, since $\mathfrak a\subseteq\Ann(P)$.
+Let $P'$ be another torsion point prime to $\p$ with reduction~$x$, and let $\mathfrak a'=\Ann(P')$, so that $\mathfrak a'\not\subseteq\p$.
+Then $P$ and $P'$ lie in $E[\mathfrak a\mathfrak a']$, on which reduction is injective, so $P=P'$.
+Finally, $E[\mathfrak a]$ is finite \'etale over $\mathcal O_\Pfrak$, so $P$ is defined over the maximal unramified extension of~$H_\Pfrak$.
+The bijection of part~\eqref{l2:etale} commutes with the Galois group of that extension, which is the Galois group of $\overline{\mathbb F}_\Pfrak$ over~$\mathbb F_\Pfrak$.
+Hence $P$ and $x$ have the same stabilizer.
+It follows that $P$ is defined over the unramified extension whose residue field is the field of definition of~$x$.
+\end{proof}

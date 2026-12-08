@@ -1,0 +1,54 @@
+The results above concern the reduced levels.
+Ray class algebras are invariant torsion rings, and their cotangent spaces are as in Theorem~\ref{thm:D}.
+The elliptic Habiro ring $\HabE$ of \cite{EH-Construction} and the canonical ring $\Hab_K$ of the Lattès scheme are completions along the thickened torsion loci.
+The following statements are the natural next steps.
+They are the imaginary quadratic counterparts of results over~$\Q$ in \cite{EH-RayClass}.
+None of them is proved here.
+
+\begin{enumerate}
+\item \emph{The Habiro completion inside the limit.}
+Let $\Rf{[1]}=\varprojlim_{\mathfrak f}\Rf{\mathfrak f}$, the limit along the surjections of Section~\ref{sec:background}.
+By analogy with Habiro's ring over~$\Q$ \cite[Thm.~7.6]{EH-RayClass}, the natural map $\Hab_K\to\Rf{[1]}$ should be injective, with dense image.
+It should become an isomorphism after $p$-adic completion, for every~$p$.
+The mechanism for the $p$-adic statement is that, modulo~$p$, the $p$-power torsion of a CM curve contains arbitrary nilpotent thickenings of the prime-to-$p$ torsion.
+Borger and de~Smit use this mechanism in the proof of \cite[Prop.~11.6(3)]{BdS18}.
+Injectivity needs an analogue of Habiro's theorem that elements are determined by their values at torsion points.
+\plausible
+\item \emph{Invariants.}
+Suppose that $w=2$.
+Consider the Lattès Habiro completion over $\OH[1/N]$, built from torsion prime to~$N$.
+It is the ring of $\{\pm1\}$-invariants of the corresponding factor of the elliptic Habiro ring \cite[Theorem~12.5]{EH-Construction}.
+Thus, on the thickened levels, invariants are exact at every prime of~$\SH$, including those above~$2$ when $2\nmid N$.
+Theorem~\ref{thm:wild} shows that the same comparison fails on the reduced levels at the primes above~$2$.
+Indeed, the reduced torsion loci of the Latt\`es scheme lie on a smooth curve, so their cotangent spaces have dimension at most one.
+By contrast, the invariants of maximal orders acquire an extra cotangent direction.
+What happens for $w\in\{4,6\}$ is open.
+\item \emph{Evaluation and Fricke vectors.}
+Evaluate functions on the limit side along the orbits of torsion points under the Frobenius lifts.
+This gives Witt vectors on the colimit side \cite[§8]{EH-RayClass}.
+Uramoto's Fricke vectors generate the algebraic Witt vectors of~$K$ \cite[Thm.~4.3.1]{Ura20}.
+They should be the images of the Weber coordinate of the Lattès scheme under these maps.
+Together with Theorem~\ref{thm:Cgen}, this would give a geometric proof of Uramoto's generation theorem.
+\plausible
+\item \emph{Jets and the Hecke character.}
+On the elliptic Habiro ring, consider the completion at a torsion point fixed by $\Psi_{(\alpha)}$.
+The operator $\Psi_{(\alpha)}$ should act on its graded pieces through powers of the algebraic Hecke character of~$E$.
+This would be the analogue of the action of $\psi_m$ on the jets of Habiro's ring at $q=1$, by powers of~$m$.
+Similarly, the logarithmic jets of elliptic units at the origin should give $L$-values of Hecke characters.
+This would be the analogue of the fact that the logarithmic jets of $(1-q^a)/(1-q)$ give $(1-a^{k+1})\zeta(-k)$ \cite[Prop.~9.5]{EH-RayClass}.
+\speculative
+\item \emph{CM fields.}
+For CM fields of higher degree, the analogue of Theorem~\ref{thm:C} would identify invariant torsion rings of CM abelian varieties \cite[§11]{EH-Construction} with maximal orders in the subalgebra of Witt vectors that Uramoto characterizes \cite{Ura23}.
+Borger and de~Smit's Question~5 \cite[§12.1]{BdS18} asks whether such a description exists.
+\speculative
+\item \emph{Spectral Artin maps.}
+Clausen constructs the $p$-completed Artin map of a number field as $\pi_1$ of a map of spectra \cite[Thm.~0.9]{Cla17}.
+The source is the $K$-theory of locally compact abelian groups, and the target is a dual of Selmer $K$-theory.
+He conjectures that his comparison holds before $K(1)$-localization.
+He also suggests that, for imaginary quadratic fields, elliptic curves with complex multiplication could mediate between the topological and étale $J$-homomorphisms that his construction compares \cite[Rem.~4.8]{Cla17}.
+The curves and Frobenius lifts used in this paper are the natural algebraic input for such an attempt.
+However, the question needs the étale homotopy type of a CM curve with its Galois action, which the methods here do not supply.
+Apart from this point, Clausen's construction and the $\Lambda$-ring description of ray class fields appear to be independent.
+In particular, the conductor, which the maximal $\Lambda_P$-orders record, has no counterpart in his framework.
+\speculative
+\end{enumerate}

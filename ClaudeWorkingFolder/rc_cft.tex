@@ -1,0 +1,51 @@
+\subsection{A table}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{0.2\textwidth}p{0.33\textwidth}p{0.37\textwidth}}
+\toprule
+& Colimit $\Rcolim$ (points: $\DRK$) & Limit $\Rlim$ and Habiro completions (points: $\TK$)\\
+\midrule
+Elements & periodic Witt vectors; the integral ones when $\mathfrak r$ is all real places (Thm.~\ref{thm:colimwitt}, Cor.~\ref{cor:uramoto}) & functions on torsion; non-reduced levels and a $\Z$-structure on jets in $\HabC{X,O}$\\
+Galois action & through $G_K^{\mathrm{ab}}$ on $\DRK$ (its units, when $\mathfrak r$ is all real places) & on torsion points, through $\DRK$\\
+Reciprocity & $G_K$-equivariance of functions on $\DRK$ (Prop.~\ref{prop:points}) & Frobenius lift $=$ Artin symbol on torsion\\
+Ramification & non-invertible part of $\DRK$ & gluing of neighbourhoods of torsion points (Thm.~\ref{thm:habiro}(3))\\
+Explicit CFT & explicit generators: Teichmüller $[\zeta]$; Fricke vectors (Thm.~\ref{thm:uramoto}) & a $\Lambda$-scheme of finite type with torsion $\TK$: $\Gm$; Lattès \cite[Thm.~1.4]{BdS18}\\
+Tangent at origin & $\Q/\Z$ for~$\Q$: $I/I^2$ of the group ring $\Z[\Q/\Z]$ & $\Zhat$ in $\Rlim$, dual to $\Q/\Z$; $\Z$ in $\Hq$ (Prop.~\ref{prop:cotangent})\\
+Characters on jets & --- & powers of the cyclotomic character, $p$-adically in $\Rlim$ and integrally in $\Hq$ (Prop.~\ref{prop:jets}); Hecke character for CM (\plausible)\\
+Units, $L$-values & --- & cyclotomic units in partial completions of $\Z[q]$; $\zeta(-k)$ as jets (Props.~\ref{prop:cycunits}, \ref{prop:jetzeta})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reciprocity}
+Theorem~\ref{thm:bds} is Artin reciprocity in $\Lambda$-ring form.
+It says that, on the points of a $\Lambda$-ring with an integral model, the Galois action and the Frobenius action factor through one monoid.
+In particular, the Frobenius lift at an unramified prime~$\p$ acts as the Artin symbol of~$\p$.
+On the colimit side, this is the statement that $K\otimes\Rcolim$ consists of $G_K$-equivariant functions on~$\DRK$.
+On the limit side, it is the statement that the Frobenius lifts of a $\Lambda$-scheme act on its torsion points as Galois elements.
+This is the form in which reciprocity appears for $\Gm$, where $\psi_p(\zeta)=\zeta^p=\mathrm{Frob}_p(\zeta)$, and for CM elliptic curves, where it is Shimura reciprocity.
+Proposition~\ref{prop:abelian} isolates the easy half.
+Frobenius lifts, even without commutativity, force abelian Galois groups, by Chebotarev's theorem alone.
+
+\subsection{Ramification}
+On the colimit side, ramification is the non-invertible part of the Deligne--Ribet monoid.
+We have $\DR{\mathfrak f}=\coprod_{\mathfrak d\mid\mathfrak f}[\mathfrak d]\,\mathrm{Cl}(\mathfrak f\mathfrak d^{-1})$, and multiplication by a prime dividing the conductor moves between the pieces.
+Borger and de~Smit's local analysis decomposes the points of a finite étale $\Lambda_{\p}$-algebra into several parts \cite[§3.2]{BdS18}.
+On one part, $\p$ acts bijectively.
+The other parts reach that part after $i$ steps, and there is a retraction to it.
+On the limit side, the same structure appears, heuristically, as the gluing of the Habiro completion.
+Modulo~$p$, the subscheme of points of order $p^em$, with $p\nmid m$, reduces to a thickening of the subscheme of points of order~$m$ (Theorem~\ref{thm:habiro}(3), Lemma~\ref{lem:padiccofinal}).
+The retraction corresponds to sending a root of unity to its prime-to-$p$ part.
+
+\subsection{Explicit class field theory as two questions}
+On the colimit side, the question is to give explicit elements of $\Rcolim$ that generate $K\otimes\Rcolim$.
+The colimit exists abstractly for every~$K$, and Uramoto's Galois correspondence describes its $\Lambda$-subalgebras \cite[Rem.~3.1.8]{Ura20}.
+On the limit side, the question is Borger and de~Smit's \cite[§12.2]{BdS18}.
+It asks for a $\Lambda$-scheme~$X$ of finite type whose torsion is~$\TK$, together with a dense finitely generated sub-$\Lambda$-ring of $\Rlim$ that comes from an affine open containing the torsion.
+Evaluation (Section~\ref{sec:eval}) passes from an answer on the limit side to candidates on the colimit side.
+Indeed, the coordinates of~$X$, evaluated along $\psi$-orbits of torsion points, are explicit Witt vectors.
+Whether they generate is a further question (Remark~\ref{rem:uramotoeval}).
+Kronecker's Jugendtraum is the case where both answers are known and consist of the same objects.
+On the limit side they are CM elliptic curves, through the Lattès scheme.
+On the colimit side they are modular functions, through the Fricke vectors.

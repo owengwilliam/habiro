@@ -1,0 +1,8 @@
+   RESCALED z = varpi z': min over n of v(Dz_n) + n/(p^2-1) = 19/24 at n = 19; worst [(19, '19/24'), (1, '25/24'), (3, '9/8'), (27, '9/8'), (51, '9/8'), (7, '31/24')]
+inert p=5, Frobenius lift z -> -1 p z: greedy c with v=2; coefficients with v<1 after greedy c: [(19, 0), (25, 0), (31, 0), (35, 0), (37, 0), (39, 0), (43, -1), (45, 0), (47, -1), (49, -1)]
+   exhaustive search: c = p^L u, u mod p^k: L=0 k=4, admissible classes: []
+   ansatz c/z + span{z^k : k in [6, 30]}: solvable = False (scales [0, -5, -5])
+   RESCALED z = varpi z': min over n of v(Dz_n) + n/(p^2-1) = 19/24 at n = 19; worst [(19, '19/24'), (1, '25/24'), (3, '9/8'), (27, '9/8'), (51, '9/8'), (7, '31/24')]
+inert p=5, Frobenius lift z -> +1 p z: greedy c with v=2; coefficients with v<1 after greedy c: [(19, 0), (31, 0), (35, 0), (37, 0), (39, 0), (43, -1), (45, 0), (47, -1), (49, -1), (51, -1)]
+   exhaustive search: c = p^L u, u mod p^k: L=0 k=4, admissible classes: []
+   ansatz c/z + span{z^k : k in [6, 30]}: solvable = False (scales [0, -5, -5])

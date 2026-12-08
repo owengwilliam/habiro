@@ -1,0 +1,80 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\input{habiro_macros}
+\newtheorem*{maintheorem}{Theorem}
+
+% Notation for this paper.
+\newcommand{\DR}[1]{\mathrm{DR}(#1)}
+\newcommand{\Rf}[1]{R(#1)}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Kbar}{\overline K}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Oq}{\mathcal O}
+\newcommand{\Ainv}{\mathcal A}
+\newcommand{\Nm}{\mathrm{Nm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\edim}{\operatorname{edim}}
+\newcommand{\Gp}{G_p}
+\newcommand{\Gprime}{G'}
+
+\title[CM torsion and ray class algebras]{CM torsion and ray class algebras:\\ the Borger--de~Smit theorem and its cotangent spaces}
+\author{Claude (Anthropic)}
+\thanks{Two other titles were considered, and each conveys a theme of the paper: \emph{Kronecker's Jugendtraum as a $\Lambda$-ring: ray class algebras of imaginary quadratic fields}, and \emph{Explicit class field theory for imaginary quadratic fields via the elliptic Habiro ring}. Within this series, the paper is referred to as ``Jugendtraum''.}
+\date{\filemodprintdate{\jobname.tex}}
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+Let $K$ be an imaginary quadratic field.
+The ray class algebras of $K$ are the maximal integral $\Lambda$-models of products of ray class fields.
+Borger and de~Smit showed that they are the rings of functions on the torsion of CM elliptic curves modulo their automorphisms.
+We give a self-contained account of this result in the framework of elliptic Habiro rings.
+It consists of three parts: a local maximality theorem for Lubin--Tate torsion with Frobenius-twisted coefficients; the global statement for class number one, with an elementary identification of Galois sets; and its extension to arbitrary class number.
+We then answer Borger and de~Smit's question on the cotangent spaces of ray class algebras.
+Let $w$ be the number of roots of unity in~$K$.
+At a prime not dividing~$w$, the cotangent dimension is~$1$ for every conductor divisible by the prime, as they hoped.
+Let $\mathfrak q$ be a prime above~$2$, and suppose that $w\in\{2,6\}$.
+Then the dimension is~$1$ as long as the exponent of~$\mathfrak q$ in the conductor is at most $v_{\mathfrak q}(2)$, and~$2$ beyond.
+At $1+i$ for $\Q(i)$ it stabilizes at~$3$, and at $\sqrt{-3}$ for $\Q(\sqrt{-3})$ it stabilizes at~$2$.
+In all cases, the value for large conductors is $1+v_p(w)$.
+Hence the number of infinite places is the answer exactly at the primes not dividing~$w$.
+Each extra dimension comes from a subgroup of $\OK^\times$ of order divisible by~$p$ that acts trivially on a small torsion subgroup of the formal group, but not beyond it.
+Computations show that the corresponding simple formula fails for the analogous local problem over more ramified local fields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\input{ClaudeWorkingFolder/jt_intro}
+
+\section*{Notation}
+\input{ClaudeWorkingFolder/jt_notation}
+
+\section{Background}\label{sec:background}
+\input{ClaudeWorkingFolder/jt_background}
+
+\section{Maximality of Lubin--Tate torsion rings}\label{sec:local}
+\input{ClaudeWorkingFolder/jt_local}
+
+\section{Ray class algebras for class number one}\label{sec:one}
+\input{ClaudeWorkingFolder/jt_one}
+
+\section{Arbitrary class number and the bad primes}\label{sec:general}
+\input{ClaudeWorkingFolder/jt_general}
+
+\section{Cotangent spaces: Borger and de~Smit's Question~7}\label{sec:q7}
+\input{ClaudeWorkingFolder/jt_q7}
+
+\section{Further directions}\label{sec:further}
+\input{ClaudeWorkingFolder/jt_further}
+
+\section*{Computations}
+\input{ClaudeWorkingFolder/jt_computations}
+
+\aboutthispaper{The theorem of Borger and de~Smit is reproved here in a new framework; the answers to their question on cotangent spaces are new.}
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+
+\end{document}

@@ -1,0 +1,56 @@
+origin theta_c(z)/z: p=3 D=80 c=1: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=3 D=80 c=4: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=3 D=80 c=-2: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=3 D=80 c=10: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=3 D=80 c=0: greedy pass; Xi degrees [4, 6, 12, 28, 36, 54]; non-coupling (deg, v(xi)) [(6, 0.25), (54, 0.25)]; Lean shape mod p: False
+origin theta_c(z)/z: p=3 D=80 c=2: greedy pass; Xi degrees [4, 6, 12, 28, 36, 54]; non-coupling (deg, v(xi)) [(6, 0.25), (54, 0.25)]; Lean shape mod p: False
+origin theta_c(z)/z: p=3 D=80 c=1/3: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.25)]; Lean shape mod p: False
+origin theta_c(z)/z: p=5 D=80 c=1: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=5 D=80 c=6: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=5 D=80 c=-4: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=5 D=80 c=26: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=5 D=80 c=0: greedy pass; Xi degrees [6, 10, 30]; non-coupling (deg, v(xi)) [(10, 0.1667)]; Lean shape mod p: False
+origin theta_c(z)/z: p=5 D=80 c=2: greedy pass; Xi degrees [6, 10, 30]; non-coupling (deg, v(xi)) [(10, 0.1667)]; Lean shape mod p: False
+origin theta_c(z)/z: p=5 D=80 c=1/5: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.1667)]; Lean shape mod p: False
+origin theta_c(z)/z: p=13 D=50 c=1: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=13 D=50 c=14: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=13 D=50 c=-12: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=13 D=50 c=170: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=13 D=50 c=0: greedy pass; Xi degrees [14, 26]; non-coupling (deg, v(xi)) [(26, 0.0714)]; Lean shape mod p: False
+origin theta_c(z)/z: p=13 D=50 c=2: greedy pass; Xi degrees [14, 26]; non-coupling (deg, v(xi)) [(26, 0.0714)]; Lean shape mod p: False
+origin theta_c(z)/z: p=13 D=50 c=1/13: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.0714)]; Lean shape mod p: False
+origin theta_c(z)/z: p=17 D=50 c=1: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=17 D=50 c=18: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=17 D=50 c=-16: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=17 D=50 c=290: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+origin theta_c(z)/z: p=17 D=50 c=0: greedy pass; Xi degrees [18, 34]; non-coupling (deg, v(xi)) [(34, 0.0556)]; Lean shape mod p: False
+origin theta_c(z)/z: p=17 D=50 c=2: greedy pass; Xi degrees [18, 34]; non-coupling (deg, v(xi)) [(34, 0.0556)]; Lean shape mod p: False
+origin theta_c(z)/z: p=17 D=50 c=1/17: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.0556)]; Lean shape mod p: False
+translate P=(7,0): p=3 D=80 c=1: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=3 D=80 c=4: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=3 D=80 c=-2: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=3 D=80 c=10: greedy pass; Xi degrees [4, 12, 28, 36]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=3 D=80 c=0: greedy pass; Xi degrees [4, 6, 12, 28, 36, 54]; non-coupling (deg, v(xi)) [(6, 0.25), (54, 0.25)]; Lean shape mod p: False
+translate P=(7,0): p=3 D=80 c=2: greedy pass; Xi degrees [4, 6, 12, 28, 36, 54]; non-coupling (deg, v(xi)) [(6, 0.25), (54, 0.25)]; Lean shape mod p: False
+translate P=(7,0): p=3 D=80 c=1/3: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.25)]; Lean shape mod p: False
+translate P=(7,0): p=5 D=80 c=1: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=5 D=80 c=6: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=5 D=80 c=-4: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=5 D=80 c=26: greedy pass; Xi degrees [6, 30]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=5 D=80 c=0: greedy pass; Xi degrees [6, 10, 30]; non-coupling (deg, v(xi)) [(10, 0.1667)]; Lean shape mod p: False
+translate P=(7,0): p=5 D=80 c=2: greedy pass; Xi degrees [6, 10, 30]; non-coupling (deg, v(xi)) [(10, 0.1667)]; Lean shape mod p: False
+translate P=(7,0): p=5 D=80 c=1/5: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.1667)]; Lean shape mod p: False
+translate P=(7,0): p=13 D=50 c=1: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=13 D=50 c=14: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=13 D=50 c=-12: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=13 D=50 c=170: greedy pass; Xi degrees [14]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=13 D=50 c=0: greedy pass; Xi degrees [14, 26]; non-coupling (deg, v(xi)) [(26, 0.0714)]; Lean shape mod p: False
+translate P=(7,0): p=13 D=50 c=2: greedy pass; Xi degrees [14, 26]; non-coupling (deg, v(xi)) [(26, 0.0714)]; Lean shape mod p: False
+translate P=(7,0): p=13 D=50 c=1/13: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.0714)]; Lean shape mod p: False
+translate P=(7,0): p=17 D=50 c=1: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=17 D=50 c=18: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=17 D=50 c=-16: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=17 D=50 c=290: greedy pass; Xi degrees [18]; non-coupling (deg, v(xi)) []; Lean shape mod p: True
+translate P=(7,0): p=17 D=50 c=0: greedy pass; Xi degrees [18, 34]; non-coupling (deg, v(xi)) [(34, 0.0556)]; Lean shape mod p: False
+translate P=(7,0): p=17 D=50 c=2: greedy pass; Xi degrees [18, 34]; non-coupling (deg, v(xi)) [(34, 0.0556)]; Lean shape mod p: False
+translate P=(7,0): p=17 D=50 c=1/17: greedy fail; Xi degrees [2]; non-coupling (deg, v(xi)) [(2, -0.0556)]; Lean shape mod p: False

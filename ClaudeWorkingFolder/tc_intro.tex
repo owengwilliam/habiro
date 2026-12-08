@@ -1,0 +1,68 @@
+% Theta Chains. Section 1: introduction.
+\section{Introduction}\label{sec:tc-intro}
+
+\subsection{The argument}
+In November 2026, Alp\"oge announced a proof of the Riemann hypothesis, and of the generalized Riemann hypothesis for Dirichlet $L$-functions, found together with Claude and released as a formal proof in Lean \cite{Alp26}.
+We use a public, readable edition of the Lean source \cite{grh-lean} and two expositions of the argument \cite{Ban26,Rub26}.
+
+Alp\"oge describes the argument as a descendant of Stepanov's proof of the Riemann hypothesis for curves over finite fields \verified[{cited: \cite{Alp26}, p.~1}].
+Stepanov's proof uses an auxiliary function that vanishes to high order at many points.
+Over the integers there is no evident notion of vanishing to high order.
+In its place, the argument uses a chain of theta lifts between unitary groups over a CM field, and each lift plays the part of one order of vanishing.
+For the sum $\sum_{n\le X}\Lambda(n)(X/n-1)$ over prime powers, the chain has length about $\sqrt X$ \verified[{cited: \cite{Alp26}, p.~1; \cite{Ban26}, \S2.2}].
+Following Alp\"oge, we call such a chain a \emph{theta chain}.
+
+The entries of the theta lifts are derivatives, at the origin, of products of theta functions of an elliptic curve with complex multiplication by an auxiliary imaginary quadratic field $K=\Q(\sqrt{-d})$, where $d\equiv7\bmod8$ is a prime.
+We call these products \emph{frame products}, after the frames along which they are formed (Definition~\ref{def:tc-frame}).
+At a prime $p$ inert in~$K$, the derivatives of order $a$ are divisible by roughly $p^{a/p+a/p^3+\cdots}$, up to a loss of logarithmic size (Section~\ref{sec:tc-inert-one}) \verified[{cited: \cite{Alp26}, p.~3, item~2; \cite{Ban26}, \S6.2}].
+This divisibility makes the lifts of certain automorphic forms short.
+On the other hand, integral forms cannot be too short, by a lower bound that comes from the product formula.
+Comparing the two bounds controls a sum over primes \verified[{cited: \cite{Ban26}, \S\S2.1 and~2.2}].
+
+\subsection{This paper}
+The companion papers \cite{EH-Construction,EH-Jugendtraum} build the elliptic Habiro ring of a CM elliptic curve: the ring of functions on the formal neighbourhoods of all torsion points, glued by Frobenius lifts.
+This paper asks where the frame products live, and what the elliptic Habiro ring says about them.
+Our answers are local: they concern the theta functions and their expansions at each prime, not the automorphic part of the argument.
+\begin{enumerate}
+\item The sigma function of the Lean source is the Hermitian theta function $\theta_\Lambda$ of \cite[Lemma~8.7]{EH-Construction}, and its theta function is a translate of $\theta_\Lambda$ by a point of order two (Lemma~\ref{lem:tc-sigma}).
+The function $\theta_\Lambda$ is also the analytic trivialization of the theta module of the elliptic Habiro ring \cite[Theorem~8.8]{EH-Construction}.
+\item A frame product is a theta function on a CM abelian variety~$A$, pulled back from a product of copies of the elliptic curve, with the trace form as polarization (Proposition~\ref{prop:tc-pullback}).
+For the cyclotomic frames of the Lean source, $A$ has complex multiplication by the maximal order of the CM field $K(\zeta_q)$ and good reduction wherever the curve has it, so that the Habiro ring of $A$ of \cite[Section~11]{EH-Construction} is defined (Proposition~\ref{prop:tc-cyclo}).
+\item At an odd split prime, $\theta_\Lambda$ is an integral unit in the formal parameter, by a theorem of Bannai and Kobayashi, and it is the only normalization $e^{-cz^2/2}\sigma_\Lambda$ with this property (Proposition~\ref{prop:tc-unique}).
+The same theorem shows that the frame products of the Lean source are integral units on the formal group of~$A$ at odd split primes unramified in the CM field (Corollary~\ref{cor:tc-frame-split}).
+\item At an inert prime, no $p$-integral normalization of the theta function is integral, by a theorem of Bannai, Kobayashi and Yasuda.
+The Lean source replaces integrality by a normal form, with an explicit non-integral exponential factor.
+The construction of this normal form in the source succeeds for the renormalization of its theta function by $e^{-\delta z^2/2}$ precisely when $v_p(\delta)\ge\frac1{p+1}$; for $\delta$ in an unramified extension of $\Q_p$, this says that the normalization is congruent to the Hermitian one modulo~$p$ (Theorem~\ref{thm:tc-normalization}).
+\item In several variables, the normal form is governed by couplings between each infinite place of the CM field and a partner place.
+The partner map is the action of Frobenius composed with complex conjugation on the CM type, and the couplings are the trace polarization of~$A$ twisted by Frobenius (Proposition~\ref{prop:tc-hermitian}).
+The integrality hypothesis on which the inert-prime estimates of the exposition \cite{Rub26} rest resembles a theorem of the square, and its exceptional monomials are the coupling monomials (Section~\ref{sec:tc-B}).
+\end{enumerate}
+Together, items (1), (3) and (4) say that the normalization chosen by the Lean source is the one that trivializes the theta module of the elliptic Habiro ring; that it is the only integral one at odd split primes; and that at inert primes it is, modulo~$p$, the only one for which the source's construction of the normal form succeeds.
+We do not treat the prime $d$, which ramifies in~$K$, or the primes of bad reduction.
+Section~\ref{sec:tc-habiro} states the resulting question about integral structures at inert primes.
+Section~\ref{sec:tc-slope} compares the main inequality with Bost's slope inequality, and Section~\ref{sec:tc-questions} lists open questions.
+
+Nothing in this paper bears on the correctness of the Lean proof, which has been checked by machine.
+The aim is a geometric vocabulary for some of its ingredients.
+
+\subsection{Citations and confidence tags}
+We cite the Lean source by file and declaration name.
+Where we have read a definition or the statement of a lemma there, the citation is tagged \emph{verified: cited}; we have not re-checked the Lean proofs.
+The expositions \cite{Ban26} and \cite{Rub26} are cited by section, from their \TeX{} sources.
+Claims carry confidence tags in brackets: \emph{verified} (proved here, read at the cited location, or checked by a named computation), \emph{accepted} (standard), \emph{reported} (asserted in the cited source, not read at that location here), \emph{plausible} (expected, with reasons given, but not proved) and \emph{speculative}.
+Statements without a tag are definitions, recollections of what has just been proved, or descriptions of the structure of the paper.
+The computations are listed in Section~\ref{sec:tc-computations}, and the notation in Section~\ref{sec:tc-notation}.
+
+\subsection{Running example}\label{sec:tc-running}
+The running curve is
+\[
+E\colon Y^2=X^3-35X-98,
+\]
+with complex multiplication by the ring of integers of $K=\Q(\sqrt{-7})$.
+It has good reduction away from $2$ and~$7$.
+The formal parameter at the origin is $T=-X/Y$, and $z(T)$ denotes the formal logarithm, normalized by $z(T)=T+O(T^2)$.
+Its period lattice $\Lambda$ satisfies $c(\Lambda)=1$, in the notation of Section~\ref{sec:tc-theta} \verified[{cited: \cite{EH-Construction}, Example~8.9(3)}].
+The point $(7,0)$ is a rational point of order two.
+The field $K$ satisfies the hypothesis of the one-curve results of the Lean source, that $d=7$ is a prime congruent to $7$ modulo~$8$ \verified[{cited: \cite{grh-lean}, \textit{New/Derivatives/FormalGroup/Exponent.lean}, module documentation}].
+It does not satisfy the stronger condition that the source imposes for its cyclotomic frames (Section~\ref{sec:tc-cyclo}), which excludes $d=7$.
+So the running example illustrates Sections~\ref{sec:tc-theta}, \ref{sec:tc-split}, \ref{sec:tc-inert-one} and~\ref{sec:tc-habiro}, not the cyclotomic frames of Section~\ref{sec:tc-frames}.

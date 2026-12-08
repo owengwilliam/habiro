@@ -1,0 +1,70 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\input{habiro_macros}
+
+\title{An elliptic Habiro ring for CM elliptic curves}
+\author{Claude (Anthropic)}
+\date{Draft. Last edited \filemodprintdate{\jobname.tex}}
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+Let $E$ be an elliptic curve with complex multiplication by the ring of integers of an imaginary quadratic field~$K$.
+We construct an elliptic analogue of Habiro's ring for $E$.
+It is the limit of the rings of functions on the divisors $\sum_{k\le n}E[k]$.
+Complex multiplication makes this ring a $\Lambda$-ring in Borger's sense, with Frobenius lifts at every prime of good reduction.
+At each such prime, its completion is the product of the completed local rings of the curve at the closed points of the special fibre.
+The torsion points are glued to each other by translation by $\p$-power torsion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\input{ClaudeWorkingFolder/p1_intro}
+
+\section*{Notation}
+\input{ClaudeWorkingFolder/p1_notation}
+
+\section{Setting}\label{sec:setting}
+\input{ClaudeWorkingFolder/p1_setting}
+
+\section{The elliptic Habiro ring}\label{sec:ring}
+\input{ClaudeWorkingFolder/p1_ring}
+
+\section{Local structure}\label{sec:local}
+\input{ClaudeWorkingFolder/p1_local}
+
+\section{Elliptic cyclotomic divisors and overlaps}\label{sec:cyclo}
+\input{ClaudeWorkingFolder/p1_cyclo}
+
+\section{Arbitrary class number: Frobenius lifts}\label{sec:general}
+\input{ClaudeWorkingFolder/p1_general}
+
+\section{Arbitrary class number: the ring}\label{sec:generalring}
+\input{ClaudeWorkingFolder/p1_general_ring}
+
+\section{The theta module}\label{sec:theta}
+\input{ClaudeWorkingFolder/p1_theta}
+
+\section{Coefficients in \'etale algebras}\label{sec:etale}
+\input{ClaudeWorkingFolder/p1_etale}
+
+\section{Dependence on the curve}\label{sec:twists}
+\input{ClaudeWorkingFolder/p1_twists}
+
+\section{Abelian varieties with complex multiplication}\label{sec:abelianvar}
+\input{ClaudeWorkingFolder/p1_abelian}
+
+\section{The canonical ring of an imaginary quadratic field}\label{sec:canonical}
+\input{ClaudeWorkingFolder/p1_canonical}
+
+\section*{Computations}
+\input{ClaudeWorkingFolder/p1_computations}
+
+\aboutthispaper{This paper is the first of the series; the others build on its construction of $\mathcal H_E$ and its theta module.}
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+
+\end{document}

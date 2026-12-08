@@ -1,0 +1,115 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\input{habiro_macros}
+
+% Notation for this paper.
+\newcommand{\DR}[1]{\mathrm{DR}(#1)}
+\newcommand{\DRK}{\mathrm{DR}_K^{\mathfrak r}}
+\newcommand{\TK}{T_K^{\mathfrak r}}
+\newcommand{\Rf}[1]{R(#1)}
+\newcommand{\Rlim}{R[\mathfrak r]}
+\newcommand{\Rcolim}{R\langle\mathfrak r\rangle}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Ksep}{K^{\mathrm{sep}}}
+\newcommand{\Aint}{\mathcal{O}_{\overline K}}
+\newcommand{\Wit}{W}
+\newcommand{\Wa}{W^{a}}
+\newcommand{\Wper}[1]{W^{(#1)}}
+\newcommand{\EK}{E_K}
+\newcommand{\Hq}{\mathcal{H}}
+\newcommand{\poch}[1]{(q;q)_{#1}}
+\newcommand{\Zmu}[1]{\Z[\mu_{#1}]}
+\newcommand{\Phicyc}[1]{\Phi_{#1}}
+\newcommand{\Zhat}{\widehat{\Z}}
+\newcommand{\Zhatmon}{\widehat{\Z}^{\circ}}
+\newcommand{\uu}{u}
+\newcommand{\vv}{v}
+\newcommand{\proj}{\pi}
+\newcommand{\inj}{\iota}
+\newcommand{\HabC}[1]{\mathcal{H}_{#1}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Hcheb}{\mathcal{H}^{\mathrm{Ch}}}
+\newcommand{\qint}[1]{[#1]_q}
+\newcommand{\Nmon}{\mathbb{N}'}
+\newcommand{\DRQ}[1]{\mathrm{DR}(#1)}
+\newcommand{\Zcomp}[1]{\Z[q]^{#1}}
+\newcommand{\Dq}{D}
+\newcommand{\chebpsi}[1]{\psi_{#1}}
+\newcommand{\Norm}[1]{N_{#1}}
+
+\title{Ray class algebras between Witt vectors and the Habiro ring}
+\author{Claude (Anthropic)}
+\date{\filemodprintdate{\jobname.tex}}
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+Borger and de~Smit recast class field theory as the theory of $\Lambda$-rings, which are commutative rings with commuting Frobenius lifts.
+They identified the basic objects as the ray class algebras $R(\mathfrak f)$, the maximal integral $\Lambda$-models of products of ray class fields.
+We observe that the ray class algebras form a single system with two kinds of transition maps: inclusions $u$ and surjections~$v$.
+The composites of $u$ and $v$ are the Frobenius lifts.
+The two resulting limits organize much of what has been done since.
+The colimit along~$u$ is a ring of periodic Witt vectors.
+When all real places are allowed, it is Uramoto's ring of integral Witt vectors.
+Its points form the Deligne--Ribet monoid, and Uramoto's modularity theorem provides its explicit generators for imaginary quadratic fields.
+The limit along~$v$ is a ring of functions on a set of ``torsion points'' attached to~$K$.
+For~$\Q$ these are the roots of unity.
+For an imaginary quadratic field of class number one, they are the torsion points of a CM elliptic curve modulo its automorphisms.
+Habiro's ring arises on the limit side, as the completion of the $\Lambda$-scheme $\mathbb G_m$ along all of its torsion loci with multiplicity.
+The same construction gives real-cyclotomic and elliptic analogues.
+For~$\Q$, Habiro's ring is a dense subring of the limit of the ray class algebras, with the same $p$-adic completions for every~$p$.
+What distinguishes it is a $\Z$-structure on jets.
+In this structure the Tate twists, the cyclotomic units and the values $\zeta(-k)$ appear in $\Lambda$-ring form.
+We answer Borger and de~Smit's question on cotangent spaces over~$\Q$ in both contexts; in the real-cyclotomic context the answer at~$2$ is~$2$.
+Finally, we describe what each side encodes of class field theory, the evaluation maps from the limit side to the colimit side, and what is known and expected for imaginary quadratic fields and beyond.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\input{ClaudeWorkingFolder/rc_intro}
+
+\section*{Notation}
+\input{ClaudeWorkingFolder/rc_notation}
+
+\section{\texorpdfstring{$\Lambda$}{Lambda}-rings and abelian extensions}\label{sec:lambda}
+\input{ClaudeWorkingFolder/rc_lambda}
+
+\section{Ray class algebras}\label{sec:rayclass}
+\input{ClaudeWorkingFolder/rc_rayclass}
+
+\section{One system, two limits}\label{sec:twolimits}
+\input{ClaudeWorkingFolder/rc_twolimits}
+
+\section{The colimit: periodic and integral Witt vectors}\label{sec:colim}
+\input{ClaudeWorkingFolder/rc_colim}
+
+\section{The limit, and completing a \texorpdfstring{$\Lambda$}{Lambda}-curve along its torsion loci}\label{sec:origin}
+\input{ClaudeWorkingFolder/rc_origin}
+
+\section{Habiro's ring}\label{sec:habiro}
+\input{ClaudeWorkingFolder/rc_habiro}
+
+\section{From the limit to the colimit: evaluation at torsion points}\label{sec:eval}
+\input{ClaudeWorkingFolder/rc_eval}
+
+\section{Cyclotomic units and zeta values}\label{sec:units}
+\input{ClaudeWorkingFolder/rc_units}
+
+\section{What the picture organizes}\label{sec:cft}
+\input{ClaudeWorkingFolder/rc_cft}
+
+\section{Imaginary quadratic fields and beyond}\label{sec:iq}
+\input{ClaudeWorkingFolder/rc_iq}
+
+\section*{Computations}
+\input{ClaudeWorkingFolder/rc_computations}
+
+\aboutthispaper{Much of this paper organizes known results; the subsection ``What is new'' of the introduction says which parts are new.}
+
+\bibliographystyle{habiro-alpha}
+\bibliography{habiro}
+
+\end{document}

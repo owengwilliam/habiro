@@ -1,0 +1,137 @@
+% Theta Chains. Section 6: inert primes, several variables.
+\section{Inert primes: several variables}\label{sec:tc-inert-several}
+
+Let $p$ be a prime that is inert in~$K$, and let $F\supseteq K$ be a CM field in which $p$ is unramified.
+We use the frames and the notation of Section~\ref{sec:tc-frames}.
+Throughout this section $e$ denotes an odd positive integer, and $\mathfrak m$ is the maximal ideal of $\mathcal O_{\C_p}$.
+
+\subsection{Partners and couplings}
+
+\begin{definition}\label{def:tc-partner}
+Let $\tau\in\Phi_F$.
+A \emph{partner} of $\tau$ at $p^e$ is an embedding $\tau'\colon F\to\C$ such that $\tau'(u)\equiv\overline{\tau(u)}^{\,p^e}$ modulo~$\mathfrak m$ for all integral $u\in F$.
+Here $\overline{\tau(u)}$ is the complex conjugate algebraic number, read in $\C_p$ through the fixed embedding.
+The \emph{coupling} at $p^e$ is the polynomial $\Gamma_e(z)=\sum_{(\tau,c)}z_{(\tau,c)}^{p^e}\,z_{(\tau',c)}$ on $\C^N$.
+\end{definition}
+
+When $F=K(\zeta)$ with $\zeta$ of order~$q$, identify $\Phi_F$ with $(\Z/q)^\times$ through $\tau_a(\zeta)=\zeta^a$.
+Then $\overline{\zeta^a}^{\,p^e}=\zeta^{-p^ea}$, so the partner of $\tau_a$ is $\tau_{-p^ea}$.
+This is the definition of the Lean source \verified[{cited: \cite{grh-lean}, \textit{ThetaProducts.lean}, module documentation and \textit{norm\_pow\_sub\_conj\_partner\_le}; \cite{Ban26}, \S6.2}].
+
+\begin{proposition}\label{prop:tc-hermitian}
+Let $p$ be inert in~$K$ and unramified in~$F$, and let $e\ge1$ be odd.
+\begin{enumerate}
+\item\label{he:perm} Every $\tau\in\Phi_F$ has a unique partner $\tau'$, and $\tau'\in\Phi_F$.
+The map $\tau\mapsto\tau'$ is a permutation of~$\Phi_F$.
+When $F/\Q$ is abelian, $\tau'=\tau\circ\gamma_e$ for the element $\gamma_e=\mathrm{conj}\circ\mathrm{Frob}_p^e$ of $\operatorname{Gal}(F/\Q)$, where $\mathrm{conj}$ is complex conjugation and $\mathrm{Frob}_p$ is the Frobenius element at~$p$.
+\item\label{he:form} Suppose that the frame is integral above~$p$, meaning that all $w(u_{j,c})$ are $p$-adic integers.
+Then, for integral $v,v'\in\mathcal O_{\C_p}^N$,
+\[
+\sum_jm_j\,\varphi_j(v)^{p^e}\varphi_j(v')\equiv M\sum_{(\tau,c)}v_{(\tau,c)}^{p^e}\,v'_{(\tau',c)}\pmod{\mathfrak m}.
+\]
+For $v=v'=z$ the right side is $M\,\Gamma_e(z)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We construct the partner by reducing embeddings, and then repeat the computation of Lemma~\ref{lem:tc-parseval} with the $p^e$-th power in place of conjugation.
+
+\eqref{he:perm}
+Since $p$ is unramified in~$F$, reduction modulo~$\mathfrak m$ is injective on the set of embeddings of~$F$ into~$\C_p$.
+For $\tau\in\Phi_F$, the map $u\mapsto\overline{\tau(u)}^{\,p^e}\bmod\mathfrak m$ is a ring homomorphism from the integers of $F$ to the residue field, because complex conjugation and the $p^e$-th power are ring homomorphisms.
+It therefore lifts to a unique embedding~$\tau'$.
+On~$\OK$, complex conjugation acts as the $p$-th power on $\OK/p=\mathbb F_{p^2}$, so conjugation followed by the $p^e$-th power acts as the $p^{e+1}$-th power.
+Since $e+1$ is even, this is the identity.
+So $\tau'$ restricts to the fixed embedding of~$K$, and $\tau'\in\Phi_F$.
+Uniqueness of lifts makes $\tau\mapsto\tau'$ injective, hence a permutation.
+When $F/\Q$ is abelian, $\overline{\tau(u)}=\tau(\mathrm{conj}(u))$ because $F$ is a CM field.
+Moreover $\tau(x)^{p}\equiv\tau(\mathrm{Frob}_p(x))$ modulo~$\mathfrak m$ for integral~$x$, by the defining property of the Frobenius element, which does not depend on the prime above~$p$ because $F/\Q$ is abelian.
+Hence $\tau\circ\mathrm{Frob}_p^e\circ\mathrm{conj}$ reduces to the stated homomorphism, so it is~$\tau'$, and $\mathrm{Frob}_p^e\circ\mathrm{conj}=\mathrm{conj}\circ\mathrm{Frob}_p^e$.
+
+\eqref{he:form}
+Modulo~$\mathfrak m$, $(x+y)^{p^e}\equiv x^{p^e}+y^{p^e}$ for integral $x,y$.
+Hence
+\[
+\varphi_j(v)^{p^e}\equiv\sum_{(\tau,c)}\overline{\tau(u_{j,c})}^{\,p^e}v_{(\tau,c)}^{p^e}\equiv\sum_{(\tau,c)}\tau'(u_{j,c})\,v_{(\tau,c)}^{p^e}.
+\]
+Multiply by $\varphi_j(v')=\sum_{(\sigma,c')}\overline{\sigma(u_{j,c'})}\,v'_{(\sigma,c')}$ and sum with the weights~$m_j$.
+The frame identity, in the form $\sum_jm_j\,\tau'(u_{j,c})\overline{\sigma(u_{j,c'})}=M\,\delta_{(\tau',c),(\sigma,c')}$, gives the right side.
+\verified[{proof; the congruence is also proved in the Lean source, \textit{ThetaProducts.lean}, \textit{piPrime\-Int\_dvd\_sum\_\allowbreak linearSeries\_\allowbreak sub\_coupling}}]
+\end{proof}
+
+The Lean source proves the following for a frame integral above~$p$.
+There are integral constants $\lambda_{ej}$, with $e$ odd and $j\ge0$, such that for every power series $H$ in the forms $\varphi_j(z)$ with integral coefficients, the product of $H$ with the frame product $\Theta$ of $\theta^{\mathrm L}$ satisfies
+\[
+(\Theta H)(\varpi z)=W(z)\exp\Bigl(c_\varpi\sum_{e,j}\lambda_{ej}\Gamma_e(z)^{p^j}\Bigr)
+\]
+with $W$ integral \verified[{cited: \cite{grh-lean}, \textit{ThetaProducts.lean}, \textit{exists\_hasNormalForm} and module documentation}].
+This is the several-variable form of Theorem~\ref{thm:tc-normal}: the monomial $z^{(p^e+1)p^j}$ becomes $\Gamma_e^{p^j}$.
+
+\subsection{Reading the couplings}
+Proposition~\ref{prop:tc-hermitian} gives two readings of the couplings.
+
+First, by part~\eqref{he:form}, $\Gamma_e$ is the trace form $\sum_xz_x\overline{z'_x}$ of Lemma~\ref{lem:tc-parseval}, that is, $A_E/M$ times the polarization $H_A$ of Proposition~\ref{prop:tc-pullback}, with two changes.
+The conjugation of one argument is replaced by the $p^e$-th power, and the index of the other argument is moved by the partner permutation.
+When the partner map is an involution and $e=1$, the result is a Hermitian form over $\mathbb F_{p^2}$ in the usual sense.
+The map $x\mapsto x^{p+1}$ on $\mathbb F_{p^2}$ is the norm to~$\mathbb F_p$, and the zero loci of such forms are the Hermitian varieties, which are maximal over $\mathbb F_{p^2}$; the Hermitian curve is the extremal case of Stepanov's method \speculative.
+
+Second, by part~\eqref{he:perm}, the partner permutation is the action of $\mathrm{conj}\circ\mathrm{Frob}_p^e$ on the CM type.
+The CM type indexes the eigenlines of $\mathcal O_F$ on the tangent space of~$A$.
+So the partner map records how Frobenius at~$p$, composed with complex conjugation, moves these eigenlines.
+This is the sense of the entry ``the Frobenius elements at the inert primes permute the infinite places'' in the dictionary of \cite[\S2.2]{Ban26}.
+
+In the source, the derivatives that enter the theta lifts are taken at each place along the rows of a matrix of variables, the \emph{directions}; the rows are indexed by a \emph{height}.
+To bound their valuations, the source does not count monomials.
+Instead, it changes the directions by integral matrices, one for each place and height.
+After the change, the pairings $\sum_cb_c^{p^e}b'_c$ of new directions $b,b'$ at a place and at its partner are divisible by~$p$, except for certain pairs of heights involving a marked place, and the valuations of the determinants of the changes add up to at most an explicit amount, which the source calls the \emph{deduction} \verified[{cited: \cite{grh-lean}, \textit{New/Derivatives/Divisibility/NullFrames.lean}, module documentation}].
+By Proposition~\ref{prop:tc-hermitian}, these pairings are values of the Frobenius-twisted trace form on the direction vectors.
+So the change of directions makes the chosen directions isotropic modulo~$p$ for the twisted forms \plausible.
+The resulting loss of divisibility is capped: the loss from $p^e$ at a place is at most the number of derivatives taken at its partner \verified[{cited: \cite{Ban26}, \S6.2, ``The cap''}].
+For a non-degenerate Hermitian form on $\mathbb F_{p^2}^N$, a totally isotropic subspace has dimension at most $N/2$ \accepted[{standard}], and the cap has the same shape: the cost is paid at one of the two partners.
+
+\subsection{The integrality hypothesis}\label{sec:tc-B}
+The exposition \cite{Rub26} proves the divisibility at inert primes from one integrality hypothesis on the theta kernels, which it calls~(B) and takes from the Lean source \verified[{cited: \cite{Rub26}, \S III.5, introduction and \S III.5.6, item~(i)}].
+We recall its shape and relate it to the objects above.
+
+The places in one orbit of $\mathrm{conj}\circ\mathrm{Frob}_p$ are indexed by $s\in\Z/\ell$, where the exposition assumes $\ell$ even, the place $s+1$ being reached from $s$ by Frobenius followed by complex conjugation \verified[{cited: \cite{Rub26}, \S III.5.1, ``One function, several places''}].
+By Proposition~\ref{prop:tc-hermitian}\eqref{he:perm}, this is the partner map at $p^1$, so that the partner at $p^e$ of the place $s$ is the place $s+e$.
+Since $\ell$ is even, the parity of $s$ is well defined, and a place and its partner at $p^e$ have opposite parities.
+For each place $s$ there is a family of variables $Z_s$, one for each pair of row and column indices, and the theta kernel is written as
+\[
+\Theta=U\bigl(g(Z)\bigr)\cdot\exp\Bigl(\epsilon\sum\beta\bigl((Z_s)_{s\in\Z/\ell}\bigr)\Bigr),
+\]
+where $U$ is an integral series, $g$ is the inverse of the height-two logarithm $L_s(X)=\sum_{k\ge0}p^{-k}X_{s-2k}^{p^{2k}}$ applied to each family of variables, the sum runs over the row and column indices, $\epsilon=\pm1$ is a fixed sign, and $\beta$ is a power series in one variable per place \verified[{cited: \cite{Rub26}, \S III.5.1, equation for $\Theta$, and \S III.5.2, Lemma~1}].
+The hypothesis (B) has four parts.
+\begin{itemize}
+\item[(B1)] The coefficients of $\beta$ lie in an unramified field.
+\item[(B2)] $\beta$ is invariant under a torus that acts on the variable at the place $s$ through $\xi^{(-1)^sp^s}$, with $\xi$ a root of unity of order $p^\ell-1$.
+\item[(B3)] Every monomial of $\beta$ has degree at least~$1$ in the variables at even places, degree at least~$1$ in those at odd places, and total degree at least~$3$.
+\item[(B4)] Write $x_{\rm ev},x_{\rm od}$ for the variables at the even and at the odd places, and $y_{\rm ev},y_{\rm od}$ for a second copy of them.
+The series
+\[
+\Delta_1\beta=\beta(x_{\rm ev}+y_{\rm ev},x_{\rm od})-\beta(x_{\rm ev},x_{\rm od})-\beta(y_{\rm ev},x_{\rm od})
+\]
+and the series $\Delta_2\beta$ defined in the same way in the odd variables have the property that $\exp(\Delta_i\beta)$ becomes integral when written in the coordinates $g(X)$ of the formal group.
+\end{itemize}
+\verified[{cited: \cite{Rub26}, \S III.5.3, Hypothesis~(B)}]
+From (B), Rubinstein shows that every coefficient of $\beta$ has the valuation needed for the divisibility, except at the \emph{exceptional} monomials $X_s^{p^\alpha}X_{s'}^{p^{\alpha'}}$ with $s$ even, $s'$ odd, $(\alpha,\alpha')\ne(0,0)$ and $s+\alpha=s'+\alpha'$ in $\Z/\ell$, where one unit is lost \verified[{cited: \cite{Rub26}, \S III.5.3, Lemma~4}].
+
+Two features of (B) fit the picture of this paper.
+The first is a computation.
+Identify the variable $X_s$ at the place~$s$ with the coordinate $z_s$ at that place \plausible.
+Then the exceptional monomials are exactly the monomials $z_s^{p^{e+j}}z_{s+e}^{p^j}$ of the couplings $\Gamma_e^{p^j}$, for $e$ odd and $j\ge0$.
+Indeed, such a monomial pairs places of opposite parity, and $s+(e+j)=(s+e)+j$; whichever of $s$ and $s+e$ is even, the condition of the definition holds.
+Conversely, an exceptional monomial with $\alpha>\alpha'$ is $z_s^{p^{(\alpha-\alpha')+\alpha'}}z_{s+(\alpha-\alpha')}^{p^{\alpha'}}$, where $\alpha-\alpha'\equiv s'-s$ is odd, and similarly when $\alpha<\alpha'$; the case $\alpha=\alpha'$ would force $s=s'$, which the parities exclude.
+\verified[{proof, given the identification of variables}]
+So the one unit lost in (B) sits exactly on the Frobenius-twisted trace forms of Proposition~\ref{prop:tc-hermitian}.
+
+The second feature is an analogy.
+The differences $\Delta_i\beta$ resemble the theorem of the square.
+For a theta function $\vartheta$, the ratio $\vartheta(x+y)/(\vartheta(x)\vartheta(y))$ is the reduced theta function of a pullback of the Poincar\'e bundle; for an elliptic curve it is the Kronecker theta function of Bannai and Kobayashi \verified[{cited: \cite{BK06}, Theorem~1.13}].
+Condition (B4) asks that the corresponding ratio for the exponential factor, taken separately in the even and in the odd variables, be integral on the formal group.
+Heuristically, $\beta$ is then additive in each parity separately up to the logarithm of an integral series, as a pairing between the two parities would be; the couplings are such pairings \plausible.
+This analogy does not make (B4) a consequence of the integrality of the Poincar\'e bundle: Bannai and Kobayashi found that the two-variable Kronecker theta function is not integral at supersingular primes, and expect the radius of convergence of its expansion to be $p^{-p/(p^2-1)}$ \reported[{BK06, \S4}].
+
+The exposition lists (B) for the theta kernels of the construction as the arithmetic input of its inert-prime estimates, taken from the source and not proved there \verified[{cited: \cite{Rub26}, \S III.5.6, ``What remains to be written'', item~(iii)}].
+In the readable edition \cite{grh-lean} that we use, the several-variable normal form recalled above is a proved lemma, deduced from the one-variable Theorem~\ref{thm:tc-normal} and the congruence of Proposition~\ref{prop:tc-hermitian}\eqref{he:form}, and the edition uses no axioms beyond the three standard ones of Lean and Mathlib \verified[{cited: \cite{grh-lean}, \textit{ThetaProducts.lean}, \textit{exists\_hasNormalForm}, and the edition's README}].
+So in that edition the role of (B) is played by a theorem; we have not compared the two formulations in detail \plausible.

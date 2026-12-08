@@ -1,0 +1,128 @@
+Fix a CM curve $E$ of Shimura type over $\SH$; when $K$ has class number one, this is a CM curve over~$\SK$.
+By Corollary~\ref{cor:integral2}, $\HabE$ is the ring of collections of expansions at the torsion points of $E\otimes H$ that are $\p$-adically integral, in the sense of that corollary, at every maximal ideal $\p$ of~$\SK$.
+This section allows coefficients in a finite \'etale $\SK$-algebra, with the gluing twisted by Frobenius.
+We follow Wagner's presentation of the Habiro ring of an \'etale algebra as an equalizer of expansions at roots of unity \verified[{cited: \cite{Wag25a}, Lemma~2.12 and Remark~2.14}].
+
+Let $R$ be a finite \'etale $\mathcal O(\SK)$-algebra, and put $R_K=R\otimes K$.
+Let $\p$ be a maximal ideal of~$\SK$.
+The completion $\widehat R_\p=R\otimes\Op$ is finite \'etale over~$\Op$.
+It has a unique $\Op$-algebra endomorphism $\Fr_\p$ that reduces to $r\mapsto r^{\Np}$ modulo~$\p$, and $\Fr_\p$ is an automorphism \accepted[standard].
+Indeed, modulo $\p$ the $\Np$-power map is an $\Fp$-linear automorphism of the finite \'etale $\Fp$-algebra $R/\p R$.
+It lifts uniquely because $\widehat R_\p$ is formally \'etale over~$\Op$.
+We extend $\Fr_\p$ to $R\otimes\Kp=\widehat R_\p[1/p]$.
+
+As in Corollary~\ref{cor:integral2}, let $|\Etors|_H$ be the set of closed points of $E\otimes H$ that are torsion.
+All geometric points of such a point $y$ have the same annihilator, which we denote $\Ann(y)$.
+For a maximal ideal $\p$ of $\SK$, we write $a_\p(y)=v_\p(\Ann(y))$.
+Since $R_K$ is finite-dimensional over $K$, the proof of Corollary~\ref{cor:integral2} gives
+\[
+\mathcal A(R)=\lim_n\mathcal O(\fac n)\otimes_{\SK}R_K=\prod_{y\in|\Etors|_H}\Ohat_{E_H,y}\otimes_KR_K.
+\]
+For a maximal ideal $\p$ of $\SK$, let
+\[
+\widehat{\mathcal A}_\p(R)=\lim_n\mathcal O(\fac n)\otimes_{\SK}(R\otimes\Kp).
+\]
+The maps $K\to\Kp$ at each level give a map $\mathcal A(R)\to\widehat{\mathcal A}_\p(R)$.
+Since $\Kp$ is not finite over $K$, the limit $\widehat{\mathcal A}_\p(R)$ is not $\mathcal A(R)\otimes_K\Kp$.
+Each level $\mathcal O(\fac n)\otimes_{\SK}\Kp$ is the product of the local rings of the finite $\Kp$-scheme $\fac n\otimes_{\SK}\Kp$ at its closed points~$z$.
+Each such $z$ lies over a unique $y(z)\in|\Etors|_H$, and we put $a_\p(z)=a_\p(y(z))$.
+Let $\mathcal I_\p(R)\subseteq\widehat{\mathcal A}_\p(R)$ be the image of $\lim_n\mathcal O(\fac n)\otimes_{\SK}\widehat R_\p$.
+The map onto this image is injective, because the levels are torsion-free.
+By Theorem~\ref{thm:local2}, $\mathcal I_\p(R)=\prod_{\Pfrak\mid\p}\prod_x\Ohat_x\otimes_{\Op}\widehat R_\p$.
+
+\begin{definition}\label{def:HER}
+Let $\p$ be a maximal ideal of~$\SK$.
+Let $\mathrm{Tw}_\p$ be the automorphism of $\widehat{\mathcal A}_\p(R)$ defined level by level as follows: on the factor of $\mathcal O(\fac n)\otimes_{\SK}(R\otimes\Kp)$ at a closed point $z$ of $\fac n\otimes\Kp$, it acts by $1\otimes\Fr_\p^{a_\p(z)}$.
+These automorphisms are compatible with the restriction maps.
+The \emph{elliptic Habiro ring with coefficients in $R$} is
+\[
+\HabE(R)=\bigl\{f\in\mathcal A(R)\;:\;\mathrm{Tw}_\p(f)\in\mathcal I_\p(R)\text{ for every maximal ideal }\p\text{ of }\SK\bigr\}.
+\]
+Here $f$ is mapped to $\widehat{\mathcal A}_\p(R)$ before $\mathrm{Tw}_\p$ is applied.
+\end{definition}
+
+In words, consider the expansion at a torsion point whose annihilator has $\p$-adic valuation~$a$.
+Before this expansion is compared, $\p$-adically, with the expansions at the other torsion points over the same closed point of the special fibre, it is twisted by the $a$-th power of Frobenius.
+The twist at each factor is a ring automorphism.
+Hence $\HabE(R)$ is a ring.
+It is an algebra over $\HabE$, on which the twists act trivially.
+
+\begin{proposition}\label{prop:HERtrivial}
+\verified[{proof}]
+\uses{prop:HERtrivial}{def:HER,cor:integral2}
+For $R=\mathcal O(\SK)$, we have $\HabE(R)=\HabE$.
+\end{proposition}
+
+\begin{proof}
+For $R=\mathcal O(\SK)$, we have $\widehat R_\p=\Op$.
+The map $x\mapsto x^{\Np}$ is the identity on $\Fp$, and its lift is unique, so $\Fr_\p$ is the identity.
+The twists are therefore trivial.
+The definition then becomes the description of $\HabE$ in Corollary~\ref{cor:integral2}.
+\end{proof}
+
+In general, $\HabE(R)$ is not a plain base change, because the twists differ from factor to factor.
+When $R$ carries global automorphisms that induce the Frobenius at every prime, the twists can be removed.
+
+\begin{theorem}[abelian coefficients]\label{thm:abelian}
+\verified[{proof}]
+\uses{thm:abelian}{def:HER,thm:local2,cor:integral2}
+Suppose that there is a homomorphism $\mathfrak a\mapsto\tau_{\mathfrak a}$ from the group of fractional ideals of $K$ prime to $N$ to the automorphism group of the $\mathcal O(\SK)$-algebra~$R$.
+Suppose also that $\tau_\p$ induces $\Fr_\p$ on $\widehat R_\p$ for every maximal ideal $\p$ of~$\SK$.
+For a nonzero ideal $\mathfrak d$ of $\OK$, let $\tau_{\mathfrak d}=\tau_{\mathfrak d'}$, where $\mathfrak d'$ is the part of $\mathfrak d$ prime to~$N$.
+Then $U(f)_y=\tau_{\Ann(y)}(f_y)$ defines an isomorphism
+\[
+U\colon\HabE(R)\xrightarrow{\ \sim\ }\HabE\otimes_{\SK}R.
+\]
+\end{theorem}
+
+For example, let $L/K$ be a finite abelian extension unramified outside~$N$.
+Then $R=\mathcal O_L[1/N]$, with $\tau$ the Artin map, satisfies the hypothesis, because the Artin symbol of $\p$ is the Frobenius at every prime of $L$ over~$\p$ \accepted[standard].
+In particular, $R=\mathcal O(\SH)$ with the Artin symbols of $H/K$ gives $\HabE(\mathcal O(\SH))\cong\HabE\otimes_{\SK}\mathcal O(\SH)$.
+
+\begin{proof}
+Fix a prime~$\p$.
+We write the untwisting automorphism $U$ as the twist $\mathrm{Tw}_\p$ followed by an automorphism that preserves the integral structure at~$\p$.
+The hypothesis that $\tau$ is a homomorphism is what makes this factorization possible.
+
+The map $U$ is an automorphism of $\mathcal A(R)$.
+It acts on the factor $y$ through the $K$-algebra automorphism $\tau_{\Ann(y)}$ of~$R_K$.
+At each level, after extending scalars to $\Kp$, it acts on the factor at a closed point $z$ of $\fac n\otimes\Kp$ through $1\otimes\tau_{\Ann(y(z))}$.
+
+\emph{The untwisted ring.}
+Let $\HabE^{\mathrm{untw}}(R)$ be the ring of Definition~\ref{def:HER} with every $\mathrm{Tw}_\p$ replaced by the identity.
+Its defining conditions are conditions on each level.
+Namely, $f=(f_n)$ lies in $\HabE^{\mathrm{untw}}(R)$ exactly when, for every $\p$, each $f_n\in\mathcal O(\fac n)\otimes R_K$ lies in $\mathcal O(\fac n)\otimes\widehat R_\p$ inside $\mathcal O(\fac n)\otimes(R\otimes\Kp)$.
+Since $\mathcal O(\fac n)\otimes R$ is a finite projective $\mathcal O(\SK)$-module, these conditions cut out $\mathcal O(\fac n)\otimes R$, as in the proof of Corollary~\ref{cor:integral2}.
+Hence $\HabE^{\mathrm{untw}}(R)=\lim_n\mathcal O(\fac n)\otimes R=\HabE\otimes_{\SK}R$; the last equality holds because $R$ is finite projective.
+
+\emph{Factorization at $\p$.}
+For a closed point $z$ as above, write $\Ann(y(z))=\p^{a}\mathfrak d_0(z)$, with $a=a_\p(z)$ and $\mathfrak d_0(z)$ prime to~$\p$.
+On $R\otimes\Kp$, the automorphism $\tau_\p$ is $\Fr_\p$.
+Hence $\tau_{\Ann(y(z))}=\tau_{\mathfrak d_0(z)}\circ\Fr_\p^{a}$ on $R\otimes\Kp$.
+Therefore $U=\Theta_\p\circ\mathrm{Tw}_\p$ on $\widehat{\mathcal A}_\p(R)$, where $\Theta_\p$ acts on the factor at $z$ through $1\otimes\tau_{\mathfrak d_0(z)}$.
+
+\emph{$\Theta_\p$ preserves $\mathcal I_\p(R)$.}
+By the proof of Theorem~\ref{thm:local2}, at level $n$,
+\[
+\mathcal O(\fac n)\otimes\widehat R_\p=\prod_{\Pfrak\mid\p}\prod_x(\Ohat_x/I_n\Ohat_x)\otimes_{\Op}\widehat R_\p.
+\]
+After inverting $p$, the factor at a closed point $x$ becomes the product of the factors at the points $z$ that specialize to~$x$.
+Fix a torsion point $P$ prime to $\p$ over~$x$.
+By Theorem~\ref{thm:local2}\eqref{t2:glue}, every torsion point specializing to a geometric point over $x$ differs from a Galois conjugate of $P$ by an element of $E[\p^\infty]$.
+Hence the prime-to-$\p$ part of its annihilator is $\Ann(P)$.
+It follows that $\mathfrak d_0(z)=\Ann(P)$ for every $z$ over~$x$.
+On the factor at $x$, the automorphism $\Theta_\p$ is therefore $\mathrm{id}\otimes\tau_{\Ann(P)}$, which is an automorphism of $(\Ohat_x/I_n\Ohat_x)\otimes_{\Op}\widehat R_\p$.
+Hence $\Theta_\p$ and its inverse preserve $\mathcal I_\p(R)$.
+
+\emph{Conclusion.}
+Let $f\in\mathcal A(R)$ and let $\p$ be any maximal ideal.
+Then $\mathrm{Tw}_\p(f)\in\mathcal I_\p(R)$ if and only if $U(f)=\Theta_\p\mathrm{Tw}_\p(f)\in\mathcal I_\p(R)$.
+Hence $U$ maps $\HabE(R)$ bijectively onto $\HabE^{\mathrm{untw}}(R)=\HabE\otimes_{\SK}R$.
+It is a ring homomorphism because each $\tau_{\Ann(y)}$ is.
+\end{proof}
+
+Thus abelian coefficients carry nothing new: the reciprocity map untwists the twisted gluing.
+This parallels an observation of Wagner for the multiplicative group.
+He notes that the Habiro ring of an \'etale algebra has no reason to be a plain completion unless the algebra itself, and not only its completions, admits Frobenius lifts \verified[{cited: \cite{Wag25a}, Remark~2.8}].
+Suppose that $R$ admits no such reciprocity homomorphism; for instance, $R_K$ might be a field that is not abelian over~$K$.
+We do not know how $\HabE(R)$ then compares with $\HabE\otimes R$.

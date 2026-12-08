@@ -1,0 +1,163 @@
+Throughout Sections~\ref{sec:setting}--\ref{sec:local}, $K$ is an imaginary quadratic field of class number one, with ring of integers~$\OK$.
+
+\begin{definition}\label{def:setting}
+A \emph{CM curve over $S$} consists of the following data:
+\begin{itemize}
+\item a positive integer $N$ and the ring $S=\OK[1/N]$;
+\item an elliptic curve $E$ over $S$, that is, a smooth proper group scheme over $S$ whose fibres are geometrically connected of dimension one;
+\item a ring isomorphism $\alpha\mapsto[\alpha]$ from $\OK$ to $\operatorname{End}_S(E)$, normalized so that $[\alpha]^*\omega=\alpha\,\omega$ for every invariant differential~$\omega$.
+\end{itemize}
+\end{definition}
+
+Such curves arise as follows.
+Let $E_K$ be an elliptic curve over $K$ with complex multiplication by $\OK$, defined over $K$, with good reduction at every prime not dividing~$N$.
+Its N\'eron model over $S$ is a CM curve over~$S$.
+The endomorphisms extend by the N\'eron mapping property.
+If necessary, the normalization is achieved by composing with complex conjugation on~$\OK$.
+
+Fix a CM curve $E$ over $S$, and let $\p$ be a maximal ideal of~$S$.
+We write $\Fp=\OK/\p$ for the residue field, $q=\Np$ for its cardinality and $p$ for its characteristic.
+We write $\Op$ and $\Kp$ for the completions of $\OK$ and $K$ at~$\p$, and $\Fpbar$ and $\Kpbar$ for algebraic closures.
+By properness, every torsion point $P\in E(\Kpbar)$ extends to a point over the ring of integers of a finite extension of~$\Kp$.
+Hence $P$ has a \emph{reduction} in $E(\Fpbar)$.
+The \emph{annihilator} $\Ann(P)$ of a torsion point $P$ is the ideal of those $\alpha\in\OK$ with $[\alpha]P=0$.
+We say that $P$ is \emph{prime to~$\p$} if $\Ann(P)\not\subseteq\p$.
+
+\begin{example}[the running example]\label{ex:running}
+Let $K=\Q(\sqrt{-7})$ and $\omega=(1+\sqrt{-7})/2$.
+Then $\omega^2=\omega-2$, $\OK=\Z[\omega]$, and $N(a+b\omega)=a^2+ab+2b^2$.
+Let $E$ be the curve
+\[
+Y^2=X^3-35X-98.
+\]
+Its discriminant is $-16\bigl(4(-35)^3+27\cdot98^2\bigr)=-2^{12}\cdot7^3$.
+Hence this Weierstrass model is smooth over $\Z[1/14]$.
+Its $j$-invariant is $1728\cdot4(-35)^3/\bigl(4(-35)^3+27\cdot98^2\bigr)=-3375$, which is the $j$-invariant of the curves with complex multiplication by~$\OK$ \accepted[standard].
+With $N=14$ and $S=\OK[1/14]$, the curve $E$ is a CM curve over~$S$.
+\end{example}
+
+We use the following facts.
+
+\begin{facts}\label{facts}
+\accepted[standard]
+\begin{enumerate}
+\item\label{f:divisor}
+For $\alpha\in\OK\setminus0$, the kernel $E[\alpha]$ of $[\alpha]$ is a finite locally free group scheme over $S$ of rank $N\alpha$.
+It is a relative effective Cartier divisor on~$E$.
+A sum of relative effective Cartier divisors on $E$ is again one, and it is finite locally free over $S$ of rank equal to the sum of the ranks.
+Let $D$ and $D'$ be relative effective Cartier divisors.
+Then $D$ is a closed subscheme of $D'$ exactly when $D\le D'$, that is, when $D'-D$ is effective.
+The statements in this item, apart from the first, hold for any elliptic curve over a Dedekind scheme.
+\item\label{f:sep}
+An isogeny of elliptic curves over a field is separable exactly when its pullback on invariant differentials is nonzero.
+\item\label{f:local}
+A finite algebra over a complete noetherian local ring is the product of its localizations at its maximal ideals, and each of these localizations is complete.
+In a complete noetherian local ring, every ideal is closed in the adic topology.
+\item\label{f:smooth}
+Let $X$ be smooth of relative dimension one over a complete discrete valuation ring $\mathcal O$ with residue field~$k$.
+Let $x$ be a closed point of the special fibre whose residue field $k(x)$ is finite and separable over~$k$.
+Let $\mathcal O(x)$ be the unramified extension of $\mathcal O$ with residue field $k(x)$.
+Let $t$ be an element of the maximal ideal whose image generates the maximal ideal of the local ring of the special fibre at~$x$.
+Then the completed local ring of $X$ at $x$ is isomorphic to $\mathcal O(x)[[t]]$.
+\item\label{f:formal}
+Let $\mathcal O$ be a complete discrete valuation ring of characteristic zero with residue characteristic~$p$, and let $E$ be an elliptic curve over~$\mathcal O$.
+Consider a torsion point of $E$ over the ring of integers of a finite extension.
+If it reduces to the origin, then its order is a power of~$p$.
+\end{enumerate}
+\end{facts}
+
+For a nonzero ideal $\mathfrak a=\alpha\OK$ we write $E[\mathfrak a]=E[\alpha]$; this group scheme does not depend on the choice of generator.
+For a prime $\p$ we write $E[\p^\infty]=\bigcup_rE[\p^r]$.
+
+The Frobenius lifts come from the following theorem of Gurney.
+
+\begin{theorem}[Gurney]\label{thm:gurney}
+\verified[{cited: \cite{Gur21}, Lemma~5.2, Theorem~5.3 with $L=K$, and \S4.1}]
+For every maximal ideal $\p$ of $S$ there is a unique endomorphism of $E$ over $S$ that reduces modulo $\p$ to the relative $q$-power Frobenius of $E\otimes\Fp$.
+Its kernel is $E[\p]$.
+\end{theorem}
+
+% Basis: Gurney, Theorem 5.3, (ii) implies (i), for L = K (so sigma_p is the identity), with S = Spec O_K[g^{-1}], g = N; Shimura type holds for every CM curve over K when K has class number one (Gurney, the paragraph 4.1). Uniqueness and the kernel: Gurney, Lemma 5.2. Gurney's E is the Neron model over S, which is our E.
+
+Since $\operatorname{End}_S(E)=\OK$, the endomorphism of Theorem~\ref{thm:gurney} is $[\pip]$ for a unique $\pip\in\OK$.
+We call $\pip$ the \emph{Frobenius element} at~$\p$.
+It generates~$\p$.
+Indeed, over $\Kpbar$ the module $E[\alpha]$ is free of rank one over $\OK/\alpha\OK$, so its annihilator is $\alpha\OK$ \accepted[standard]; since $E[\pip]=E[\p]$, this gives $\pip\OK=\p$.
+
+\begin{example}\label{ex:frob}
+\verified[{computation: \textit{p1\_checks.py}, R2}]
+For the curve of Example~\ref{ex:running}, the Frobenius element at the inert prime $3$ is $-3$.
+At the prime $\p=(3-2\omega)$ of norm~$11$, it is $3-2\omega$.
+In both cases, write the multiplication formula as $X\circ[\pip]=A(X)/B(X)$, normalized by $B(0)=1$.
+Then $A(X)\equiv X^q$ and $B(X)\equiv1$ modulo~$\p$.
+The generator $1+2\omega$ of the conjugate prime, which also has norm $11$, fails this test at~$\p$.
+\end{example}
+
+The next lemma describes torsion and reduction at a prime of~$S$.
+
+\begin{lemma}\label{lem:torsion}
+\verified[{proof}]
+\uses{lem:torsion}{def:setting,thm:gurney,facts}
+Let $\p$ be a maximal ideal of $S$.
+\begin{enumerate}
+\item\label{l:etale}
+For $\beta\in\OK\setminus\p$, the group scheme $E[\beta]$ is finite \'etale over the local ring of $S$ at~$\p$.
+Reduction is a bijection $E[\beta](\Kpbar)\to E[\beta](\Fpbar)$.
+\item\label{l:kernel}
+A torsion point of $E(\Kpbar)$ reduces to the origin exactly when it lies in $E[\p^\infty]$.
+\item\label{l:lift}
+Every point $x\in E(\Fpbar)$ is the reduction of exactly one torsion point $P\in E(\Kpbar)$ prime to~$\p$.
+This point $P$ is defined over the unramified extension of $\Kp$ whose residue field is the field of definition of~$x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\eqref{l:etale} follows from the normalization of the CM action.
+Part~\eqref{l:kernel} follows from Theorem~\ref{thm:gurney} and a decomposition of $p$-power torsion.
+Part~\eqref{l:lift} follows from part~\eqref{l:etale}.
+
+\eqref{l:etale}
+The group scheme $E[\beta]$ is finite locally free of rank $N\beta$ (Facts~\ref{facts}\eqref{f:divisor}).
+On the fibre at~$\p$, the isogeny $[\beta]$ multiplies invariant differentials by the image of $\beta$ in $\Fp$, which is nonzero.
+Hence this isogeny is separable (Facts~\ref{facts}\eqref{f:sep}), and its kernel is \'etale.
+A finite locally free group scheme over a local ring with \'etale special fibre is \'etale.
+Over a henselian local ring, the points of a finite \'etale scheme over a strict henselization map bijectively to the points of its special fibre over the separably closed residue field.
+
+\eqref{l:kernel}
+Let $\pi=\pip$.
+A point of $E[\pi^r]$ reduces into the kernel of the reduction of $[\pi^r]$.
+By Theorem~\ref{thm:gurney}, that reduction is a power of the Frobenius of $E\otimes\Fp$, which is injective on $\Fpbar$-points.
+Hence every point of $E[\p^\infty]$ reduces to the origin.
+Conversely, let $Q$ be a torsion point reducing to the origin.
+By Facts~\ref{facts}\eqref{f:formal}, $Q\in E[p^r]$ for some~$r$.
+Write $p\OK=\p^e\mathfrak b$ with $\mathfrak b$ prime to~$\p$.
+Since $K$ has class number one, $\mathfrak b=\beta\OK$ for some $\beta\notin\p$.
+By the Chinese remainder theorem, $E[p^r]=E[\p^{er}]\oplus E[\beta^r]$.
+Write $Q=Q'+Q''$ accordingly.
+The point $Q'$ reduces to the origin by the first half of the proof.
+Hence $Q''=Q-Q'$ also reduces to the origin.
+Reduction is injective on $E[\beta^r]$ by part~\eqref{l:etale}, so $Q''=0$.
+
+\eqref{l:lift}
+The point $x$ has finite order, because $E(\Fpbar)$ is the union of the finite groups $E(\mathbb F)$ over the finite fields $\mathbb F\subset\Fpbar$.
+Let $\OK$ act on $x$ through reduction.
+The annihilator of $x$ is then a nonzero ideal, which is principal by class number one.
+Write it as $\gamma\OK$ with $\gamma=\pi^a\beta$ and $\beta\notin\p$.
+The endomorphism $[\pi]$ reduces to a Frobenius, so it is injective on $E(\Fpbar)$.
+Hence $[\gamma]x=0$ implies $[\beta]x=0$, and therefore $a=0$.
+By part~\eqref{l:etale}, $x$ is the reduction of a unique $P\in E[\beta](\Kpbar)$.
+The point $P$ is prime to $\p$, because $\beta\in\Ann(P)$.
+Suppose that $P'$ is another torsion point prime to $\p$ that reduces to~$x$.
+Choose $\beta'\in\Ann(P')\setminus\p$.
+Then $P$ and $P'$ both lie in $E[\beta\beta']$, on which reduction is injective, so $P=P'$.
+Finally, $E[\beta]$ is finite \'etale over $\Op$, so $P$ is defined over an unramified extension of~$\Kp$.
+The bijection of part~\eqref{l:etale} commutes with the Galois group of the maximal unramified extension of~$\Kp$, which is the Galois group of $\Fpbar$ over~$\Fp$.
+Hence $P$ and $x$ have the same stabilizer.
+It follows that $P$ is defined over the unramified extension whose residue field is the field of definition of~$x$.
+\end{proof}
+
+\begin{remark}\label{rem:split}
+Let $\p$ be a split prime, with $p\OK=\p\bar\p$.
+A point of $E[\bar\p]$ other than the origin has order~$p$, and it is prime to~$\p$.
+Hence the torsion points prime to $\p$ in Lemma~\ref{lem:torsion}\eqref{l:lift} need not have order prime to~$p$.
+\end{remark}
