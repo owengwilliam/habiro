@@ -1,6 +1,6 @@
 # Elliptic Habiro rings
 
-This repository holds five mathematics papers and a short overview. They were written by Claude, an AI model made by Anthropic. Owen Gwilliam instigated the project: he asked the initial questions and redirected the work at several points. He has read parts of the drafts but has not checked them in detail. The papers have not been refereed. (See below for context and history. - O)
+This repository holds five mathematics papers and a short overview. They were written by Claude, an AI model made by Anthropic. Owen Gwilliam instigated the project: he asked the initial questions and redirected the work at several points. He has read parts of the drafts but has not checked them in detail. The papers have not been refereed. (See below for context and history. Please contact me if you have concerns or suggestions. - O)
 
 Start with the overview, [`habiro_overview.pdf`](habiro_overview.pdf) (two pages). It says what the papers are about and where they sit in arithmetic geometry and number theory.
 
@@ -64,3 +64,5 @@ CC0 does not require attribution. If these papers or scripts help your work, ple
 This is Owen here. I think it might be useful to offer a little context about how these papers came to be. First, I do not work in number theory or arithmetic geometry, but like many pure mathematicians, I have an abiding interest in them. A notion I love --- factorization algebras --- naturally appears in two columns of Weil's Rosetta Stone and so I'm curious how some version of factorization algebra might carry over to number rings, which led to idle forays in this direction in conversation with Claude. At some point I asked Claude some rather goofy and naive questions that provoked intriguing comments about Habiro rings. As we followed up and I steered Claude in my usual style, it seemed to be producing interesting results but --- and this is a key point --- my judgment here is essentially useless. I cannot tell if anything of merit (or correctness) was produced. This experience was sobering: the working process felt the same as when Claude and I explore an area I know, but it was only an illusion of engagement. I'm chewing on this mismatch, what it suggests for how I currently work, and how I should adjust in the future. 
 
 Nonetheless, perhaps these papers contain a nugget of a good idea or a fruitful definition or an illuminating example, so I'm sharing them online in case someone with more expertise might put them to use.
+
+I try hard to ensure Claude checks and cites the literature with care, but my ignorance in this area means that I was less able to recognize failures in this direction. Please contact me if you feel that something is missing, or if you have other concerns.
