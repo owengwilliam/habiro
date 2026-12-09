@@ -58,3 +58,7 @@ Everything in this repository (the papers, their sources, the scripts and the ot
 ## Citing
 
 CC0 does not require attribution. If these papers or scripts help your work, please cite them anyway, so that readers can find the source and its list of corrections. GitHub's "Cite this repository" button, which reads `CITATION.cff`, gives a citation. If a release has a DOI, cite that release.
+
+## Context: an unintended experiment 
+
+This is Owen here. I think it might be useful to offer a little context about how these papers came to be. First, I do not work in number theory or arithmetic geometry, but like many pure mathematicians, I have an interest in them. A notion I love --- factorization algebras --- naturally appears in two columns of Weil's Rosetta Stone and I'm curious how some version of factorization algebra might carry over to number rings. While making some idle forays in this direction, I asked Claude some rather goofy and naive questions, and it returned with some interesting comments about Habiro rings. As we interacted, it seemed to be producing interesting ideas but --- and this is a key point --- my judgment here is essentially useless. 
